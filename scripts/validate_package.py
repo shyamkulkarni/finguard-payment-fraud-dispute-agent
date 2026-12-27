@@ -1,7 +1,7 @@
 """Validate the built zip on a fresh unzip in a temp directory (no network, no LLM call).
 
 Checks:
-  1. zip integrity, one top-level folder, required deliverables present, no excluded paths (.env, .venv, caches, …);
+  1. zip integrity, one top-level folder, required files present, no excluded paths (.env, .venv, caches, …);
   2. the API key value from `.env` (read at check time, compared silently, never printed) appears in no member;
   3. no secret-prefix token (`logging_utils.SECRET_GATE_RE` and an explicit key-shaped pattern) in any member;
   4. no absolute local path (a macOS home prefix) and not the OS username (read at run time) in any text member or in the

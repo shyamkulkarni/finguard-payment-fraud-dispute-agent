@@ -1,4 +1,4 @@
-"""Check that the numbers quoted in the deliverables match the evidence files they cite.
+"""Check that the numbers quoted in the documents match the evidence files they cite.
 
 Two kinds of check, both offline:
 

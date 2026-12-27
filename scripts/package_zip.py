@@ -2,7 +2,7 @@
 
 Included: src/, scripts/, tests/, data/, docs/, evidence/, the executed notebook, README.md, requirements.txt, pyproject.toml,
 .env.example. Excluded (scripts/zip_excludes.txt + caches): .env, .venv/, vectorstore/ (rebuilt by ingest), var/, __pycache__/,
-.pytest_cache/, .ipynb_checkpoints/, .agents/, *.zip, the assignment PDF, .DS_Store, *.pyc, backup/, and the bulky history of
+.pytest_cache/, .ipynb_checkpoints/, .agents/, *.zip, the PDF listed in zip_excludes.txt, .DS_Store, *.pyc, backup/, and the bulky history of
 intermediate evaluation iterations (only their metrics.json + report.md ship). After writing, the zip is checked by
 scripts/validate_package.py (key, secret prefix, local paths / username, process labels, banned words, PII, PDFs, notebook).
 
