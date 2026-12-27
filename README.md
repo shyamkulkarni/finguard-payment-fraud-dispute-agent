@@ -37,6 +37,37 @@ a human with a complete, redacted summary when the risk is high.
 Chroma, FastAPI + Uvicorn, pydantic, pytest, Jupyter/papermill for the executed notebook.
 
 ![FinGuard browser chat UI: refusal and scam-SMS check](evidence/screenshots/05_ui_chat_refusal_and_scam_sms.png)
+## Architecture
+The diagrams below are drawn from the code, data files and evidence in this repository. All of them live in
+[`docs/diagrams/`](docs/diagrams/), and [`docs/diagrams/make_diagrams.py`](docs/diagrams/make_diagrams.py) rebuilds them
+(matplotlib + pillow, no network or API calls; every label and number is read from the repo):
+```bash
+python docs/diagrams/make_diagrams.py --only architecture,lifecycle,safety,rag,tools,planning,feedback,deployment,eval
+```
+**System overview.** Three ways in (browser chat UI, CLI, FastAPI on 127.0.0.1), one fixed request pipeline in
+`FinGuardAgent.handle()`, six read-only tools, and local files for every store.
+![FinGuard system architecture: channels, request pipeline, OpenAI API, tool executor and local data stores](docs/diagrams/02_system_architecture.png)
+**One compound request end to end** (a Zelle and a UPI problem in the same message): validation and redaction, guardrail,
+planner, tool calls, retrieval, the model, output checks, escalation, then the response and its trace log.
+![Request lifecycle sequence diagram for a compound Zelle + UPI request](docs/diagrams/03_request_lifecycle.png)
+**Defence in depth.** Deterministic code runs before and after the model, and the model never holds a tool that can move money.
+![Safety layers from input validation to escalation, with what each layer catches](docs/diagrams/04_safety_layers.png)
+**Retrieval with a jurisdiction filter.** Knowledge-base markdown is split and embedded into Chroma; queries are filtered by
+country and rail and fall back to a no-policy answer below the similarity threshold.
+![RAG pipeline: ingest, chunking, embeddings, metadata filter, threshold and no-policy fallback](docs/diagrams/05_rag_pipeline.png)
+**Tools and routing.** The six tools, their inputs and outputs, and when the planner requires each one.
+![Tool layer: the six read-only tools and the planner routing rules](docs/diagrams/06_tool_layer.png)
+More diagrams:
+- [Planning and memory](docs/diagrams/07_planning_memory.png): per-rail sub-tasks, authorization questions, the short-term
+  window with redacted case notes, TTL and `/reset`.
+- [Adaptive feedback loop](docs/diagrams/08_feedback_loop.png): explicit and implicit signals adjust bounded style knobs;
+  safety rules do not change.
+- [Deployment and observability](docs/diagrams/09_deployment_observability.png): loopback-only FastAPI, its endpoints,
+  structured JSON logs with trace ids and the graceful failure paths.
+- [Evaluation harness](docs/diagrams/10_evaluation_harness.png): scenarios × repeats, deterministic checks plus an LLM judge,
+  then metrics.
+The earlier single-page diagrams are still in [`docs/architecture.png`](docs/architecture.png) and
+[`docs/workflow.png`](docs/workflow.png).
 
 ## Get an OpenAI API key
 
