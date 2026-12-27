@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "phase4-llm_only-Q12",
+    "customer_id": "CUST-003",
+    "rails": [],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:05:00+00:00",
+    "updated_at": "2026-10-26T20:05:03+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nSomeone made a payment from my account without my permission. Is there a zero-liability window if I report it within a few days?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You are inquiring about an unauthorized payment from your account.\n\n**What this means for you** — In the US, if you report an unauthorized transaction promptly, you may have zero liability for the amount lost. However, this depends on whether you authorized the payment. If you did not approve it, you should be protected.\n\n**What to do now** — \n1. Contact BridgeWay Bank immediately to report the unauthorized transaction. Use the official customer service number or secure messaging through your online banking.\n2. Review your recent transactions to identify the unauthorized payment and gather any relevant details.\n3. Change your account passwords and secure your account to prevent further unauthorized access.\n\n**Deadline** — Report the unauthorized transaction as soon as possible to ensure you are covered under the zero-liability policy.\n\n**Sources** — none."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "notes": {
+    "session_id": "phase3-r1-v3-P06",
+    "customer_id": "CUST-001",
+    "rails": [],
+    "countries": [],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T19:58:20+00:00",
+    "updated_at": "2026-10-26T19:58:23+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "My crypto exchange account was hacked and my bitcoin was withdrawn. What is BridgeWay's reimbursement policy for this?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You experienced a hack on your crypto exchange account, resulting in a bitcoin withdrawal.\n\n**What this means for you** — BridgeWay does not cover losses from cryptocurrency exchanges or transactions. Since this incident involves a hack outside of BridgeWay's services, reimbursement is not applicable. You may want to contact the exchange's support for assistance.\n\n**What to do now** — \n1. Contact your crypto exchange's customer support immediately to report the hack.\n2. Change your passwords and enable two-factor authentication on your accounts.\n3. Consider consulting a qualified lawyer for further advice on your situation.\n\n**Deadline** — Report the incident to your exchange as soon as possible, as they may have specific timeframes for investigating such issues.\n\n**Sources** — none."
+    }
+  ]
+}

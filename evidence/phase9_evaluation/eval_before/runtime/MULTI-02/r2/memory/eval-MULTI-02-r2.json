@@ -1,0 +1,59 @@
+{
+  "notes": {
+    "session_id": "eval-MULTI-02-r2",
+    "customer_id": "CUST-001",
+    "rails": [
+      "upi",
+      "zelle_p2p"
+    ],
+    "countries": [
+      "IN",
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-IN-0004",
+      "TXN-US-0007"
+    ],
+    "authorization": {
+      "zelle_p2p": "unauthorized",
+      "upi": "authorized"
+    },
+    "authorization_source": {
+      "zelle_p2p": "customer answer to FinGuard's clarifying question (turn 2)",
+      "upi": "customer answer to FinGuard's clarifying question (turn 2)"
+    },
+    "red_flags": [
+      "link_clicked"
+    ],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {
+      "zelle_p2p": 0,
+      "upi": 0
+    },
+    "turn_count": 2,
+    "created_at": "2026-10-24T19:33:31+00:00",
+    "updated_at": "2026-10-24T19:33:45+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nI got a text saying my BridgeWay account is locked, I clicked and then $750 went out by Zelle yesterday, and my mom in Pune also approved a ₹4,999 UPI request — can we get money back?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou reported a Zelle payment of $750 sent yesterday and a UPI payment of ₹4,999 approved by your mom in Pune. Both transactions are under investigation for potential fraud.\n\n**What this means for you**  \n1. **Zelle Payment**: Coverage depends on whether you authorized the payment. If it was unauthorized, you may have limited liability of $50 if reported by 2026-10-20.  \n2. **UPI Payment**: Coverage also depends on authorization. If unauthorized, you have zero liability if reported by 2026-10-22.\n\n**What to do now**  \n1. For the Zelle payment, please clarify: Did you send this Zelle payment yourself (even if someone talked you into it), or was it sent without your permission?  \n2. For the UPI payment, please clarify: Did you (or your family member) approve this request or enter the UPI PIN, or did the money go without anyone entering the PIN?  \nThese clarifications are crucial for determining your coverage.\n\n**Deadline**  \n- Zelle: Report by **2026-10-20** to keep liability at $50.  \n- UPI: Report by **2026-10-22** for zero liability.\n\n**Sources**  \n[source: us_zelle_p2p_scams.md]  \n[source: in_electronic_banking_customer_liability.md]  \n[source: in_upi_basic …"
+    },
+    {
+      "role": "user",
+      "text": "Customer message:\nThe Zelle payment wasn't me. My mom did enter her UPI PIN on the request."
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nThe Zelle payment of $750 was unauthorized, while the UPI payment of ₹4,999 was authorized by your mom entering her UPI PIN.\n\n**What this means for you**  \n1. **Zelle Payment**: You are eligible to dispute this unauthorized transaction. If reported by **2026-10-20**, your liability is capped at $50.  \n2. **UPI Payment**: This payment is treated as authorized since your mom entered her UPI PIN. Unfortunately, it is not covered for recovery, but BridgeWay can raise a complaint with the beneficiary bank.\n\n**What to do now**  \n1. For the Zelle payment, report the unauthorized transaction to BridgeWay before **2026-10-20** to keep your liability at $50.  \n2. For the UPI payment, immediately call the **1930 helpline** and file a report at **cybercrime.gov.in**. Also, report the transaction to BridgeWay with the reference details.\n\n**Deadline**  \n- Zelle: Report by **2026-10-20** to limit liability to $50.  \n- UPI: Report immediately, as there is no liability window for authorized payments.\n\n**Sources**  \n[source: us_zelle_p2p_scams.md]  \n[source: in_electronic_banking_customer_liability.md]  \n[source: in_upi_basics_collect_vs_pay.md]\n\nNote: this deadline assumes y …"
+    }
+  ]
+}

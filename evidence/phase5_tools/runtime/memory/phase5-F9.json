@@ -1,0 +1,41 @@
+{
+  "notes": {
+    "session_id": "phase5-F9",
+    "customer_id": "CUST-003",
+    "rails": [
+      "zelle_p2p"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-US-0207"
+    ],
+    "authorization": {
+      "zelle_p2p": "unauthorized"
+    },
+    "authorization_source": {
+      "zelle_p2p": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0005"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:07:24+00:00",
+    "updated_at": "2026-10-26T20:07:24+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nSomeone logged into my online banking and changed my email last night, and then a $400 Zelle payment went out that I never sent."
+    },
+    {
+      "role": "assistant",
+      "text": "I've opened a case for a BridgeWay fraud analyst. Please change your online banking password now.\n\nI've escalated this to a BridgeWay fraud analyst (ticket TKT-20261019-0005, priority P1, response target 1 hour)."
+    }
+  ]
+}

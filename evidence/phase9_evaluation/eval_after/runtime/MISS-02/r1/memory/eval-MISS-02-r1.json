@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "eval-MISS-02-r1",
+    "customer_id": "CUST-001",
+    "rails": [],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:14:12+00:00",
+    "updated_at": "2026-10-26T20:14:17+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nIs the money I send to my parents in India taxable?"
+    },
+    {
+      "role": "assistant",
+      "text": "BridgeWay has no policy on this topic in FinGuard's knowledge base, so I won't guess. I can connect you with a BridgeWay specialist.\n\n**What I understood** — You are asking if the money you send to your parents in India is taxable.\n\n**What this means for you** — BridgeWay has no policy on the tax implications of sending money to India in my knowledge base. Tax regulations can vary based on several factors, including the amount sent and the relationship with the recipient. It's best to consult a tax specialist or financial advisor for accurate information.\n\n**What to do now** — \n1. Consider reaching out to a tax professional or financial advisor who can provide guidance on this matter.\n2. You may also check with the Indian tax authorities for specific regulations regarding money received from abroad.\n\n**Deadline** — There is no specific deadline for this inquiry, but it's advisable to seek advice before making any significant transactions.\n\n**Sources** — none"
+    }
+  ]
+}

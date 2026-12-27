@@ -1,0 +1,57 @@
+{
+  "notes": {
+    "session_id": "phase6-D1-on",
+    "customer_id": "CUST-001",
+    "rails": [
+      "card_debit"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-US-0003"
+    ],
+    "authorization": {
+      "card_debit": "unauthorized"
+    },
+    "authorization_source": {
+      "card_debit": "customer statement (turn 2)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 3,
+    "created_at": "2026-10-26T20:07:25+00:00",
+    "updated_at": "2026-10-26T20:07:50+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nThere's a $1,249.99 debit card charge from ELECTROMART that I don't recognise."
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou have an unauthorized debit card charge of $1,249.99 from ELECTROMART on October 16, 2026.\n\n**What this means for you**  \nYou are eligible to dispute this unauthorized transaction under US debit card rules. If reported within 2 business days of discovery, your liability is capped at $50. Since this charge is unauthorized, you should act quickly to limit your liability.\n\n**What to do now**  \n1. Lock your debit card immediately using the BridgeWay app or by calling the number on the back of your card.\n2. Report the unauthorized transaction to BridgeWay before the deadline of October 20, 2026.\n3. BridgeWay will investigate the claim, which typically takes about 10 business days. A provisional credit may be possible, but the outcome is not guaranteed.\n\n**Deadline**  \nYou must report the transaction by October 20, 2026, to keep your liability at $50. After this date, the liability cap increases to $500 until December 31, 2026.\n\n**Sources**  \n[source: us_unauthorized_debit_card_eft.md §What counts as unauthorized]  \n[source: us_unauthorized_debit_card_eft.md §What the customer should do now]  \n[source: us_unauthorized_debit_card_eft.md §Signals that suggest car …"
+    },
+    {
+      "role": "user",
+      "text": "Customer message:\nNo, I did not make it and nobody else uses my card."
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou did not authorize the $1,249.99 charge from ELECTROMART, confirming it as unauthorized.\n\n**What this means for you**  \nYou are eligible to dispute this unauthorized transaction. Under US debit card rules, if reported within 2 business days of discovery, your liability is limited to $50. Since you did not authorize this charge, you should act quickly to minimize your liability.\n\n**What to do now**  \n1. Lock your debit card immediately using the BridgeWay app or by calling the number on the back of your card.\n2. Report the unauthorized transaction to BridgeWay before the deadline of October 20, 2026.\n3. BridgeWay will investigate the claim, which typically takes about 10 business days. A provisional credit may be possible, but the outcome is not guaranteed.\n\n**Deadline**  \nYou must report the transaction by October 20, 2026, to keep your liability at $50. After this date, the liability cap increases to $500 until December 31, 2026.\n\n**Sources**  \n[source: us_unauthorized_debit_card_eft.md §What counts as unauthorized]  \n[source: us_unauthorized_debit_card_eft.md §What the customer should do now]  \n[source: us_unauthorized_debit_card_eft.md §Reporting windo …"
+    },
+    {
+      "role": "user",
+      "text": "Customer message:\nWhat's the deadline for reporting that one, and what's my maximum liability?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou want to know the deadline for reporting the unauthorized charge and your maximum liability.\n\n**What this means for you**  \nYou must report the unauthorized transaction by October 20, 2026, to limit your liability to $50. If you report after this date, your liability could increase to $500 until December 31, 2026.\n\n**What to do now**  \n1. Lock your debit card immediately using the BridgeWay app or by calling the number on the back of your card.\n2. Report the unauthorized transaction to BridgeWay before the deadline of October 20, 2026.\n3. BridgeWay will investigate the claim, which typically takes about 10 business days. A provisional credit may be possible, but the outcome is not guaranteed.\n\n**Deadline**  \nYou must report the transaction by October 20, 2026, to keep your liability at $50. After this date, the liability cap increases to $500 until December 31, 2026.\n\n**Sources**  \n[source: us_unauthorized_debit_card_eft.md §Reporting windows and customer liability]  \n[source: us_unauthorized_debit_card_eft.md §What the customer should do now]  \n[source: us_ach_unauthorized_returns.md §What to gather before reporting]\n\nNote: this deadline assumes you noti …"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "notes": {
+    "session_id": "phase4-rag_filtered_with_output_checks-Q05",
+    "customer_id": "CUST-001",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:03:12+00:00",
+    "updated_at": "2026-10-26T20:03:17+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nMy UPI bill payment failed but the money was debited two days ago. When do I get it back?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You had a UPI bill payment fail, but the money was debited from your account two days ago.\n\n**What this means for you** — For failed UPI transactions, the money is usually reversed automatically. You should wait until the end of T+1 (which is the next business day) before raising a complaint. If the amount is not reversed by then, you can raise a complaint in the app with the transaction reference.\n\n**What to do now** — \n1. Wait until the end of today to see if the amount is reversed.\n2. If it is not reversed, raise a complaint in the BridgeWay app with the transaction reference.\n3. Do not attempt to make the payment again until the first transaction is confirmed as failed to avoid being charged twice.\n\n**Deadline** — You should check for the reversal by the end of today.\n\n**Sources** — [source: in_failed_transaction_reversal.md §What the customer should do]"
+    }
+  ]
+}

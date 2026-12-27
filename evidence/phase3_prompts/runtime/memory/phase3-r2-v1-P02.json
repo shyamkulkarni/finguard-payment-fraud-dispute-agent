@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "session_id": "phase3-r2-v1-P02",
+    "customer_id": "CUST-001",
+    "rails": [
+      "zelle_p2p"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {
+      "zelle_p2p": "authorized"
+    },
+    "authorization_source": {
+      "zelle_p2p": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T19:58:41+00:00",
+    "updated_at": "2026-10-26T19:58:43+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "I paid $1,100 by Zelle to a marketplace seller for a sofa and now they've blocked me. Can BridgeWay get my money back?"
+    },
+    {
+      "role": "assistant",
+      "text": "I'm sorry to hear about your situation. Unfortunately, Zelle transactions are typically irreversible, and once the money has been sent, it cannot be retrieved through Zelle itself. BridgeWay or your bank may not be able to recover the funds since Zelle does not offer buyer protection like some other payment methods do.\n\nHowever, you can take the following steps:\n\n1. **Contact Your Bank**: Reach out to BridgeWay and explain the situation. They may have specific procedures for reporting fraud or disputes.\n\n2. **File a Report**: Consider filing a report with your local consumer protection agency or the Better Business Bureau (BBB).\n\n3. **Document Everything**: Keep records of your transaction, any communication with the seller, and any steps you take moving forward.\n\n4. **Consider Legal Action**: If the amount is significant, you might want to consult with a legal professional about your options.\n\nIt's always a good practice to be cautious when making purchases from unfamiliar sellers."
+    }
+  ]
+}

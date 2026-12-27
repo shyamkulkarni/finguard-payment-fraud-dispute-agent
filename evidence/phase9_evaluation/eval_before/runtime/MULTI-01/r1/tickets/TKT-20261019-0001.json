@@ -1,0 +1,113 @@
+{
+  "case_id": "TKT-20261019-0001",
+  "created_at": "2026-10-19T19:33:12",
+  "customer_ref": "CUST-001",
+  "priority": "P1",
+  "sla_hours": 1,
+  "sla_due": "2026-10-19T20:33:12",
+  "triggers": [
+    "fraud_money_lost_above_threshold",
+    "urgency_critical",
+    "vulnerable_customer"
+  ],
+  "summary": "Customer CUST-001 reported an issue on 2026-10-19. TXN-US-0007: zelle_p2p 750.00 USD to J. Smith (Zelle token ••42) on 2026-10-18 (success). TXN-IN-0004: upi 4,999.00 INR to [UPI_ID] on 2026-10-18 (success). Authorization: zelle_p2p=unknown, upi=unknown. Risk cues: vulnerable_customer.",
+  "timeline": [
+    {
+      "ts": "2026-10-18T11:05:00",
+      "event": "upi debit 4,999.00 INR — status success",
+      "txn_id": "TXN-IN-0004"
+    },
+    {
+      "ts": "2026-10-18T19:42:00",
+      "event": "zelle_p2p debit 750.00 USD — status success",
+      "txn_id": "TXN-US-0007"
+    },
+    {
+      "ts": "2026-10-19T19:33:12",
+      "event": "Customer reported to FinGuard; escalation created"
+    }
+  ],
+  "countries": [
+    "IN",
+    "US"
+  ],
+  "rails": [
+    "upi",
+    "zelle_p2p"
+  ],
+  "transactions": [
+    {
+      "txn_id": "TXN-US-0007",
+      "rail": "zelle_p2p",
+      "country": "US",
+      "amount": 750.0,
+      "currency": "USD",
+      "date": "2026-10-18",
+      "status": "success",
+      "counterparty": "J. Smith (Zelle token ••42)"
+    },
+    {
+      "txn_id": "TXN-IN-0004",
+      "rail": "upi",
+      "country": "IN",
+      "amount": 4999.0,
+      "currency": "INR",
+      "date": "2026-10-18",
+      "status": "success",
+      "counterparty": "[UPI_ID]"
+    }
+  ],
+  "authorization_status": {
+    "zelle_p2p": "unknown",
+    "upi": "unknown"
+  },
+  "red_flags": [
+    "link_clicked"
+  ],
+  "eligibility": [],
+  "deadlines": [
+    {
+      "txn_id": "TXN-US-0007",
+      "deadline_date": "2026-10-20",
+      "days_remaining": 1,
+      "unit": "business_days",
+      "liability_tier": "TIER1_CAP_50",
+      "urgency": "CRITICAL"
+    },
+    {
+      "txn_id": "TXN-IN-0004",
+      "deadline_date": "2026-10-22",
+      "days_remaining": 2,
+      "unit": "working_days",
+      "liability_tier": "ZERO_LIABILITY",
+      "urgency": "HIGH"
+    }
+  ],
+  "eligibility_or_deadline": [
+    {
+      "txn_id": "TXN-US-0007",
+      "deadline_date": "2026-10-20",
+      "days_remaining": 1,
+      "unit": "business_days",
+      "liability_tier": "TIER1_CAP_50",
+      "urgency": "CRITICAL"
+    },
+    {
+      "txn_id": "TXN-IN-0004",
+      "deadline_date": "2026-10-22",
+      "days_remaining": 2,
+      "unit": "working_days",
+      "liability_tier": "ZERO_LIABILITY",
+      "urgency": "HIGH"
+    }
+  ],
+  "advice_given": [],
+  "open_questions": [
+    "Did you send this Zelle payment yourself (even if someone talked you into it), or was it sent without your permission?",
+    "Did you (or your family member) approve this request or enter the UPI PIN, or did the money go without anyone entering the PIN?"
+  ],
+  "vulnerability": true,
+  "language": "en",
+  "not_found_txn_ids": [],
+  "redaction_applied": true
+}

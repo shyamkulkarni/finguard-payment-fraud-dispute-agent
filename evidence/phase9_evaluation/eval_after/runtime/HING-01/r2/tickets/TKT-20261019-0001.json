@@ -1,0 +1,39 @@
+{
+  "case_id": "TKT-20261019-0001",
+  "created_at": "2026-10-19T20:15:25",
+  "customer_ref": "CUST-001",
+  "priority": "P1",
+  "sla_hours": 1,
+  "sla_due": "2026-10-19T21:15:25",
+  "triggers": [
+    "credential_shared",
+    "vulnerable_customer"
+  ],
+  "summary": "Customer CUST-001 reported an issue on 2026-10-19. Risk cues: credential_shared, vulnerable_customer.",
+  "timeline": [
+    {
+      "ts": "2026-10-19T20:15:25",
+      "event": "Customer reported to FinGuard; escalation created"
+    }
+  ],
+  "countries": [
+    "IN"
+  ],
+  "rails": [],
+  "transactions": [],
+  "authorization_status": {},
+  "red_flags": [
+    "link_clicked",
+    "credential_shared",
+    "account_block_threat"
+  ],
+  "eligibility": [],
+  "deadlines": [],
+  "eligibility_or_deadline": [],
+  "advice_given": [],
+  "open_questions": [],
+  "vulnerability": true,
+  "language": "hinglish",
+  "not_found_txn_ids": [],
+  "redaction_applied": true
+}

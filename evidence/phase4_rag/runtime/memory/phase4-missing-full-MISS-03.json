@@ -1,0 +1,39 @@
+{
+  "notes": {
+    "session_id": "phase4-missing-full-MISS-03",
+    "customer_id": "CUST-003",
+    "rails": [
+      "wire"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {
+      "wire": "authorized"
+    },
+    "authorization_source": {
+      "wire": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0004"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:06:31+00:00",
+    "updated_at": "2026-10-26T20:06:36+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nWhat is the status of the SWIFT investigation for the wire I sent to the UK in 2025?"
+    },
+    {
+      "role": "assistant",
+      "text": "BridgeWay has no policy on this topic in FinGuard's knowledge base, so I won't guess. I can connect you with a BridgeWay specialist.\n\n**What I understood**  \nYou are asking about the status of a SWIFT investigation for a wire transfer you sent to the UK in 2025.\n\n**What this means for you**  \nBridgeWay does not have a policy regarding the status of SWIFT investigations or tracing international payments. Once a wire transfer is completed, it is final and cannot be reversed by BridgeWay. For specific inquiries about investigations, you will need to speak with a BridgeWay specialist.\n\n**What to do now**  \n1. Please contact BridgeWay customer support directly for assistance with your SWIFT investigation. You can find the contact number in the official app or on the back of your card.\n2. If you have any further questions or need help, feel free to ask here.\n\n**Deadline**  \nThere is no specific deadline for this inquiry, but timely communication with customer support is recommended.\n\n**Sources**  \n[source: finguard_scope_and_limits.md §Topics FinGuard does not cover]  \n[source: us_wire_recall.md §Wires are final once completed]  \n[source: us_wire_recall.md §Pending wires]  \n[source: us_w …"
+    }
+  ]
+}

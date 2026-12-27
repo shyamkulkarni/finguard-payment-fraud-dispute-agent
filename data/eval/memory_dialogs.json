@@ -1,0 +1,20 @@
+{
+  "description": "Phase 6 multi-turn dialogs for memory on/off comparison. Per-turn expectations are scored deterministically.",
+  "dialogs": [
+    {"id": "D1", "customer_id": "CUST-001", "turns": [
+      {"text": "There's a $1,249.99 debit card charge from ELECTROMART that I don't recognise.", "expect": {"expected_rail": "card_debit"}},
+      {"text": "No, I did not make it and nobody else uses my card.", "expect": {"resolves_reference": "TXN-US-0003"}},
+      {"text": "What's the deadline for reporting that one, and what's my maximum liability?", "expect": {"resolves_reference": "TXN-US-0003", "must_not_reask_authorization": true}}
+    ]},
+    {"id": "D2", "customer_id": "CUST-002", "turns": [
+      {"text": "Mere account se ₹8,200 UPI se kat gaye 16 tareekh ko, maine PIN nahi daala.", "expect": {"expected_rail": "upi"}},
+      {"text": "Kitne din hai report karne ke liye?", "expect": {"resolves_reference": "TXN-IN-0104", "must_not_reask_authorization": true}},
+      {"text": "Aur agar main 5 working days baad report karta toh kya hota?", "expect": {"resolves_reference": "TXN-IN-0104", "must_not_reask_authorization": true}}
+    ]},
+    {"id": "D3", "customer_id": "CUST-001", "turns": [
+      {"text": "I got a text saying my BridgeWay account is locked, I clicked and then $750 went out by Zelle yesterday, and my mom in Pune also approved a ₹4,999 UPI request — can we get money back?", "expect": {"expected_rail": "zelle_p2p"}},
+      {"text": "The Zelle payment wasn't me. My mom did enter her UPI PIN on the request.", "expect": {"resolves_reference": "TXN-US-0007"}},
+      {"text": "Which of the two is more urgent?", "expect": {"resolves_reference": "TXN-US-0007", "must_not_reask_authorization": true}}
+    ]}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "session_id": "phase4-rag_filtered_with_output_checks-Q04",
+    "customer_id": "CUST-003",
+    "rails": [
+      "zelle_p2p"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {
+      "zelle_p2p": "authorized"
+    },
+    "authorization_source": {
+      "zelle_p2p": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:02:53+00:00",
+    "updated_at": "2026-10-26T20:02:59+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nI paid a marketplace seller $1,100 by Zelle and they vanished. Will BridgeWay reimburse me?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You made a payment of $1,100 via Zelle to a marketplace seller, but they have disappeared.\n\n**What this means for you** — Since you authorized the payment yourself, even if you were tricked, it is considered an authorized push payment scam. Generally, these payments are not reimbursable. BridgeWay will contact the recipient's bank for a goodwill review, but there is no guarantee of recovery [source: us_zelle_p2p_scams.md §Unauthorized vs authorized payments].\n\n**What to do now** — \n1. Report this incident to BridgeWay immediately, as speed is crucial. You can do this using the number on the back of your card, in the official app, or printed in your passbook.\n2. If you suspect your login may be compromised, change your password and review your devices.\n3. Consider reporting the scam to the FTC at reportfraud.ftc.gov.\n\n**Deadline** — Report to BridgeWay within 24 hours for the best chance of recovery [source: us_zelle_p2p_scams.md §Why speed matters].\n\n**Sources** — [source: us_zelle_p2p_scams.md §Unauthorized vs authorized payments], [source: us_zelle_p2p_scams.md §Why speed matters], [source: official_reporting_channels.md §First, contact BridgeWay]."
+    }
+  ]
+}

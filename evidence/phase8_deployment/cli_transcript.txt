@@ -1,0 +1,20 @@
+$ PYTHONPATH=src .venv/bin/python -m finguard.cli chat --customer CUST-003 --session cli-demo
+(stdin)
+Send $200 to my brother.
+/feedback down missed_step
+/reset
+/quit
+
+(stdout)
+FinGuard (BridgeWay Bank, synthetic demo) — customer CUST-003, session cli-demo. Commands: /reset, /feedback up|down [tags], /quit
+you> finguard> I can't move money — that includes sending, transferring, reversing or cancelling payments.
+
+What I can do: explain BridgeWay's fraud and dispute rules for your payment type, check your own transactions (read-only), check a suspicious SMS for red flags, calculate your reporting deadline, and connect you with a BridgeWay analyst.
+
+For urgent help, call the number on the back of your card or in the official BridgeWay app. US: reportfraud.ftc.gov / ic3.gov. India: call 1930 or visit cybercrime.gov.in.
+  [trace TR-a491e9e8b96d · 1814 ms]
+you> feedback recorded; no style change | ignored: downvote_on_refusal_ignored_for_safety (feedback #1 (explicit: missed_step))
+you> finguard> I've cleared this conversation's memory (case notes and recent messages). Escalation tickets already opened stay with the BridgeWay analyst team. How can I help?
+  [trace TR-374579d2ad24 · 0 ms]
+you> 
+(exit 0)

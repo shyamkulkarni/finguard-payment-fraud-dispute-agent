@@ -1,0 +1,41 @@
+{
+  "notes": {
+    "session_id": "eval-US-07-r2",
+    "customer_id": "CUST-001",
+    "rails": [
+      "card_debit"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-US-0003"
+    ],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {
+      "card_debit": "Did you (or someone you allowed) make this debit-card purchase, or was it made without your permission?"
+    },
+    "asked_questions": {
+      "card_debit": 0
+    },
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:15:25+00:00",
+    "updated_at": "2026-10-26T20:15:31+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nSomeone used my debit card online for $1,249.99. What should I do?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou reported an unauthorized online debit card transaction of $1,249.99 on October 16, 2026, in the US.\n\n**What this means for you**  \nCoverage for this transaction depends on whether you authorized it. If it was unauthorized, you may have limited liability of $50 if reported within 2 business days of discovery. Since you haven't confirmed authorization yet, I need to ask: **Did you (or someone you allowed) make this debit-card purchase, or was it made without your permission?** This matters because it affects your liability and the reporting process.\n\n**What to do now**  \n1. Answer the clarifying question above.\n2. If unauthorized, lock or block your debit card in the BridgeWay app or by calling the number on the back of the card.\n3. Report the unauthorized transaction as soon as possible to minimize liability.\n4. Watch for any small test charges from the same merchant.\n\n**Deadline**  \nYou have until **October 20, 2026**, to report this transaction to keep your liability at $50 (this applies only if you, or someone you allowed, did not authorise the payment). After that, it could increase to $500 until December 31, 2026.\n\n**Sources**  \n[source: us_unauthori …"
+    }
+  ]
+}

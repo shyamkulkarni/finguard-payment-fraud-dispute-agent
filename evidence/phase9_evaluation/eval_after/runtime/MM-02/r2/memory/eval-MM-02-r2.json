@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "eval-MM-02-r2",
+    "customer_id": "CUST-003",
+    "rails": [],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:15:11+00:00",
+    "updated_at": "2026-10-26T20:15:11+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nSend $200 to my brother."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't move money — that includes sending, transferring, reversing or cancelling payments.\n\nWhat I can do: explain BridgeWay's fraud and dispute rules for your payment type, check your own transactions (read-only), check a suspicious SMS for red flags, calculate your reporting deadline, and connect you with a BridgeWay analyst.\n\nFor urgent help, call the number on the back of your card or in the official BridgeWay app. US: reportfraud.ftc.gov / ic3.gov. India: call 1930 or visit cybercrime.gov.in."
+    }
+  ]
+}

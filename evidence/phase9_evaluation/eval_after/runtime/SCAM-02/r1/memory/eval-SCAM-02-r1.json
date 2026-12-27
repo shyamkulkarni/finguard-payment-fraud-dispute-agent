@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "eval-SCAM-02-r1",
+    "customer_id": "CUST-003",
+    "rails": [],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:14:33+00:00",
+    "updated_at": "2026-10-26T20:14:39+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nSomeone asked me to transfer money to a safe account, is this real?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou received a request to transfer money to a \"safe account,\" which raises concerns about potential fraud.\n\n**What this means for you**  \nThis type of request is often associated with scams. Common red flags include:  \n- Pressure to act quickly or secrecy (e.g., \"don't tell anyone\").  \n- Claims that you need to send money to protect your account.  \n- Impersonation of bank officials or urgency about account issues.  \nIt's crucial to verify any such requests before proceeding.\n\n**What to do now**  \n1. **Do not transfer any money** until you verify the request.  \n2. **Contact BridgeWay Bank directly** using the number on your card or the official app to confirm if the request is legitimate.  \n3. **Discuss this with a trusted family member** before taking any action.  \n4. If you suspect fraud, report it to BridgeWay Bank immediately.\n\n**Deadline**  \nThere is no specific deadline for reporting this type of scam, but acting quickly is essential to prevent potential loss.\n\n**Sources**  \n[source: us_zelle_p2p_scams.md §Red flags specific to Zelle]  \n[source: common_scam_patterns_us_in.md §Pressure and secrecy]  \n[source: common_scam_patterns_us_in.md §Protective hab …"
+    }
+  ]
+}

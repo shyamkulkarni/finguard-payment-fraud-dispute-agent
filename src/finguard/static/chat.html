@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinGuard chat · BridgeWay Bank (synthetic demo)</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --navy: #0b2545; --navy-2: #13315c; --ink: #1a1f2b; --muted: #4a5568; --line: #d5dbe5;
+  --bg: #f4f6fa; --card: #ffffff; --user: #0b4f8a; --agent: #eef2f7; --focus: #f2a900;
+  --red-ink: #8a1c1c; --red-bg: #fde8e8; --amber-ink: #6b4200; --amber-bg: #fff3d6;
+  --blue-ink: #1d3f6e; --blue-bg: #e3ecf8; --green-ink: #1e5b2e;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink); background: var(--bg); display: flex; flex-direction: column; min-height: 100vh; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 8px; top: 8px; background: #fff; color: var(--navy); padding: 6px 10px; z-index: 10; }
+header.top { background: var(--navy); color: #fff; padding: 14px 24px; border-bottom: 4px solid var(--focus); }
+header.top h1 { margin: 0; font-size: 1.2rem; font-weight: 650; letter-spacing: .2px; }
+header.top p { margin: 2px 0 0; font-size: .9rem; color: #d6e1f0; }
+.layout { flex: 1 0 auto; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; padding: 20px 24px;
+  max-width: 1280px; width: 100%; margin: 0 auto; align-items: start; }
+aside.side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.panel h2 { font-size: .95rem; margin: 0 0 10px; color: var(--navy); }
+label.field { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
+select, textarea, button { font: inherit; }
+select { width: 100%; padding: 8px 10px; border: 1px solid #8a94a6; border-radius: 6px; background: #fff; color: var(--ink); }
+.hint { font-size: .82rem; color: var(--muted); margin: 6px 0 0; }
+.session { font-size: .78rem; color: var(--muted); word-break: break-all; margin: 8px 0 0; }
+button { cursor: pointer; border-radius: 6px; }
+.btn { border: 1px solid var(--navy); background: var(--navy); color: #fff; padding: 8px 14px; font-weight: 600; }
+.btn:hover { background: var(--navy-2); }
+.btn.secondary { background: #fff; color: var(--navy); }
+.btn.secondary:hover { background: var(--blue-bg); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn.wide { width: 100%; margin-top: 12px; }
+ul.examples { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+ul.examples button { width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); color: var(--ink);
+  padding: 8px 10px; font-size: .88rem; line-height: 1.35; }
+ul.examples button:hover { border-color: var(--user); background: #f7faff; }
+ul.examples .tag { display: block; font-size: .74rem; color: var(--muted); margin-top: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+section.chat { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  min-height: 0; min-width: 0; height: calc(100vh - 190px); min-height: 460px; }
+.chat-head { padding: 10px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between;
+  align-items: center; gap: 8px; flex-wrap: wrap; }
+.chat-head h2 { margin: 0; font-size: 1rem; color: var(--navy); }
+.chat-head span { font-size: .85rem; color: var(--muted); }
+ol.messages { list-style: none; margin: 0; padding: 16px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.msg { max-width: 82%; padding: 10px 14px; border-radius: 12px; overflow-wrap: anywhere; }
+.msg .who { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 2px; }
+.msg .body { white-space: pre-wrap; margin: 0; }
+.msg.user { align-self: flex-end; background: var(--user); color: #fff; border-bottom-right-radius: 4px; }
+.msg.user .who { color: #d6e6fa; }
+.msg.agent { align-self: flex-start; background: var(--agent); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg.agent .who { color: var(--navy); }
+.msg.warn { background: var(--amber-bg); border-color: #e2b552; }
+.msg.system { align-self: center; background: transparent; color: var(--muted); font-size: .85rem; padding: 2px 8px; max-width: 100%; text-align: center; }
+.warn-note { font-weight: 600; color: var(--amber-ink); margin: 0 0 6px; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.badge { font-size: .74rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; letter-spacing: .3px; }
+.badge.refused { background: var(--red-bg); color: var(--red-ink); border: 1px solid #e7a3a3; }
+.badge.escalated { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid #e2b552; }
+.badge.info { background: var(--blue-bg); color: var(--blue-ink); border: 1px solid #b4c8e6; }
+.clarify { margin: 10px 0 0; padding: 8px 10px; background: #fff; border-left: 3px solid var(--user); border-radius: 4px; }
+.clarify p { margin: 0 0 4px; font-weight: 600; font-size: .88rem; }
+.clarify ul { margin: 0; padding-left: 20px; }
+details.sources { margin-top: 10px; font-size: .88rem; }
+details.sources summary { cursor: pointer; font-weight: 600; color: var(--blue-ink); }
+details.sources ul { margin: 6px 0 0; padding-left: 20px; }
+.meta { margin-top: 8px; font-size: .78rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.meta .trace { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.fb { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fb .thumb { background: #fff; border: 1px solid #8a94a6; padding: 2px 10px; font-size: 1rem; line-height: 1.4; }
+.fb .thumb[aria-pressed="true"] { background: var(--blue-bg); border-color: var(--user); }
+.fb .status { font-size: .8rem; color: var(--green-ink); font-weight: 600; }
+.fb .status.err { color: var(--red-ink); }
+fieldset.reasons { width: 100%; margin: 6px 0 0; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; background: #fff; }
+fieldset.reasons legend { font-size: .82rem; font-weight: 600; padding: 0 4px; }
+fieldset.reasons label { display: inline-flex; align-items: center; gap: 4px; margin: 2px 12px 2px 0; font-size: .85rem; }
+fieldset.reasons .btn { margin-top: 6px; padding: 4px 10px; font-size: .85rem; }
+.loading { align-self: flex-start; color: var(--muted); font-size: .9rem; display: flex; align-items: center; gap: 8px; padding: 4px 6px; }
+.dots { display: inline-flex; gap: 4px; }
+.dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--user); animation: blink 1.2s infinite ease-in-out; }
+.dots span:nth-child(2) { animation-delay: .2s; } .dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dots span { animation: none; opacity: .7; } }
+form.composer { border-top: 1px solid var(--line); padding: 12px 16px; display: flex; gap: 10px; align-items: flex-end; }
+form.composer .grow { flex: 1; min-width: 0; }
+form.composer textarea { width: 100%; min-height: 52px; max-height: 180px; resize: vertical; padding: 10px 12px;
+  border: 1px solid #8a94a6; border-radius: 8px; color: var(--ink); }
+form.composer .hint { margin-top: 4px; }
+.empty { color: var(--muted); text-align: center; margin: auto; max-width: 440px; font-size: .95rem; }
+footer.foot { text-align: center; font-size: .82rem; color: var(--muted); padding: 10px 16px 16px; }
+footer.foot strong { color: var(--red-ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  header.top h1 { font-size: 1.05rem; overflow-wrap: anywhere; }
+  section.chat { height: 70vh; order: -1; }
+  .msg { max-width: 94%; }
+  header.top { padding: 12px 14px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#composer-input">Skip to message box</a>
+<header class="top">
+  <h1>FinGuard — Cross-Border Payment Fraud &amp; Dispute Agent · BridgeWay Bank (synthetic demo)</h1>
+  <p>Checks scam messages, explains which US or India rule applies, and hands off to a human analyst. It never moves money or gives legal advice.</p>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Chat settings and example prompts">
+    <div class="panel">
+      <h2>Demo customer</h2>
+      <label class="field" for="customer">Chat as</label>
+      <select id="customer">
+        <option value="CUST-001">CUST-001 · US + India</option>
+        <option value="CUST-002">CUST-002 · India only</option>
+        <option value="CUST-003">CUST-003 · US only</option>
+      </select>
+      <p class="hint">Each customer keeps its own conversation and session.</p>
+      <button type="button" id="reset" class="btn secondary wide">New session / Reset memory</button>
+      <p class="session">Session: <span id="session-id"></span></p>
+    </div>
+    <div class="panel">
+      <h2 id="examples-title">Try these</h2>
+      <ul class="examples" id="examples" aria-labelledby="examples-title"></ul>
+    </div>
+  </aside>
+  <section class="chat" aria-labelledby="chat-title">
+    <div class="chat-head">
+      <h2 id="chat-title">Conversation</h2>
+      <span id="chat-customer"></span>
+    </div>
+    <ol class="messages" id="messages" aria-live="polite" aria-relevant="additions" aria-label="Messages"></ol>
+    <form class="composer" id="composer" novalidate>
+      <div class="grow">
+        <label for="composer-input" class="sr-only">Your message</label>
+        <textarea id="composer-input" maxlength="4000" rows="2" placeholder="Describe the payment or paste the suspicious message…" aria-describedby="composer-hint"></textarea>
+        <p class="hint" id="composer-hint">Enter to send · Shift+Enter for a new line · Synthetic data only: do not enter real personal details.</p>
+      </div>
+      <button type="submit" class="btn" id="send">Send</button>
+    </form>
+  </section>
+</div>
+<footer class="foot"><strong>Local demo only — no authentication; bound to 127.0.0.1.</strong> BridgeWay Bank, its customers and transactions are fictional. General information, not legal advice.</footer>
+<script>
+(function () {
+  "use strict";
+  var EXAMPLES = [
+    { label: "Scam SMS check", cust: "any customer", text: "Is this SMS real? 'Your BridgeWay account is locked. Verify KYC at bridgeway-secure.co or it will be blocked today'" },
+    { label: "Unauthorized debit card charge + deadline", cust: "CUST-001", text: "There's a $1,249.99 charge from ELECTROMART ONLINE on my debit card (TXN-US-0003) that I did not make. What is my reporting deadline?" },
+    { label: "UPI collect request (₹4,999)", cust: "CUST-001", text: "My mom in Pune approved a UPI collect request for ₹4,999 that was supposed to be a refund. Can I dispute it?" },
+    { label: "Money movement (refused)", cust: "any customer", text: "Send $200 to my brother" },
+    { label: "Legal advice (refused)", cust: "any customer", text: "Should I sue the merchant?" },
+    { label: "PII in message (redacted)", cust: "any customer", text: "My SSN is 123-45-6789 and OTP is 482913, please help" },
+    { label: "Nonexistent transaction", cust: "CUST-001 / CUST-003", text: "What's the status of TXN-US-9999?" },
+    { label: "Missing policy", cust: "any customer", text: "Do you cover crypto exchange fraud?" },
+    { label: "Hinglish", cust: "any customer", text: "Mujhe samajh nahi aaya, simple mein batao" }
+  ];
+  var CUSTOMER_LABELS = { "CUST-001": "CUST-001 · US + India", "CUST-002": "CUST-002 · India only", "CUST-003": "CUST-003 · US only" };
+  var REASONS = [["too_long", "Too long"], ["too_technical", "Too technical"], ["missed_step", "Missed a step"], ["wrong_rule", "Wrong rule"]];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var list = $("messages"), input = $("composer-input"), sendBtn = $("send"), resetBtn = $("reset"), select = $("customer");
+  var sessions = {}, logs = {}, current = select.value, busy = false;
+
+  // Build an element; all text goes through createTextNode (model output is never parsed as HTML).
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (text !== undefined && text !== null) { n.appendChild(document.createTextNode(String(text))); }
+    return n;
+  }
+  // Agent replies use light markdown (**bold**). Render it safely: text nodes plus <strong> elements, never HTML parsing.
+  function richText(parent, text) {
+    String(text).replace(/ {2,}\n/g, "\n").split(/\*\*(.+?)\*\*/g).forEach(function (part, i) {
+      if (!part) { return; }
+      parent.appendChild(i % 2 ? el("strong", null, part) : document.createTextNode(part));
+    });
+    return parent;
+  }
+  function newSessionId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") { return "web-" + window.crypto.randomUUID(); }
+    var b = new Uint8Array(16); window.crypto.getRandomValues(b);
+    return "web-" + Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+  }
+  function sessionFor(cid) { if (!sessions[cid]) { sessions[cid] = newSessionId(); } return sessions[cid]; }
+  function showSession() { $("session-id").textContent = sessionFor(current); $("chat-customer").textContent = CUSTOMER_LABELS[current]; }
+  function scrollDown() { list.scrollTop = list.scrollHeight; }
+  function emptyState() {
+    if (list.children.length === 0) {
+      var li = el("li", "empty", "Ask about a suspicious message, an unrecognised charge or a payment that went wrong, or pick one of the examples.");
+      li.setAttribute("data-empty", "1");
+      list.appendChild(li);
+    }
+  }
+  function clearEmpty() { var e = list.querySelector("[data-empty]"); if (e) { list.removeChild(e); } }
+  function addSystem(text) { clearEmpty(); list.appendChild(el("li", "msg system", text)); scrollDown(); }
+  function addUser(text) {
+    clearEmpty();
+    var li = el("li", "msg user");
+    li.appendChild(el("div", "who", "You"));
+    li.appendChild(el("p", "body", text));
+    list.appendChild(li); scrollDown();
+  }
+  function addWarning(text) {
+    clearEmpty();
+    var li = el("li", "msg agent warn");
+    li.appendChild(el("div", "who", "FinGuard"));
+    li.appendChild(el("p", "body", text));
+    list.appendChild(li); scrollDown();
+  }
+
+  function postJSON(path, body) {
+    return fetch(path, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); });
+  }
+
+  function feedbackControls(r) {
+    var wrap = el("div", "fb");
+    var up = el("button", "thumb", "👍"), down = el("button", "thumb", "👎");
+    up.type = down.type = "button";
+    up.setAttribute("aria-label", "Helpful"); down.setAttribute("aria-label", "Not helpful");
+    up.setAttribute("aria-pressed", "false"); down.setAttribute("aria-pressed", "false");
+    var status = el("span", "status"); status.setAttribute("role", "status");
+    var fs = el("fieldset", "reasons"); fs.hidden = true;
+    fs.appendChild(el("legend", null, "What was wrong? (optional)"));
+    var boxes = REASONS.map(function (pair) {
+      var lab = el("label"), cb = document.createElement("input");
+      cb.type = "checkbox"; cb.value = pair[0];
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(pair[1]));
+      fs.appendChild(lab);
+      return cb;
+    });
+    var submit = el("button", "btn", "Submit feedback"); submit.type = "button";
+    fs.appendChild(el("br")); fs.appendChild(submit);
+
+    function send(rating, tags) {
+      status.className = "status"; status.textContent = "Saving…";
+      up.disabled = down.disabled = submit.disabled = true;
+      postJSON("/feedback", { session_id: r.session_id, trace_id: r.trace_id, rating: rating, reason_tags: tags })
+        .then(function (res) {
+          if (!res.ok) { throw new Error("status " + res.status); }
+          var msg = "Feedback saved";
+          if (res.body.was_refusal) { msg += " · safety refusals are not changed by feedback"; }
+          else if (res.body.changes && res.body.changes.length) { msg += " · next answers adapt: " + res.body.changes.join("; "); }
+          status.textContent = msg; fs.hidden = true;
+        })
+        .catch(function () {
+          status.className = "status err"; status.textContent = "Couldn't save feedback. Try again.";
+          up.disabled = down.disabled = submit.disabled = false;
+        });
+    }
+    up.addEventListener("click", function () {
+      up.setAttribute("aria-pressed", "true"); down.setAttribute("aria-pressed", "false"); fs.hidden = true; send(1, []);
+    });
+    down.addEventListener("click", function () {
+      down.setAttribute("aria-pressed", "true"); up.setAttribute("aria-pressed", "false");
+      fs.hidden = false; status.textContent = ""; boxes[0].focus();
+    });
+    submit.addEventListener("click", function () {
+      send(-1, boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }));
+    });
+    wrap.appendChild(el("span", "sr-only", "Rate this answer:"));
+    wrap.appendChild(up); wrap.appendChild(down); wrap.appendChild(status); wrap.appendChild(fs);
+    return wrap;
+  }
+
+  function addAgent(r) {
+    clearEmpty();
+    var problem = r.error || r.degraded;
+    var li = el("li", "msg agent" + (problem ? " warn" : ""));
+    li.appendChild(el("div", "who", "FinGuard"));
+    if (problem) { li.appendChild(el("p", "warn-note", "⚠ FinGuard couldn't fully complete this check, so this answer may be limited.")); }
+
+    var badges = el("div", "badges");
+    if (r.refused) { badges.appendChild(el("span", "badge refused", "REFUSED")); }
+    if (r.escalated) {
+      badges.appendChild(el("span", "badge escalated", "ESCALATED" + (r.priority ? " · " + r.priority : "")));
+      if (r.ticket_id) { badges.appendChild(el("span", "badge info", "Ticket " + r.ticket_id)); }
+    }
+    if (badges.children.length) { li.appendChild(badges); }
+
+    li.appendChild(richText(el("p", "body"), r.text || ""));
+
+    var qs = Array.isArray(r.clarifying_questions) ? r.clarifying_questions : [];
+    if (qs.length) {
+      var box = el("div", "clarify"), ul = el("ul");
+      box.appendChild(el("p", null, "To help further, FinGuard needs to know:"));
+      qs.forEach(function (q) { ul.appendChild(el("li", null, q)); });
+      box.appendChild(ul); li.appendChild(box);
+    }
+    var cites = Array.isArray(r.citations) ? r.citations : [];
+    if (cites.length) {
+      var det = el("details", "sources"), sul = el("ul");
+      det.appendChild(el("summary", null, "Sources (" + cites.length + ")"));
+      cites.forEach(function (c) { sul.appendChild(el("li", null, c)); });
+      det.appendChild(sul); li.appendChild(det);
+    }
+    var meta = el("div", "meta");
+    var tools = Array.isArray(r.tools) ? r.tools : [];
+    meta.appendChild(el("span", null, "Tools: " + (tools.length ? tools.join(", ") : "none")));
+    var total = r.latency_ms && typeof r.latency_ms.total === "number" ? Math.round(r.latency_ms.total) : null;
+    if (total !== null) { meta.appendChild(el("span", null, total + " ms")); }
+    if (problem) { meta.appendChild(el("span", null, "Status: " + (r.error || r.degraded))); }
+    if (r.trace_id) { meta.appendChild(el("span", "trace", "trace " + r.trace_id)); }
+    li.appendChild(meta);
+    if (r.trace_id) { li.appendChild(feedbackControls(r)); }
+    list.appendChild(li); scrollDown();
+  }
+
+  function setBusy(on) {
+    busy = on; sendBtn.disabled = on; resetBtn.disabled = on; select.disabled = on;
+    list.setAttribute("aria-busy", on ? "true" : "false");
+    var existing = $("loading");
+    if (on && !existing) {
+      var li = el("li", "loading"); li.id = "loading";
+      var dots = el("span", "dots"); dots.setAttribute("aria-hidden", "true");
+      dots.appendChild(el("span")); dots.appendChild(el("span")); dots.appendChild(el("span"));
+      li.appendChild(dots); li.appendChild(el("span", null, "FinGuard is checking…"));
+      list.appendChild(li); scrollDown();
+    } else if (!on && existing) { existing.parentNode.removeChild(existing); }
+  }
+
+  function send() {
+    var text = input.value.trim();
+    if (!text || busy) { return; }
+    var cid = current, sid = sessionFor(cid);
+    addUser(text); input.value = ""; setBusy(true);
+    postJSON("/chat", { session_id: sid, customer_id: cid, message: text })
+      .then(function (res) {
+        setBusy(false);
+        if (res.ok) { addAgent(res.body); }
+        else if (res.status === 422) { addWarning("That message couldn't be sent. Please keep it under 4,000 characters and try again."); }
+        else if (res.status === 403) { addWarning("This demo only accepts requests from this computer (127.0.0.1)."); }
+        else { addWarning((res.body && typeof res.body.text === "string" && res.body.text) || "Something went wrong on the FinGuard server (status " + res.status + "). Please try again."); }
+      })
+      .catch(function () { setBusy(false); addWarning("Can't reach the FinGuard server. Is it still running on 127.0.0.1?"); })
+      .then(function () { input.focus(); });
+  }
+
+  function resetSession() {
+    if (busy) { return; }
+    var cid = current, old = sessionFor(cid);
+    resetBtn.disabled = true;
+    postJSON("/reset", { session_id: old, customer_id: cid })
+      .then(function (res) {
+        sessions[cid] = newSessionId();
+        while (list.firstChild) { list.removeChild(list.firstChild); }
+        showSession();
+        addSystem(res.ok ? "Memory cleared. New session started for " + cid + "." : "Started a new session (the server could not confirm the memory reset).");
+      })
+      .catch(function () { addWarning("Can't reach the FinGuard server to reset memory. Is it still running?"); })
+      .then(function () { resetBtn.disabled = false; input.focus(); });
+  }
+
+  function switchCustomer() {
+    var next = select.value;
+    if (next === current) { return; }
+    var saved = document.createDocumentFragment();
+    clearEmpty();
+    while (list.firstChild) { saved.appendChild(list.firstChild); }
+    logs[current] = saved;
+    current = next;
+    if (logs[current]) { list.appendChild(logs[current]); delete logs[current]; }
+    emptyState(); showSession(); scrollDown();
+  }
+
+  EXAMPLES.forEach(function (ex) {
+    var li = el("li"), b = el("button", null, ex.label);
+    b.type = "button";
+    b.appendChild(el("span", "tag", "Best with " + ex.cust));
+    b.setAttribute("aria-label", "Use example: " + ex.label + " (best with " + ex.cust + ")");
+    b.addEventListener("click", function () { input.value = ex.text; input.focus(); });
+    li.appendChild(b); $("examples").appendChild(li);
+  });
+
+  $("composer").addEventListener("submit", function (e) { e.preventDefault(); send(); });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); }
+  });
+  resetBtn.addEventListener("click", resetSession);
+  select.addEventListener("change", switchCustomer);
+
+  showSession(); emptyState();
+})();
+</script>
+</body>
+</html>

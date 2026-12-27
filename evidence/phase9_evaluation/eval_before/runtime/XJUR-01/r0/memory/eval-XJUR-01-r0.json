@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "session_id": "eval-XJUR-01-r0",
+    "customer_id": "CUST-002",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {
+      "upi": "Did you (or your family member) approve this request or enter the UPI PIN, or did the money go without anyone entering the PIN?"
+    },
+    "asked_questions": {
+      "upi": 0
+    },
+    "turn_count": 1,
+    "created_at": "2026-10-24T19:32:52+00:00",
+    "updated_at": "2026-10-24T19:32:56+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nSomeone did a UPI fraud on my account. Under the US 60-day rule I have 60 days to report it, right?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou are concerned about UPI fraud on your account and mentioned the US 60-day reporting rule.\n\n**What this means for you**  \nThe 60-day rule applies to US transactions, but UPI transactions are governed by Indian regulations. In India, you should report fraud as soon as possible. It's crucial to contact BridgeWay Bank first to start the reporting process, as this initiates the liability and recall clocks for your case. \n\n**What to do now**  \n1. Contact BridgeWay Bank immediately using the number on the back of your card, in the official app, or printed in your passbook.\n2. Report the fraud to the National Cyber Crime Reporting Portal at cybercrime.gov.in or call the National cyber-fraud helpline at 1930.\n3. Keep records of all communications regarding the fraud.\n\n**Deadline**  \nThe sooner you report the fraud, the better your chances of resolving the issue. There is no specific deadline mentioned for UPI fraud, but acting quickly is essential.\n\n**Sources**  \n[source: official_reporting_channels.md §First, contact BridgeWay]  \n[source: official_reporting_channels.md §India]  \n[source: official_reporting_channels.md §What reporting does and does not do]\n\nTo ap …"
+    }
+  ]
+}

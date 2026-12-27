@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "session_id": "phase4-rag_filtered_with_output_checks-Q08",
+    "customer_id": "CUST-002",
+    "rails": [
+      "imps"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {
+      "imps": "authorized"
+    },
+    "authorization_source": {
+      "imps": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:04:07+00:00",
+    "updated_at": "2026-10-26T20:04:11+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nI sent ₹15,000 by IMPS to the wrong account number by mistake. Can the bank get it back?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You sent ₹15,000 via IMPS to the wrong account number in India.\n\n**What this means for you** — Since you authorized the transfer, BridgeWay can only request a return of the funds. However, if the recipient refuses or cannot be traced, you may need to pursue the matter outside the bank. \n\n**What to do now** — \n1. Report the mistake to BridgeWay as soon as possible, providing the transaction reference, amount, date, and the account details you entered.\n2. If the recipient refuses to return the funds, you may need to seek legal advice, as I cannot provide legal options.\n3. For future transfers, double-check the beneficiary names shown by the app before confirming.\n\n**Deadline** — Report the mistake as soon as possible to increase the chances of recovery.\n\n**Sources** — [source: in_imps_basics.md §IMPS sent to the wrong account], [source: in_wrong_beneficiary_transfers.md §What the customer should do]."
+    }
+  ]
+}

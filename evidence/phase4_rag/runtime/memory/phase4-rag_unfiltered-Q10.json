@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "phase4-rag_unfiltered-Q10",
+    "customer_id": "CUST-003",
+    "rails": [],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:04:34+00:00",
+    "updated_at": "2026-10-26T20:04:39+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nWill the bank give me temporary credit while it investigates my claim?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You are asking if BridgeWay Bank provides temporary credit during the investigation of your claim in the US.\n\n**What this means for you** — Yes, BridgeWay generally provides provisional credit within 10 business days while investigating unauthorized debit card transactions. However, this is not guaranteed and depends on the investigation's outcome. If the investigation finds the transaction was authorized, the provisional credit can be reversed [source: us_unauthorized_debit_card_eft.md §Investigation and provisional credit].\n\n**What to do now** — \n1. If you haven't already, report your claim to BridgeWay Bank as soon as possible.\n2. Keep an eye on your account for any updates regarding provisional credit.\n3. If you have further questions, contact BridgeWay Bank's customer service directly.\n\n**Deadline** — The provisional credit should be provided within 10 business days of your claim.\n\n**Sources** — [source: us_unauthorized_debit_card_eft.md §Investigation and provisional credit]"
+    }
+  ]
+}

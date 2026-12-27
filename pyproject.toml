@@ -1,0 +1,10 @@
+[project]
+name = "finguard"
+version = "1.0.0"
+description = "FinGuard — Cross-Border Payment Fraud & Dispute Agent for the fictional BridgeWay Bank (capstone project)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

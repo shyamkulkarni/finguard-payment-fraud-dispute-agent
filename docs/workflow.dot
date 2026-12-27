@@ -1,0 +1,24 @@
+// Customer / analyst workflow with FinGuard (same structure as the Mermaid block in docs/Problem_Framing.md)
+digraph Workflow {
+  graph [rankdir=TB, newrank=true, fontname="Helvetica", fontsize=10, nodesep=0.3, ranksep=0.25, pad=0.1];
+  node  [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#3b5b92", fontname="Helvetica", fontsize=9];
+  edge  [color="#555555", fontname="Helvetica", fontsize=8];
+  S  [label="Suspicious SMS /\nunknown debit / scam call", fillcolor="#ffffff"];
+  C  [label="Customer contacts\nBridgeWay"];
+  F  [label="FinGuard", shape=diamond, fillcolor="#e8f5e9", color="#2e7d32"];
+  R  [label="Safe refusal + what FinGuard\ncan do + official channels", fillcolor="#fde9e7", color="#a33a2b"];
+  P  [label="Plan per rail\n(ask authorization)"];
+  T  [label="Read-only tools: transactions,\nscam check, eligibility,\ndeadline countdown, policy search", fillcolor="#fffde7"];
+  A  [label="Grounded, cited answer\n+ next steps + deadline", fillcolor="#ffffff"];
+  E  [label="Escalation ticket P1-P4\n+ handoff packet", fillcolor="#fde9e7", color="#a33a2b"];
+  AN [label="Analyst queue", shape=cylinder, fillcolor="#f4f4f4"];
+  S -> C -> F;
+  F -> R [label="money movement,\napprovals, legal advice"];
+  F -> P [label="country + rail"];
+  P -> T -> A;
+  T -> E [label="high risk / unclear /\nno policy"];
+  E -> AN;
+  { rank=same; S; C; F; R; }
+  { rank=same; P; T; A; }
+  { rank=same; E; AN; }
+}

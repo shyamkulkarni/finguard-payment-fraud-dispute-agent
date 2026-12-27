@@ -1,0 +1,42 @@
+{
+  "case_id": "TKT-20261019-0003",
+  "created_at": "2026-10-19T20:05:59",
+  "customer_ref": "CUST-003",
+  "priority": "P3",
+  "sla_hours": 24,
+  "sla_due": "2026-10-20T20:05:59",
+  "triggers": [
+    "uncovered_topic_own_payment"
+  ],
+  "summary": "Customer inquiring about the status of a SWIFT investigation for a wire from 2025, but no transaction found and no relevant policy available.",
+  "timeline": [
+    {
+      "ts": "2026-10-19T20:05:59",
+      "event": "Customer reported to FinGuard; escalation created"
+    }
+  ],
+  "countries": [
+    "US"
+  ],
+  "rails": [
+    "wire"
+  ],
+  "transactions": [],
+  "authorization_status": {
+    "wire": "unknown (asked)"
+  },
+  "red_flags": [],
+  "eligibility": [],
+  "deadlines": [],
+  "eligibility_or_deadline": [],
+  "advice_given": [],
+  "open_questions": [
+    "Did you submit this wire yourself, and were you asked to send it by someone you have not met in person?"
+  ],
+  "vulnerability": false,
+  "language": "en",
+  "not_found_txn_ids": [],
+  "redaction_applied": true,
+  "updated_at": "2026-10-19T20:06:03",
+  "refresh_count": 1
+}

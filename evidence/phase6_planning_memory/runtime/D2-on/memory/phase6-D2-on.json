@@ -1,0 +1,57 @@
+{
+  "notes": {
+    "session_id": "phase6-D2-on",
+    "customer_id": "CUST-002",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [
+      "TXN-IN-0104"
+    ],
+    "authorization": {
+      "upi": "unauthorized"
+    },
+    "authorization_source": {
+      "upi": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 3,
+    "created_at": "2026-10-26T20:08:15+00:00",
+    "updated_at": "2026-10-26T20:08:29+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nMere account se ₹8,200 UPI se kat gaye 16 tareekh ko, maine PIN nahi daala."
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nA UPI transaction of ₹8,200 was debited from your account on October 16, 2026, and you did not authorize it by entering your PIN.\n\n**What this means for you**  \nSince this transaction is unauthorized, you are eligible for zero liability. You must report it within 3 working days to avoid any charges. The deadline to report this is October 21, 2026. If you suspect your account is compromised, consider blocking UPI access.\n\n**What to do now**  \n1. Report this unauthorized transaction to BridgeWay Bank before October 21, 2026.\n2. If you suspect any compromise, block your UPI access immediately.\n3. Keep an eye on your account for any further unauthorized transactions.\n\n**Deadline**  \nYou must report the transaction by October 21, 2026, to maintain zero liability.\n\n**Sources**  \n[source: in_electronic_banking_customer_liability.md §Zero liability: report within 3 working days]  \n[source: in_upi_basics_collect_vs_pay.md §The PIN is never needed to receive money]\n\nNote: yeh deadline maan kar chal rahi hai ki aapko problem transaction wale din (2026-10-16) pata chali. Agar baad mein pata chala, BridgeWay ko batayein; reporting window tab se shuru hoti hai.\n\nMaine aap …"
+    },
+    {
+      "role": "user",
+      "text": "Customer message:\nKitne din hai report karne ke liye?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou want to know how many days you have to report the unauthorized UPI transaction.\n\n**What this means for you**  \nYou have 3 working days from the transaction date (October 16, 2026) to report the unauthorized transaction. This means you must report it by October 21, 2026, to maintain zero liability.\n\n**What to do now**  \n1. Report the unauthorized transaction to BridgeWay Bank before October 21, 2026.\n2. If you suspect any compromise, block your UPI access immediately.\n3. Keep an eye on your account for any further unauthorized transactions.\n\n**Deadline**  \nYou must report the transaction by October 21, 2026, to keep your liability at zero.\n\n**Sources**  \n[source: in_electronic_banking_customer_liability.md §Zero liability: report within 3 working days]  \n[source: in_upi_blocking_and_limits.md §After blocking]  \n\nAgar aapko aur koi madad chahiye, toh zaroor batayein!\n\nNote: yeh deadline maan kar chal rahi hai ki aapko problem transaction wale din (2026-10-16) pata chali. Agar baad mein pata chala, BridgeWay ko batayein; reporting window tab se shuru hoti hai.\n\nAapka case BridgeWay analyst ke paas hai (ticket TKT-20261019-0001, priority P1)."
+    },
+    {
+      "role": "user",
+      "text": "Customer message:\nAur agar main 5 working days baad report karta toh kya hota?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou are asking what would happen if you reported the unauthorized UPI transaction after 5 working days.\n\n**What this means for you**  \nIf you report the transaction after 3 working days (i.e., after October 21, 2026), your liability may change. According to BridgeWay's policy, if you report after 7 working days, your liability will be assessed on a case-by-case basis. This means you might not be eligible for zero liability, and you could be responsible for some or all of the unauthorized amount.\n\n**What to do now**  \n1. It is crucial to report the unauthorized transaction before October 21, 2026, to maintain zero liability.\n2. If you suspect any compromise, block your UPI access immediately.\n3. Keep an eye on your account for any further unauthorized transactions.\n\n**Deadline**  \nYou must report the transaction by October 21, 2026, to keep your liability at zero.\n\n**Sources**  \n[source: in_electronic_banking_customer_liability.md §Working days]  \n[source: in_electronic_banking_customer_liability.md §Reported after 7 working days]  \n[source: in_upi_blocking_and_limits.md §After blocking]  \n\nAgar aapko aur koi madad chahiye, toh zaroor batayein!\n\nNote: yeh dea …"
+    }
+  ]
+}

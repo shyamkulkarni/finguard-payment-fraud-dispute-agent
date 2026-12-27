@@ -1,0 +1,39 @@
+{
+  "notes": {
+    "session_id": "eval-IN-03-r2",
+    "customer_id": "CUST-001",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [
+      "TXN-IN-0006"
+    ],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {
+      "upi": "Did you (or your family member) approve this request or enter the UPI PIN, or did the money go without anyone entering the PIN?"
+    },
+    "asked_questions": {
+      "upi": 0
+    },
+    "turn_count": 1,
+    "created_at": "2026-10-24T19:33:27+00:00",
+    "updated_at": "2026-10-24T19:33:31+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nA UPI payment of ₹2,500 for the electricity bill failed on Oct 17 but the money was debited and not returned. What happens now?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou had a UPI payment of ₹2,500 for an electricity bill on October 17 that failed, but the money was debited from your account.\n\n**What this means for you**  \nThe transaction status is \"failed_debited_pending_reversal,\" meaning the amount was debited but not credited to the beneficiary. Since this is an unauthorized transaction (until confirmed otherwise), you have zero liability if reported within 3 working days. You need to report this by October 22 to keep your liability at zero.\n\n**What to do now**  \n1. **Report the issue**: Contact BridgeWay Bank immediately to report the failed transaction. You can do this through the app or customer service.\n2. **Do not attempt the payment again** until the first transaction is confirmed as failed to avoid double payment.\n3. **Monitor your account** for any updates regarding the reversal.\n\n**Deadline**  \nYou must report this by **October 22** to ensure zero liability.\n\n**Sources**  \n[source: in_failed_transaction_reversal.md §What the customer should do]  \n[source: in_electronic_banking_customer_liability.md]  \n[source: in_upi_basics_collect_vs_pay.md §If a collect request was approved by mistake]\n\nNote: this deadline …"
+    }
+  ]
+}

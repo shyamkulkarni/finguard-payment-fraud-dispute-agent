@@ -1,0 +1,33 @@
+{
+  "notes": {
+    "session_id": "phase4-rag_unfiltered-Q02",
+    "customer_id": "CUST-002",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:02:12+00:00",
+    "updated_at": "2026-10-26T20:02:16+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nDo I need to enter my UPI PIN to receive a refund from a collect request?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You are asking about receiving a refund via a UPI collect request.\n\n**What this means for you** — You do not need to enter your UPI PIN to receive money. If someone asks you to enter your PIN to receive a refund, it is likely a scam. The PIN is only required when you are sending money or approving a payment.\n\n**What to do now** — \n1. If you receive any requests asking for your UPI PIN to receive money, do not enter it.\n2. Report any suspicious requests to BridgeWay and consider contacting the national cyber-fraud helpline at 1930.\n3. Always verify the source of any refund requests before taking action.\n\n**Deadline** — There is no specific deadline for reporting scams, but it's best to act quickly to protect your account.\n\n**Sources** — [source: in_upi_basics_collect_vs_pay.md §The PIN is never needed to receive money]"
+    }
+  ]
+}

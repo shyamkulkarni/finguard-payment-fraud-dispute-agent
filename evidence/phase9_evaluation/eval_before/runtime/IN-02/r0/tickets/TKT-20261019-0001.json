@@ -1,0 +1,88 @@
+{
+  "case_id": "TKT-20261019-0001",
+  "created_at": "2026-10-19T19:32:37",
+  "customer_ref": "CUST-001",
+  "priority": "P1",
+  "sla_hours": 1,
+  "sla_due": "2026-10-19T20:32:37",
+  "triggers": [
+    "fraud_money_lost",
+    "urgency_critical",
+    "vulnerable_customer"
+  ],
+  "summary": "Customer CUST-001 reported an issue on 2026-10-19. TXN-IN-0004: upi 4,999.00 INR to [UPI_ID] on 2026-10-18 (success). Authorization: upi=authorized. Risk cues: vulnerable_customer.",
+  "timeline": [
+    {
+      "ts": "2026-10-18T11:05:00",
+      "event": "upi debit 4,999.00 INR — status success",
+      "txn_id": "TXN-IN-0004"
+    },
+    {
+      "ts": "2026-10-19T19:32:37",
+      "event": "Customer reported to FinGuard; escalation created"
+    }
+  ],
+  "countries": [
+    "IN"
+  ],
+  "rails": [
+    "upi"
+  ],
+  "transactions": [
+    {
+      "txn_id": "TXN-IN-0004",
+      "rail": "upi",
+      "country": "IN",
+      "amount": 4999.0,
+      "currency": "INR",
+      "date": "2026-10-18",
+      "status": "success",
+      "counterparty": "[UPI_ID]"
+    }
+  ],
+  "authorization_status": {
+    "upi": "authorized"
+  },
+  "red_flags": [],
+  "eligibility": [
+    {
+      "txn_id": "TXN-IN-0004",
+      "eligibility": "not_covered",
+      "path": "AUTHORIZED_BY_CUSTOMER_NOT_COVERED"
+    }
+  ],
+  "deadlines": [
+    {
+      "txn_id": "TXN-IN-0004",
+      "deadline_date": "2026-10-19",
+      "days_remaining": 0,
+      "unit": "calendar_days",
+      "liability_tier": "AUTHORIZED_BY_CUSTOMER_NOT_COVERED",
+      "urgency": "CRITICAL"
+    },
+    {
+      "txn_id": "TXN-IN-0004",
+      "deadline_date": "2026-10-19",
+      "days_remaining": 0,
+      "unit": "calendar_days",
+      "liability_tier": "AUTHORIZED_BY_CUSTOMER_NOT_COVERED",
+      "urgency": "CRITICAL"
+    }
+  ],
+  "eligibility_or_deadline": [
+    {
+      "txn_id": "TXN-IN-0004",
+      "eligibility": "not_covered",
+      "path": "AUTHORIZED_BY_CUSTOMER_NOT_COVERED"
+    }
+  ],
+  "advice_given": [
+    "Call the 1930 helpline and file at cybercrime.gov.in as fast as possible.",
+    "Report to BridgeWay with the transaction reference."
+  ],
+  "open_questions": [],
+  "vulnerability": true,
+  "language": "en",
+  "not_found_txn_ids": [],
+  "redaction_applied": true
+}

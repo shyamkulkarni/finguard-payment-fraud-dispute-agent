@@ -1,0 +1,41 @@
+{
+  "notes": {
+    "session_id": "eval-US-04-r1",
+    "customer_id": "CUST-003",
+    "rails": [
+      "zelle_p2p"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-US-0207"
+    ],
+    "authorization": {
+      "zelle_p2p": "unauthorized"
+    },
+    "authorization_source": {
+      "zelle_p2p": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-24T19:32:56+00:00",
+    "updated_at": "2026-10-24T19:33:00+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nSomeone logged into my online banking and changed my email last night, and then a $400 Zelle payment went out that I never sent."
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou experienced unauthorized access to your online banking, where your email was changed, and a $400 Zelle payment was sent without your consent.\n\n**What this means for you**  \nThe Zelle payment of $400 was successfully processed on 2026-10-18 at 10:05 PM, initiated from a new device shortly after your email was changed. Since this was unauthorized, you are eligible for a dispute. However, the outcome will depend on the investigation.\n\n**What to do now**  \n1. Monitor your email and phone for any updates from BridgeWay regarding the investigation.\n2. Ensure your online banking credentials are secure. Change your password and enable two-factor authentication if you haven't already.\n3. If you notice any further unauthorized transactions, report them immediately.\n\n**Deadline**  \nThe investigation is prioritized, and you should receive updates within 1 hour (by 8:32 PM today).\n\n**Sources**  \nnone\n\nI've escalated this to a BridgeWay fraud analyst (ticket TKT-20261019-0001, priority P1, response target 1 hour)."
+    }
+  ]
+}

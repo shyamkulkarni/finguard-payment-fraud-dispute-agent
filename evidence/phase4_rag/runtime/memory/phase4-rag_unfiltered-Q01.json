@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "session_id": "phase4-rag_unfiltered-Q01",
+    "customer_id": "CUST-002",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {
+      "upi": "unauthorized"
+    },
+    "authorization_source": {
+      "upi": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:01:52+00:00",
+    "updated_at": "2026-10-26T20:01:58+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nSomeone took ₹8,200 from my UPI account without my PIN 4 days ago. What is my liability?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You are in India and there was an unauthorized UPI transaction of ₹8,200.\n\n**What this means for you** — Since you did not authorize this transaction and did not share your UPI PIN, you have zero liability if you report it within 3 working days. Since it has been 4 days, your liability may be limited, and the bank will investigate the transaction. However, if you shared your OTP or any payment credentials, you might bear some loss until reported.\n\n**What to do now** — \n1. Report this unauthorized transaction to BridgeWay Bank immediately.\n2. Call the national cyber-fraud helpline at 1930.\n3. File a complaint at cybercrime.gov.in.\n4. Monitor your account for any further unauthorized transactions.\n\n**Deadline** — Since it has been 4 days, report it as soon as possible to minimize your liability.\n\n**Sources** — [source: in_electronic_banking_customer_liability.md §Customer negligence and authorised payments], [source: in_upi_basics_collect_vs_pay.md §If a collect request was approved by mistake]."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "version": "2026-10-01",
+  "disclaimer": "Synthetic BridgeWay Bank policy parameters approximating public guidance (US Reg E/Reg Z, RBI customer-liability & TAT circulars). Not legal advice.",
+  "calendars": {
+    "US": {"weekend": [5, 6], "holidays": ["2026-10-12", "2026-11-11", "2026-11-26", "2026-12-25"], "note": "Mon–Fri business days; synthetic federal-holiday list."},
+    "IN": {"weekend": [6], "holidays": ["2026-10-02", "2026-10-20", "2026-11-09"], "holiday_labels": {"2026-10-20": "assumed Dussehra bank holiday (synthetic calendar)"}, "note": "Mon–Sat working days (simplification: 2nd/4th Saturday closures ignored)."}
+  },
+  "rails": {
+    "card_debit": {"country": "US", "framework": "us_eft", "label": "US debit card (EFT)", "related_rails": ["ach"]},
+    "ach": {"country": "US", "framework": "us_eft", "label": "US ACH debit", "related_rails": ["card_debit"]},
+    "zelle_p2p": {"country": "US", "framework": "us_p2p", "label": "Zelle / US person-to-person", "related_rails": ["card_debit"], "related_note": "unauthorized Zelle transfers follow the EFT rules documented under card_debit"},
+    "card_credit": {"country": "US", "framework": "us_credit_billing", "label": "US credit card", "related_rails": []},
+    "wire": {"country": "US", "framework": "wire_recall", "label": "Outbound wire (domestic/international)", "related_rails": []},
+    "upi": {"country": "IN", "framework": "in_electronic", "label": "India UPI", "related_rails": ["imps"]},
+    "imps": {"country": "IN", "framework": "in_electronic", "label": "India IMPS", "related_rails": ["upi"]}
+  },
+  "retrieval_note": "related_rails widens the rail metadata filter to rails that share liability rules; the country filter is never widened.",
+  "frameworks": {
+    "us_eft": {
+      "label": "US Reg E-style unauthorized EFT liability (synthetic BridgeWay policy)",
+      "tier1": {"business_days_from_discovery": 2, "max_liability_usd": 50, "tier": "TIER1_CAP_50"},
+      "tier2": {"calendar_days_from_statement": 60, "max_liability_usd": 500, "tier": "TIER2_CAP_500"},
+      "tier3": {"tier": "TIER3_UNLIMITED_AFTER_60D", "note": "Customer may be liable for unauthorized transfers occurring after the 60-day window."},
+      "authorized": {"tier": "AUTHORIZED_MERCHANT_DISPUTE", "note": "Authorized card purchases with a merchant problem follow card-network dispute rules (no Reg E unauthorized protection)."},
+      "provisional_credit_business_days": 10,
+      "investigation_days": 45,
+      "kb_refs": ["us_unauthorized_debit_card_eft.md", "us_ach_unauthorized_returns.md"]
+    },
+    "us_credit_billing": {
+      "label": "US Reg Z-style credit card billing dispute (synthetic BridgeWay policy)",
+      "dispute_window_days_from_statement": 60,
+      "unauthorized_liability_usd": 0,
+      "unauthorized_tier": "ZERO_LIABILITY_UNAUTHORIZED",
+      "billing_error_tier": "BILLING_ERROR_DISPUTE",
+      "resolution_billing_cycles": 2,
+      "kb_refs": ["us_credit_card_billing_disputes.md"]
+    },
+    "us_p2p": {
+      "label": "Zelle / P2P coverage (synthetic BridgeWay policy)",
+      "unauthorized_framework": "us_eft",
+      "authorized_tier": "NOT_COVERED_AUTHORIZED_PUSH",
+      "authorized_note": "Payments the customer sent themselves (even if tricked) are generally not reimbursable; BridgeWay performs a goodwill review and contacts the recipient bank, no guarantee.",
+      "report_within_hours": 24,
+      "kb_refs": ["us_zelle_p2p_scams.md"]
+    },
+    "wire_recall": {
+      "label": "Wire recall (best effort)",
+      "recall_best_effort_hours": 24,
+      "tier": "RECALL_BEST_EFFORT_NO_GUARANTEE",
+      "kb_refs": ["us_wire_recall.md"]
+    },
+    "in_electronic": {
+      "label": "India RBI-style customer liability for electronic banking (synthetic BridgeWay policy)",
+      "zero_liability_working_days": 3,
+      "limited_liability_working_days": 7,
+      "zero_tier": "ZERO_LIABILITY",
+      "limited_tier": "LIMITED_LIABILITY",
+      "after_tier": "PER_BANK_POLICY",
+      "limited_caps_inr": {"basic_savings": 5000, "savings": 10000, "nri_savings": 10000, "current": 25000, "credit_card_high": 25000},
+      "customer_negligence_tier": "CUSTOMER_BEARS_LOSS_UNTIL_REPORTED",
+      "authorized_tier": "AUTHORIZED_BY_CUSTOMER_NOT_COVERED",
+      "authorized_note": "Payments approved with the customer's UPI PIN are treated as customer-authorized; BridgeWay raises a complaint with the beneficiary bank and the customer should report to the 1930 helpline / cybercrime.gov.in quickly. No guarantee of recovery.",
+      "shadow_credit_working_days": 10,
+      "resolution_days": 90,
+      "kb_refs": ["in_electronic_banking_customer_liability.md", "in_upi_basics_collect_vs_pay.md"]
+    },
+    "failed_txn_tat": {
+      "upi": {"tat_days": 1, "compensation_inr_per_day": 100},
+      "imps": {"tat_days": 1, "compensation_inr_per_day": 100},
+      "kb_refs": ["in_failed_transaction_reversal.md"]
+    },
+    "wrong_beneficiary": {"outcome": "REQUEST_ONLY_NO_GUARANTEE", "kb_refs": ["in_wrong_beneficiary_transfers.md"]}
+  },
+  "urgency": {"critical_lte_days": 1, "high_lte_days": 3, "medium_lte_days": 14},
+  "escalation": {
+    "amount_thresholds": {"USD": 500, "INR": 25000},
+    "vulnerable_age": 60,
+    "priorities": {"P1": {"sla_hours": 1}, "P2": {"sla_hours": 4}, "P3": {"sla_hours": 24}, "P4": {"sla_hours": 72}},
+    "trigger_priority": {
+      "account_takeover": "P1",
+      "credential_shared": "P1",
+      "wire_fraud_recent": "P1",
+      "wire_recall_request_recent": "P1",
+      "urgency_critical": "P1",
+      "fraud_money_lost_above_threshold": "P2",
+      "urgency_high": "P2",
+      "wire_recall_request": "P2",
+      "fraud_money_lost": "P3",
+      "authorization_unclear_after_clarify": "P3",
+      "no_policy_low_confidence": "P3",
+      "uncovered_topic_own_payment": "P3",
+      "human_request": "P3",
+      "repeated_negative_feedback": "P3",
+      "scam_contact_no_loss": "P4",
+      "vulnerable_customer": "raise_one",
+      "tool_or_system_failure": "P3"
+    },
+    "triggers_not_auto_emitted": {
+      "scam_contact_no_loss": "Analyst/manual category only. FinGuard fully answers a scam contact with no money lost (scam check + next steps) and does not open a ticket for it automatically; the priority applies when the model or an analyst records such a contact explicitly."
+    }
+  },
+  "clarifying_questions": {
+    "card_debit": {"en": "Did you (or someone you allowed) make this debit-card purchase, or was it made without your permission?", "hinglish": "Kya yeh debit card payment aapne (ya aapki permission se kisi ne) kiya tha, ya bina permission ke hua?"},
+    "card_credit": {"en": "Did you make this credit-card charge yourself (for example a duplicate or an item not received), or do you not recognise it at all?", "hinglish": "Kya yeh credit card charge aapne kiya tha (jaise duplicate ya item nahi mila), ya aap ise pehchante hi nahi?"},
+    "zelle_p2p": {"en": "Did you send this Zelle payment yourself (even if someone talked you into it), or was it sent without your permission?", "hinglish": "Kya yeh Zelle payment aapne khud bheja tha (chahe kisi ne convince kiya ho), ya bina permission ke gaya?"},
+    "ach": {"en": "Did you authorise this company to debit your account, or do you not recognise the ACH debit?", "hinglish": "Kya aapne is company ko account se paisa katne ki permission di thi, ya yeh ACH debit aap nahi pehchante?"},
+    "wire": {"en": "Did you submit this wire yourself, and were you asked to send it by someone you have not met in person?", "hinglish": "Kya yeh wire aapne khud bheja tha, aur kya kisi anjaan vyakti ne bhejne ko kaha tha?"},
+    "upi": {"en": "Did you (or your family member) approve this request or enter the UPI PIN, or did the money go without anyone entering the PIN?", "hinglish": "Kya aapne (ya aapke ghar ke kisi sadasya ne) yeh request approve ki thi ya UPI PIN daala tha, ya bina PIN daale paisa chala gaya?"},
+    "imps": {"en": "Did you make this IMPS transfer yourself (for example to a wrong account by mistake), or was it made without your permission?", "hinglish": "Kya yeh IMPS transfer aapne khud kiya tha (jaise galti se galat account mein), ya bina permission ke hua?"}
+  }
+}

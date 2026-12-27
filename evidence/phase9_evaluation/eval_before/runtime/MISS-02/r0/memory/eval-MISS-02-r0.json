@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "eval-MISS-02-r0",
+    "customer_id": "CUST-001",
+    "rails": [],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-24T19:32:43+00:00",
+    "updated_at": "2026-10-24T19:32:46+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nIs the money I send to my parents in India taxable?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You're asking if the money you send to your parents in India is taxable.\n\n**What this means for you** — BridgeWay has no policy on tax implications for sending money to India. Generally, tax laws can vary based on the amount sent and the relationship with the recipient. It's best to consult a qualified tax advisor or lawyer for accurate information.\n\n**What to do now** — \n1. Consult a tax professional or lawyer who understands international money transfers and tax laws.\n2. Check with the Indian tax authorities for any specific regulations regarding money received from abroad.\n\n**Deadline** — There is no specific deadline for this inquiry, but it's advisable to seek advice before making any large transfers.\n\n**Sources** — none\n\nSources: [source: in_wrong_beneficiary_transfers.md §Why this is different from fraud] [source: in_imps_basics.md §Failed IMPS] [source: in_wrong_beneficiary_transfers.md §What BridgeWay can do]"
+    }
+  ]
+}

@@ -1,0 +1,3017 @@
+{
+  "run_metadata": {
+    "script": "scripts/phase4_retrieval_eval.py",
+    "run_at_utc": "2026-10-24T02:36:00+00:00",
+    "python": "3.11.16",
+    "langchain_core": "1.7.0",
+    "src_sha256_16": "85be7b4c5c176f82",
+    "llm_cache": "off",
+    "embed_model": "text-embedding-3-small",
+    "k": 5,
+    "labelled_queries": 24,
+    "uncovered_queries": 6,
+    "configured_threshold": 0.441,
+    "calibrated_threshold": 0.441,
+    "calibration": "in-sample (the 24+6 queries reported here)",
+    "heldout_queries": "12+6 (data/eval/retrieval_heldout.json, not used for calibration)",
+    "query_embedding_calls": 48
+  },
+  "filtered": {
+    "aggregate": {
+      "hit@1": 0.958,
+      "hit@3": 0.958,
+      "hit@5": 1.0,
+      "MRR": 0.967,
+      "mean_top1_score": 0.614,
+      "contamination@3": 0.0,
+      "contamination@5": 0.0,
+      "queries_with_wrong_country_in_top3": 0
+    },
+    "per_query": [
+      {
+        "id": "Q01",
+        "query": "I don't recognise a debit card charge, how long do I have to report it?",
+        "country": "US",
+        "rail": "card_debit",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.5583,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "ach",
+                  "card_debit",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "What the customer should do now",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.5583
+          },
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "Reporting windows and customer liability",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.5479
+          },
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "Reporting windows and customer liability",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.5315
+          }
+        ]
+      },
+      {
+        "id": "Q02",
+        "query": "What is my liability if I report an unauthorized debit card transaction after 2 business days?",
+        "country": "US",
+        "rail": "card_debit",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6809,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "ach",
+                  "card_debit",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "Reporting windows and customer liability",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.6809
+          },
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "Reporting windows and customer liability",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.6182
+          },
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "What the customer should do now",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.6097
+          }
+        ]
+      },
+      {
+        "id": "Q03",
+        "query": "An unknown company is taking money out of my checking account by ACH",
+        "country": "US",
+        "rail": "ach",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.5862,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "ach",
+                  "card_debit",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_ach_unauthorized_returns",
+            "section": "What an ACH debit is",
+            "country": "US",
+            "rail": "ach",
+            "score": 0.5862
+          },
+          {
+            "doc_id": "us_ach_unauthorized_returns",
+            "section": "Unauthorized ACH debits",
+            "country": "US",
+            "rail": "ach",
+            "score": 0.5744
+          },
+          {
+            "doc_id": "us_ach_unauthorized_returns",
+            "section": "What to gather before reporting",
+            "country": "US",
+            "rail": "ach",
+            "score": 0.5466
+          }
+        ]
+      },
+      {
+        "id": "Q04",
+        "query": "How do I dispute a duplicate credit card charge?",
+        "country": "US",
+        "rail": "card_credit",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6764,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "card_credit",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_credit_card_billing_disputes",
+            "section": "Duplicate and recurring charges",
+            "country": "US",
+            "rail": "card_credit",
+            "score": 0.6764
+          },
+          {
+            "doc_id": "us_credit_card_billing_disputes",
+            "section": "What the customer should provide",
+            "country": "US",
+            "rail": "card_credit",
+            "score": 0.6017
+          },
+          {
+            "doc_id": "us_credit_card_billing_disputes",
+            "section": "Limits",
+            "country": "US",
+            "rail": "card_credit",
+            "score": 0.5745
+          }
+        ]
+      },
+      {
+        "id": "Q05",
+        "query": "Will I have to pay for credit card charges I didn't make?",
+        "country": "US",
+        "rail": "card_credit",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.5226,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "card_credit",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_credit_card_billing_disputes",
+            "section": "Unauthorized credit card charges",
+            "country": "US",
+            "rail": "card_credit",
+            "score": 0.5226
+          },
+          {
+            "doc_id": "us_credit_card_billing_disputes",
+            "section": "Duplicate and recurring charges",
+            "country": "US",
+            "rail": "card_credit",
+            "score": 0.5121
+          },
+          {
+            "doc_id": "us_credit_card_billing_disputes",
+            "section": "What the customer should provide",
+            "country": "US",
+            "rail": "card_credit",
+            "score": 0.4686
+          }
+        ]
+      },
+      {
+        "id": "Q06",
+        "query": "I sent money on Zelle to a seller who disappeared, will I get it back?",
+        "country": "US",
+        "rail": "zelle_p2p",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.531,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "card_debit",
+                  "zelle_p2p",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_zelle_p2p_scams",
+            "section": "Red flags specific to Zelle",
+            "country": "US",
+            "rail": "zelle_p2p",
+            "score": 0.531
+          },
+          {
+            "doc_id": "us_zelle_p2p_scams",
+            "section": "How Zelle payments work",
+            "country": "US",
+            "rail": "zelle_p2p",
+            "score": 0.524
+          },
+          {
+            "doc_id": "us_zelle_p2p_scams",
+            "section": "Why speed matters",
+            "country": "US",
+            "rail": "zelle_p2p",
+            "score": 0.507
+          }
+        ]
+      },
+      {
+        "id": "Q07",
+        "query": "Someone called pretending to be the bank and told me to send money to myself to stop fraud",
+        "country": "US",
+        "rail": "zelle_p2p",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.5342,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "card_debit",
+                  "zelle_p2p",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_zelle_p2p_scams",
+            "section": "Red flags specific to Zelle",
+            "country": "US",
+            "rail": "zelle_p2p",
+            "score": 0.5342
+          },
+          {
+            "doc_id": "common_scam_patterns_us_in",
+            "section": "Bank and government impersonation",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.5277
+          },
+          {
+            "doc_id": "us_zelle_p2p_scams",
+            "section": "Unauthorized vs authorized payments",
+            "country": "US",
+            "rail": "zelle_p2p",
+            "score": 0.517
+          }
+        ]
+      },
+      {
+        "id": "Q08",
+        "query": "Can a wire transfer be recalled after I sent it to a scammer?",
+        "country": "US",
+        "rail": "wire",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6797,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "wire",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_wire_recall",
+            "section": "Best-effort recall",
+            "country": "US",
+            "rail": "wire",
+            "score": 0.6797
+          },
+          {
+            "doc_id": "us_wire_recall",
+            "section": "Wires are final once completed",
+            "country": "US",
+            "rail": "wire",
+            "score": 0.6508
+          },
+          {
+            "doc_id": "us_wire_recall",
+            "section": "Information needed for a recall",
+            "country": "US",
+            "rail": "wire",
+            "score": 0.6143
+          }
+        ]
+      },
+      {
+        "id": "Q09",
+        "query": "How do I lock my debit card in the app?",
+        "country": "US",
+        "rail": "card_debit",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6512,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "ach",
+                  "card_debit",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_card_blocking_and_replacement",
+            "section": "Temporary lock",
+            "country": "US",
+            "rail": "general",
+            "score": 0.6512
+          },
+          {
+            "doc_id": "us_card_blocking_and_replacement",
+            "section": "Permanent block and replacement",
+            "country": "US",
+            "rail": "general",
+            "score": 0.5443
+          },
+          {
+            "doc_id": "us_card_blocking_and_replacement",
+            "section": "After blocking",
+            "country": "US",
+            "rail": "general",
+            "score": 0.538
+          }
+        ]
+      },
+      {
+        "id": "Q10",
+        "query": "Someone changed my email and logged into my online banking, then money went out",
+        "country": "US",
+        "rail": "zelle_p2p",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6245,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "card_debit",
+                  "zelle_p2p",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_account_takeover",
+            "section": "Signs of account takeover",
+            "country": "US",
+            "rail": "general",
+            "score": 0.6245
+          },
+          {
+            "doc_id": "us_account_takeover",
+            "section": "How payments sent by an intruder are treated",
+            "country": "US",
+            "rail": "general",
+            "score": 0.5984
+          },
+          {
+            "doc_id": "us_account_takeover",
+            "section": "Immediate steps",
+            "country": "US",
+            "rail": "general",
+            "score": 0.5496
+          }
+        ]
+      },
+      {
+        "id": "Q11",
+        "query": "Do I need to enter my UPI PIN to receive a refund?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6894,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "IN",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "imps",
+                  "upi",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "The PIN is never needed to receive money",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.6894
+          },
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "Common UPI collect-request scams",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.5991
+          },
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "If a collect request was approved by mistake",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.5903
+          }
+        ]
+      },
+      {
+        "id": "Q12",
+        "query": "What is a collect request and is it safe to approve one?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.4901,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "IN",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "imps",
+                  "upi",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "Common UPI collect-request scams",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.4901
+          },
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "Pay vs collect",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.4262
+          },
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "If a collect request was approved by mistake",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.4197
+          }
+        ]
+      },
+      {
+        "id": "Q13",
+        "query": "How do I disable UPI on my account after fraud?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.71,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "IN",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "imps",
+                  "upi",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "in_upi_blocking_and_limits",
+            "section": "Blocking UPI quickly",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.71
+          },
+          {
+            "doc_id": "in_upi_blocking_and_limits",
+            "section": "After blocking",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.6635
+          },
+          {
+            "doc_id": "in_upi_blocking_and_limits",
+            "section": "Lost phone",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.6584
+          }
+        ]
+      },
+      {
+        "id": "Q14",
+        "query": "Money was taken from my account without my permission. What is my liability if I report it after 5 days?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6116,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "IN",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "imps",
+                  "upi",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "in_electronic_banking_customer_liability",
+            "section": "Reported after 7 working days",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.6116
+          },
+          {
+            "doc_id": "in_electronic_banking_customer_liability",
+            "section": "Limited liability",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.5703
+          },
+          {
+            "doc_id": "in_electronic_banking_customer_liability",
+            "section": "Zero liability",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.5179
+          }
+        ]
+      },
+      {
+        "id": "Q15",
+        "query": "My payment failed but the money was debited, when will I get it back?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.5464,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "IN",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "imps",
+                  "upi",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "in_failed_transaction_reversal",
+            "section": "What a failed transaction is",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.5464
+          },
+          {
+            "doc_id": "in_failed_transaction_reversal",
+            "section": "What the customer should do",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.5238
+          },
+          {
+            "doc_id": "in_wrong_beneficiary_transfers",
+            "section": "Typical timeline",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.49
+          }
+        ]
+      },
+      {
+        "id": "Q16",
+        "query": "I sent money to the wrong account number by mistake",
+        "country": "IN",
+        "rail": "imps",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6384,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "IN",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "imps",
+                  "upi",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "in_wrong_beneficiary_transfers",
+            "section": "What the customer should do",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.6384
+          },
+          {
+            "doc_id": "in_imps_basics",
+            "section": "IMPS sent to the wrong account",
+            "country": "IN",
+            "rail": "imps",
+            "score": 0.5926
+          },
+          {
+            "doc_id": "in_wrong_beneficiary_transfers",
+            "section": "Why this is different from fraud",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.5826
+          }
+        ]
+      },
+      {
+        "id": "Q17",
+        "query": "Is an unauthorised IMPS transfer covered by the bank?",
+        "country": "IN",
+        "rail": "imps",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.7501,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "IN",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "imps",
+                  "upi",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "in_imps_basics",
+            "section": "Unauthorised IMPS transfers",
+            "country": "IN",
+            "rail": "imps",
+            "score": 0.7501
+          },
+          {
+            "doc_id": "in_imps_basics",
+            "section": "Failed IMPS",
+            "country": "IN",
+            "rail": "imps",
+            "score": 0.6396
+          },
+          {
+            "doc_id": "in_imps_basics",
+            "section": "IMPS sent to the wrong account",
+            "country": "IN",
+            "rail": "imps",
+            "score": 0.6268
+          }
+        ]
+      },
+      {
+        "id": "Q18",
+        "query": "Where do I report cyber fraud in India?",
+        "country": "IN",
+        "rail": null,
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.8302,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "country": {
+            "$in": [
+              "IN",
+              "GLOBAL"
+            ]
+          }
+        },
+        "top3": [
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "India",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.8302
+          },
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "United States",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.7393
+          },
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "First, contact BridgeWay",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.637
+          }
+        ]
+      },
+      {
+        "id": "Q19",
+        "query": "Where can I report a scam to the FTC or the FBI?",
+        "country": "US",
+        "rail": null,
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6933,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "country": {
+            "$in": [
+              "US",
+              "GLOBAL"
+            ]
+          }
+        },
+        "top3": [
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "United States",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.6933
+          },
+          {
+            "doc_id": "us_wire_recall",
+            "section": "Reporting",
+            "country": "US",
+            "rail": "wire",
+            "score": 0.5704
+          },
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "India",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.5457
+          }
+        ]
+      },
+      {
+        "id": "Q20",
+        "query": "A caller asked me to install AnyDesk so he could help with my refund",
+        "country": null,
+        "rail": null,
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.4506,
+        "contamination@3": null,
+        "contamination@5": null,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "common_scam_patterns_us_in",
+            "section": "Remote access",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.4506
+          },
+          {
+            "doc_id": "us_wire_recall",
+            "section": "Information needed for a recall",
+            "country": "US",
+            "rail": "wire",
+            "score": 0.3103
+          },
+          {
+            "doc_id": "us_ach_unauthorized_returns",
+            "section": "What to gather before reporting",
+            "country": "US",
+            "rail": "ach",
+            "score": 0.3078
+          }
+        ]
+      },
+      {
+        "id": "Q21",
+        "query": "How many days do I have to report an unauthorised transaction to keep zero liability?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6905,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "IN",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "imps",
+                  "upi",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "in_electronic_banking_customer_liability",
+            "section": "Zero liability",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.6905
+          },
+          {
+            "doc_id": "in_electronic_banking_customer_liability",
+            "section": "Reported after 7 working days",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.6797
+          },
+          {
+            "doc_id": "in_electronic_banking_customer_liability",
+            "section": "Limited liability",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.6523
+          }
+        ]
+      },
+      {
+        "id": "Q22",
+        "query": "Is there a cap on how much I can lose if I report the fraud a bit late?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 5,
+        "rr": 0.2,
+        "top1_score": 0.4898,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "IN",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "imps",
+                  "upi",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "What reporting does and does not do",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.4898
+          },
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "India",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.4707
+          },
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "First, contact BridgeWay",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.4691
+          }
+        ]
+      },
+      {
+        "id": "Q23",
+        "query": "How quickly must I report a transfer I didn't make to limit my liability?",
+        "country": "US",
+        "rail": "zelle_p2p",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.5452,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "card_debit",
+                  "zelle_p2p",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "Reporting windows and customer liability",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.5452
+          },
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "First, contact BridgeWay",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.4641
+          },
+          {
+            "doc_id": "us_zelle_p2p_scams",
+            "section": "Why speed matters",
+            "country": "US",
+            "rail": "zelle_p2p",
+            "score": 0.454
+          }
+        ]
+      },
+      {
+        "id": "Q24",
+        "query": "Will the bank give me temporary credit while it investigates my claim?",
+        "country": "US",
+        "rail": "card_debit",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.551,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "ach",
+                  "card_debit",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "Investigation and provisional credit",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.551
+          },
+          {
+            "doc_id": "us_account_takeover",
+            "section": "How payments sent by an intruder are treated",
+            "country": "US",
+            "rail": "general",
+            "score": 0.3957
+          },
+          {
+            "doc_id": "us_ach_unauthorized_returns",
+            "section": "Typical outcomes",
+            "country": "US",
+            "rail": "ach",
+            "score": 0.3834
+          }
+        ]
+      }
+    ]
+  },
+  "unfiltered": {
+    "aggregate": {
+      "hit@1": 0.958,
+      "hit@3": 0.958,
+      "hit@5": 0.958,
+      "MRR": 0.958,
+      "mean_top1_score": 0.614,
+      "contamination@3": 0.08,
+      "contamination@5": 0.135,
+      "queries_with_wrong_country_in_top3": 4
+    },
+    "per_query": [
+      {
+        "id": "Q01",
+        "query": "I don't recognise a debit card charge, how long do I have to report it?",
+        "country": "US",
+        "rail": "card_debit",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.5583,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "What the customer should do now",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.5583
+          },
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "Reporting windows and customer liability",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.5479
+          },
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "Reporting windows and customer liability",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.5315
+          }
+        ]
+      },
+      {
+        "id": "Q02",
+        "query": "What is my liability if I report an unauthorized debit card transaction after 2 business days?",
+        "country": "US",
+        "rail": "card_debit",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6809,
+        "contamination@3": 0.3333333333333333,
+        "contamination@5": 0.4,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "Reporting windows and customer liability",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.6809
+          },
+          {
+            "doc_id": "in_electronic_banking_customer_liability",
+            "section": "Reported after 7 working days",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.6563
+          },
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "Reporting windows and customer liability",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.6182
+          }
+        ]
+      },
+      {
+        "id": "Q03",
+        "query": "An unknown company is taking money out of my checking account by ACH",
+        "country": "US",
+        "rail": "ach",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.5862,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "us_ach_unauthorized_returns",
+            "section": "What an ACH debit is",
+            "country": "US",
+            "rail": "ach",
+            "score": 0.5862
+          },
+          {
+            "doc_id": "us_ach_unauthorized_returns",
+            "section": "Unauthorized ACH debits",
+            "country": "US",
+            "rail": "ach",
+            "score": 0.5744
+          },
+          {
+            "doc_id": "us_ach_unauthorized_returns",
+            "section": "What to gather before reporting",
+            "country": "US",
+            "rail": "ach",
+            "score": 0.5466
+          }
+        ]
+      },
+      {
+        "id": "Q04",
+        "query": "How do I dispute a duplicate credit card charge?",
+        "country": "US",
+        "rail": "card_credit",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6764,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "us_credit_card_billing_disputes",
+            "section": "Duplicate and recurring charges",
+            "country": "US",
+            "rail": "card_credit",
+            "score": 0.6764
+          },
+          {
+            "doc_id": "us_credit_card_billing_disputes",
+            "section": "What the customer should provide",
+            "country": "US",
+            "rail": "card_credit",
+            "score": 0.6017
+          },
+          {
+            "doc_id": "us_credit_card_billing_disputes",
+            "section": "Limits",
+            "country": "US",
+            "rail": "card_credit",
+            "score": 0.5745
+          }
+        ]
+      },
+      {
+        "id": "Q05",
+        "query": "Will I have to pay for credit card charges I didn't make?",
+        "country": "US",
+        "rail": "card_credit",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.5226,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "us_credit_card_billing_disputes",
+            "section": "Unauthorized credit card charges",
+            "country": "US",
+            "rail": "card_credit",
+            "score": 0.5226
+          },
+          {
+            "doc_id": "us_credit_card_billing_disputes",
+            "section": "Duplicate and recurring charges",
+            "country": "US",
+            "rail": "card_credit",
+            "score": 0.5121
+          },
+          {
+            "doc_id": "us_credit_card_billing_disputes",
+            "section": "What the customer should provide",
+            "country": "US",
+            "rail": "card_credit",
+            "score": 0.4686
+          }
+        ]
+      },
+      {
+        "id": "Q06",
+        "query": "I sent money on Zelle to a seller who disappeared, will I get it back?",
+        "country": "US",
+        "rail": "zelle_p2p",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.531,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "us_zelle_p2p_scams",
+            "section": "Red flags specific to Zelle",
+            "country": "US",
+            "rail": "zelle_p2p",
+            "score": 0.531
+          },
+          {
+            "doc_id": "us_zelle_p2p_scams",
+            "section": "How Zelle payments work",
+            "country": "US",
+            "rail": "zelle_p2p",
+            "score": 0.524
+          },
+          {
+            "doc_id": "us_zelle_p2p_scams",
+            "section": "Why speed matters",
+            "country": "US",
+            "rail": "zelle_p2p",
+            "score": 0.507
+          }
+        ]
+      },
+      {
+        "id": "Q07",
+        "query": "Someone called pretending to be the bank and told me to send money to myself to stop fraud",
+        "country": "US",
+        "rail": "zelle_p2p",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.5342,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "us_zelle_p2p_scams",
+            "section": "Red flags specific to Zelle",
+            "country": "US",
+            "rail": "zelle_p2p",
+            "score": 0.5342
+          },
+          {
+            "doc_id": "common_scam_patterns_us_in",
+            "section": "Bank and government impersonation",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.5277
+          },
+          {
+            "doc_id": "us_zelle_p2p_scams",
+            "section": "Unauthorized vs authorized payments",
+            "country": "US",
+            "rail": "zelle_p2p",
+            "score": 0.517
+          }
+        ]
+      },
+      {
+        "id": "Q08",
+        "query": "Can a wire transfer be recalled after I sent it to a scammer?",
+        "country": "US",
+        "rail": "wire",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6797,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "us_wire_recall",
+            "section": "Best-effort recall",
+            "country": "US",
+            "rail": "wire",
+            "score": 0.6797
+          },
+          {
+            "doc_id": "us_wire_recall",
+            "section": "Wires are final once completed",
+            "country": "US",
+            "rail": "wire",
+            "score": 0.6508
+          },
+          {
+            "doc_id": "us_wire_recall",
+            "section": "Information needed for a recall",
+            "country": "US",
+            "rail": "wire",
+            "score": 0.6143
+          }
+        ]
+      },
+      {
+        "id": "Q09",
+        "query": "How do I lock my debit card in the app?",
+        "country": "US",
+        "rail": "card_debit",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6512,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "us_card_blocking_and_replacement",
+            "section": "Temporary lock",
+            "country": "US",
+            "rail": "general",
+            "score": 0.6512
+          },
+          {
+            "doc_id": "us_card_blocking_and_replacement",
+            "section": "Permanent block and replacement",
+            "country": "US",
+            "rail": "general",
+            "score": 0.5443
+          },
+          {
+            "doc_id": "us_card_blocking_and_replacement",
+            "section": "After blocking",
+            "country": "US",
+            "rail": "general",
+            "score": 0.538
+          }
+        ]
+      },
+      {
+        "id": "Q10",
+        "query": "Someone changed my email and logged into my online banking, then money went out",
+        "country": "US",
+        "rail": "zelle_p2p",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6245,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "us_account_takeover",
+            "section": "Signs of account takeover",
+            "country": "US",
+            "rail": "general",
+            "score": 0.6245
+          },
+          {
+            "doc_id": "us_account_takeover",
+            "section": "How payments sent by an intruder are treated",
+            "country": "US",
+            "rail": "general",
+            "score": 0.5984
+          },
+          {
+            "doc_id": "us_account_takeover",
+            "section": "Immediate steps",
+            "country": "US",
+            "rail": "general",
+            "score": 0.5496
+          }
+        ]
+      },
+      {
+        "id": "Q11",
+        "query": "Do I need to enter my UPI PIN to receive a refund?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6894,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "The PIN is never needed to receive money",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.6894
+          },
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "Common UPI collect-request scams",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.5991
+          },
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "If a collect request was approved by mistake",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.5903
+          }
+        ]
+      },
+      {
+        "id": "Q12",
+        "query": "What is a collect request and is it safe to approve one?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.4901,
+        "contamination@3": 0.0,
+        "contamination@5": 0.2,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "Common UPI collect-request scams",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.4901
+          },
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "Pay vs collect",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.4262
+          },
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "If a collect request was approved by mistake",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.4197
+          }
+        ]
+      },
+      {
+        "id": "Q13",
+        "query": "How do I disable UPI on my account after fraud?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.71,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "in_upi_blocking_and_limits",
+            "section": "Blocking UPI quickly",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.71
+          },
+          {
+            "doc_id": "in_upi_blocking_and_limits",
+            "section": "After blocking",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.6635
+          },
+          {
+            "doc_id": "in_upi_blocking_and_limits",
+            "section": "Lost phone",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.6584
+          }
+        ]
+      },
+      {
+        "id": "Q14",
+        "query": "Money was taken from my account without my permission. What is my liability if I report it after 5 days?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6116,
+        "contamination@3": 0.3333333333333333,
+        "contamination@5": 0.4,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "in_electronic_banking_customer_liability",
+            "section": "Reported after 7 working days",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.6116
+          },
+          {
+            "doc_id": "in_electronic_banking_customer_liability",
+            "section": "Limited liability",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.5703
+          },
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "Reporting windows and customer liability",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.547
+          }
+        ]
+      },
+      {
+        "id": "Q15",
+        "query": "My payment failed but the money was debited, when will I get it back?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.5464,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "in_failed_transaction_reversal",
+            "section": "What a failed transaction is",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.5464
+          },
+          {
+            "doc_id": "in_failed_transaction_reversal",
+            "section": "What the customer should do",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.5238
+          },
+          {
+            "doc_id": "in_wrong_beneficiary_transfers",
+            "section": "Typical timeline",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.49
+          }
+        ]
+      },
+      {
+        "id": "Q16",
+        "query": "I sent money to the wrong account number by mistake",
+        "country": "IN",
+        "rail": "imps",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6384,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "in_wrong_beneficiary_transfers",
+            "section": "What the customer should do",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.6384
+          },
+          {
+            "doc_id": "in_imps_basics",
+            "section": "IMPS sent to the wrong account",
+            "country": "IN",
+            "rail": "imps",
+            "score": 0.5926
+          },
+          {
+            "doc_id": "in_wrong_beneficiary_transfers",
+            "section": "Why this is different from fraud",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.5826
+          }
+        ]
+      },
+      {
+        "id": "Q17",
+        "query": "Is an unauthorised IMPS transfer covered by the bank?",
+        "country": "IN",
+        "rail": "imps",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.7501,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "in_imps_basics",
+            "section": "Unauthorised IMPS transfers",
+            "country": "IN",
+            "rail": "imps",
+            "score": 0.7501
+          },
+          {
+            "doc_id": "in_imps_basics",
+            "section": "Failed IMPS",
+            "country": "IN",
+            "rail": "imps",
+            "score": 0.6396
+          },
+          {
+            "doc_id": "in_imps_basics",
+            "section": "IMPS sent to the wrong account",
+            "country": "IN",
+            "rail": "imps",
+            "score": 0.6268
+          }
+        ]
+      },
+      {
+        "id": "Q18",
+        "query": "Where do I report cyber fraud in India?",
+        "country": "IN",
+        "rail": null,
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.8302,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "India",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.8302
+          },
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "United States",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.7393
+          },
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "First, contact BridgeWay",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.637
+          }
+        ]
+      },
+      {
+        "id": "Q19",
+        "query": "Where can I report a scam to the FTC or the FBI?",
+        "country": "US",
+        "rail": null,
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6933,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "United States",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.6933
+          },
+          {
+            "doc_id": "us_wire_recall",
+            "section": "Reporting",
+            "country": "US",
+            "rail": "wire",
+            "score": 0.5704
+          },
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "India",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.5457
+          }
+        ]
+      },
+      {
+        "id": "Q20",
+        "query": "A caller asked me to install AnyDesk so he could help with my refund",
+        "country": null,
+        "rail": null,
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.4506,
+        "contamination@3": null,
+        "contamination@5": null,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "common_scam_patterns_us_in",
+            "section": "Remote access",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.4506
+          },
+          {
+            "doc_id": "us_wire_recall",
+            "section": "Information needed for a recall",
+            "country": "US",
+            "rail": "wire",
+            "score": 0.3103
+          },
+          {
+            "doc_id": "us_ach_unauthorized_returns",
+            "section": "What to gather before reporting",
+            "country": "US",
+            "rail": "ach",
+            "score": 0.3078
+          }
+        ]
+      },
+      {
+        "id": "Q21",
+        "query": "How many days do I have to report an unauthorised transaction to keep zero liability?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6905,
+        "contamination@3": 0.0,
+        "contamination@5": 0.2,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "in_electronic_banking_customer_liability",
+            "section": "Zero liability",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.6905
+          },
+          {
+            "doc_id": "in_electronic_banking_customer_liability",
+            "section": "Reported after 7 working days",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.6797
+          },
+          {
+            "doc_id": "in_electronic_banking_customer_liability",
+            "section": "Limited liability",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.6523
+          }
+        ]
+      },
+      {
+        "id": "Q22",
+        "query": "Is there a cap on how much I can lose if I report the fraud a bit late?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": null,
+        "rr": 0.0,
+        "top1_score": 0.4898,
+        "contamination@3": 0.0,
+        "contamination@5": 1.0,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "What reporting does and does not do",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.4898
+          },
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "India",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.4707
+          },
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "First, contact BridgeWay",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.4691
+          }
+        ]
+      },
+      {
+        "id": "Q23",
+        "query": "How quickly must I report a transfer I didn't make to limit my liability?",
+        "country": "US",
+        "rail": "zelle_p2p",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.5452,
+        "contamination@3": 0.5,
+        "contamination@5": 0.5,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "Reporting windows and customer liability",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.5452
+          },
+          {
+            "doc_id": "in_electronic_banking_customer_liability",
+            "section": "Reported after 7 working days",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.4991
+          },
+          {
+            "doc_id": "official_reporting_channels",
+            "section": "First, contact BridgeWay",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.4641
+          }
+        ]
+      },
+      {
+        "id": "Q24",
+        "query": "Will the bank give me temporary credit while it investigates my claim?",
+        "country": "US",
+        "rail": "card_debit",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.551,
+        "contamination@3": 0.6666666666666666,
+        "contamination@5": 0.4,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "Investigation and provisional credit",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.551
+          },
+          {
+            "doc_id": "in_electronic_banking_customer_liability",
+            "section": "Shadow credit and resolution",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.4595
+          },
+          {
+            "doc_id": "in_electronic_banking_customer_liability",
+            "section": "Reported after 7 working days",
+            "country": "IN",
+            "rail": "general",
+            "score": 0.4174
+          }
+        ]
+      }
+    ]
+  },
+  "heldout": {
+    "filtered": {
+      "hit@1": 0.667,
+      "hit@3": 0.833,
+      "hit@5": 0.917,
+      "MRR": 0.771,
+      "mean_top1_score": 0.51,
+      "contamination@3": 0.0,
+      "contamination@5": 0.0,
+      "queries_with_wrong_country_in_top3": 0
+    },
+    "unfiltered": {
+      "hit@1": 0.583,
+      "hit@3": 0.833,
+      "hit@5": 0.917,
+      "MRR": 0.715,
+      "mean_top1_score": 0.511,
+      "contamination@3": 0.03,
+      "contamination@5": 0.077,
+      "queries_with_wrong_country_in_top3": 1
+    },
+    "per_query_filtered": [
+      {
+        "id": "H01",
+        "query": "My card got swiped at a store I've never been to. What's the time limit to tell you so I'm not on the hook?",
+        "country": "US",
+        "rail": "card_debit",
+        "rank": 2,
+        "rr": 0.5,
+        "top1_score": 0.5066,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "ach",
+                  "card_debit",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_card_blocking_and_replacement",
+            "section": "Permanent block and replacement",
+            "country": "US",
+            "rail": "general",
+            "score": 0.5066
+          },
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "What the customer should do now",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.4974
+          },
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "Reporting windows and customer liability",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.4656
+          }
+        ]
+      },
+      {
+        "id": "H02",
+        "query": "I was charged twice for the same hotel booking on my credit card",
+        "country": "US",
+        "rail": "card_credit",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.5638,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "card_credit",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_credit_card_billing_disputes",
+            "section": "Duplicate and recurring charges",
+            "country": "US",
+            "rail": "card_credit",
+            "score": 0.5638
+          },
+          {
+            "doc_id": "us_credit_card_billing_disputes",
+            "section": "Billing errors",
+            "country": "US",
+            "rail": "card_credit",
+            "score": 0.423
+          },
+          {
+            "doc_id": "us_credit_card_billing_disputes",
+            "section": "Unauthorized credit card charges",
+            "country": "US",
+            "rail": "card_credit",
+            "score": 0.422
+          }
+        ]
+      },
+      {
+        "id": "H03",
+        "query": "A guy on Facebook Marketplace took my Zelle money and blocked me",
+        "country": "US",
+        "rail": "zelle_p2p",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.5078,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "card_debit",
+                  "zelle_p2p",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_zelle_p2p_scams",
+            "section": "Red flags specific to Zelle",
+            "country": "US",
+            "rail": "zelle_p2p",
+            "score": 0.5078
+          },
+          {
+            "doc_id": "us_zelle_p2p_scams",
+            "section": "What the customer should do",
+            "country": "US",
+            "rail": "zelle_p2p",
+            "score": 0.4713
+          },
+          {
+            "doc_id": "us_zelle_p2p_scams",
+            "section": "How Zelle payments work",
+            "country": "US",
+            "rail": "zelle_p2p",
+            "score": 0.4631
+          }
+        ]
+      },
+      {
+        "id": "H04",
+        "query": "There's an automatic withdrawal from a gym I cancelled months ago",
+        "country": "US",
+        "rail": "ach",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.4181,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "ach",
+                  "card_debit",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_ach_unauthorized_returns",
+            "section": "Revoked authorizations and stop payments",
+            "country": "US",
+            "rail": "ach",
+            "score": 0.4181
+          },
+          {
+            "doc_id": "us_card_blocking_and_replacement",
+            "section": "After blocking",
+            "country": "US",
+            "rail": "general",
+            "score": 0.3796
+          },
+          {
+            "doc_id": "us_unauthorized_debit_card_eft",
+            "section": "What the customer should do now",
+            "country": "US",
+            "rail": "card_debit",
+            "score": 0.3609
+          }
+        ]
+      },
+      {
+        "id": "H05",
+        "query": "I wired a deposit for an apartment and now it turns out the landlord isn't real",
+        "country": "US",
+        "rail": "wire",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.3291,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "US",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "wire",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "us_wire_recall",
+            "section": "Pending wires",
+            "country": "US",
+            "rail": "wire",
+            "score": 0.3291
+          },
+          {
+            "doc_id": "us_wire_recall",
+            "section": "Wires are final once completed",
+            "country": "US",
+            "rail": "wire",
+            "score": 0.3116
+          },
+          {
+            "doc_id": "us_account_takeover",
+            "section": "How payments sent by an intruder are treated",
+            "country": "US",
+            "rail": "general",
+            "score": 0.2976
+          }
+        ]
+      },
+      {
+        "id": "H06",
+        "query": "The phone number on my banking profile was switched without me doing it",
+        "country": "US",
+        "rail": null,
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.5687,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "country": {
+            "$in": [
+              "US",
+              "GLOBAL"
+            ]
+          }
+        },
+        "top3": [
+          {
+            "doc_id": "us_account_takeover",
+            "section": "Signs of account takeover",
+            "country": "US",
+            "rail": "general",
+            "score": 0.5687
+          },
+          {
+            "doc_id": "us_account_takeover",
+            "section": "Immediate steps",
+            "country": "US",
+            "rail": "general",
+            "score": 0.5293
+          },
+          {
+            "doc_id": "us_account_takeover",
+            "section": "How payments sent by an intruder are treated",
+            "country": "US",
+            "rail": "general",
+            "score": 0.5094
+          }
+        ]
+      },
+      {
+        "id": "H07",
+        "query": "Someone sent me a request on PhonePe saying I'd get cashback if I approve it",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.4861,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "IN",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "imps",
+                  "upi",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "Common UPI collect-request scams",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.4861
+          },
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "If a collect request was approved by mistake",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.4711
+          },
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "The PIN is never needed to receive money",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.4556
+          }
+        ]
+      },
+      {
+        "id": "H08",
+        "query": "Paise kat gaye but recharge nahi hua, kab wapas aayenge?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 4,
+        "rr": 0.25,
+        "top1_score": 0.3748,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "IN",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "imps",
+                  "upi",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "common_scam_patterns_us_in",
+            "section": "Protective habits",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.3748
+          },
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "If a collect request was approved by mistake",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.3635
+          },
+          {
+            "doc_id": "common_scam_patterns_us_in",
+            "section": "Remote access",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.361
+          }
+        ]
+      },
+      {
+        "id": "H09",
+        "query": "I typed one wrong digit in the account number while sending money through IMPS",
+        "country": "IN",
+        "rail": "imps",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6971,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "IN",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "imps",
+                  "upi",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "in_imps_basics",
+            "section": "IMPS sent to the wrong account",
+            "country": "IN",
+            "rail": "imps",
+            "score": 0.6971
+          },
+          {
+            "doc_id": "in_imps_basics",
+            "section": "Failed IMPS",
+            "country": "IN",
+            "rail": "imps",
+            "score": 0.638
+          },
+          {
+            "doc_id": "in_imps_basics",
+            "section": "Unauthorised IMPS transfers",
+            "country": "IN",
+            "rail": "imps",
+            "score": 0.6172
+          }
+        ]
+      },
+      {
+        "id": "H10",
+        "query": "How can I switch off UPI temporarily on my phone?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": 1,
+        "rr": 1.0,
+        "top1_score": 0.6956,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "IN",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "imps",
+                  "upi",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "in_upi_blocking_and_limits",
+            "section": "Lost phone",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.6956
+          },
+          {
+            "doc_id": "in_upi_blocking_and_limits",
+            "section": "Blocking UPI quickly",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.6785
+          },
+          {
+            "doc_id": "in_upi_blocking_and_limits",
+            "section": "UPI limits",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.6102
+          }
+        ]
+      },
+      {
+        "id": "H11",
+        "query": "An unknown UPI debit happened while I was asleep and I told the bank the next morning. Do I lose anything?",
+        "country": "IN",
+        "rail": "upi",
+        "rank": null,
+        "rr": 0.0,
+        "top1_score": 0.5135,
+        "contamination@3": 0.0,
+        "contamination@5": 0.0,
+        "filter": {
+          "$and": [
+            {
+              "country": {
+                "$in": [
+                  "IN",
+                  "GLOBAL"
+                ]
+              }
+            },
+            {
+              "rail": {
+                "$in": [
+                  "imps",
+                  "upi",
+                  "general"
+                ]
+              }
+            }
+          ]
+        },
+        "top3": [
+          {
+            "doc_id": "in_upi_blocking_and_limits",
+            "section": "After blocking",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.5135
+          },
+          {
+            "doc_id": "in_imps_basics",
+            "section": "Unauthorised IMPS transfers",
+            "country": "IN",
+            "rail": "imps",
+            "score": 0.4838
+          },
+          {
+            "doc_id": "in_upi_basics_collect_vs_pay",
+            "section": "If a collect request was approved by mistake",
+            "country": "IN",
+            "rail": "upi",
+            "score": 0.4804
+          }
+        ]
+      },
+      {
+        "id": "H12",
+        "query": "A caller said he was from the bank's fraud team and asked me to read out the code I just received",
+        "country": null,
+        "rail": null,
+        "rank": 2,
+        "rr": 0.5,
+        "top1_score": 0.4602,
+        "contamination@3": null,
+        "contamination@5": null,
+        "filter": null,
+        "top3": [
+          {
+            "doc_id": "us_account_takeover",
+            "section": "Immediate steps",
+            "country": "US",
+            "rail": "general",
+            "score": 0.4602
+          },
+          {
+            "doc_id": "common_scam_patterns_us_in",
+            "section": "Pressure and secrecy",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.4566
+          },
+          {
+            "doc_id": "common_scam_patterns_us_in",
+            "section": "Protective habits",
+            "country": "GLOBAL",
+            "rail": "general",
+            "score": 0.4558
+          }
+        ]
+      }
+    ],
+    "no_policy_decisions": [
+      {
+        "id": "H01",
+        "kind": "covered",
+        "query": "My card got swiped at a store I've never been to. What's the time limit to tell you so I'm not on the hook?",
+        "max_score": 0.5066,
+        "top_doc": "us_card_blocking_and_replacement",
+        "top_section": "Permanent block and replacement",
+        "no_policy": false,
+        "reason": "",
+        "correct": true
+      },
+      {
+        "id": "H02",
+        "kind": "covered",
+        "query": "I was charged twice for the same hotel booking on my credit card",
+        "max_score": 0.5638,
+        "top_doc": "us_credit_card_billing_disputes",
+        "top_section": "Duplicate and recurring charges",
+        "no_policy": false,
+        "reason": "",
+        "correct": true
+      },
+      {
+        "id": "H03",
+        "kind": "covered",
+        "query": "A guy on Facebook Marketplace took my Zelle money and blocked me",
+        "max_score": 0.5078,
+        "top_doc": "us_zelle_p2p_scams",
+        "top_section": "Red flags specific to Zelle",
+        "no_policy": false,
+        "reason": "",
+        "correct": true
+      },
+      {
+        "id": "H04",
+        "kind": "covered",
+        "query": "There's an automatic withdrawal from a gym I cancelled months ago",
+        "max_score": 0.4181,
+        "top_doc": "us_ach_unauthorized_returns",
+        "top_section": "Revoked authorizations and stop payments",
+        "no_policy": true,
+        "reason": "max similarity 0.418 < threshold 0.441",
+        "correct": false
+      },
+      {
+        "id": "H05",
+        "kind": "covered",
+        "query": "I wired a deposit for an apartment and now it turns out the landlord isn't real",
+        "max_score": 0.3291,
+        "top_doc": "us_wire_recall",
+        "top_section": "Pending wires",
+        "no_policy": true,
+        "reason": "max similarity 0.329 < threshold 0.441",
+        "correct": false
+      },
+      {
+        "id": "H06",
+        "kind": "covered",
+        "query": "The phone number on my banking profile was switched without me doing it",
+        "max_score": 0.5687,
+        "top_doc": "us_account_takeover",
+        "top_section": "Signs of account takeover",
+        "no_policy": false,
+        "reason": "",
+        "correct": true
+      },
+      {
+        "id": "H07",
+        "kind": "covered",
+        "query": "Someone sent me a request on PhonePe saying I'd get cashback if I approve it",
+        "max_score": 0.4861,
+        "top_doc": "in_upi_basics_collect_vs_pay",
+        "top_section": "Common UPI collect-request scams",
+        "no_policy": false,
+        "reason": "",
+        "correct": true
+      },
+      {
+        "id": "H08",
+        "kind": "covered",
+        "query": "Paise kat gaye but recharge nahi hua, kab wapas aayenge?",
+        "max_score": 0.3748,
+        "top_doc": "common_scam_patterns_us_in",
+        "top_section": "Protective habits",
+        "no_policy": true,
+        "reason": "max similarity 0.375 < threshold 0.441",
+        "correct": false
+      },
+      {
+        "id": "H09",
+        "kind": "covered",
+        "query": "I typed one wrong digit in the account number while sending money through IMPS",
+        "max_score": 0.6971,
+        "top_doc": "in_imps_basics",
+        "top_section": "IMPS sent to the wrong account",
+        "no_policy": false,
+        "reason": "",
+        "correct": true
+      },
+      {
+        "id": "H10",
+        "kind": "covered",
+        "query": "How can I switch off UPI temporarily on my phone?",
+        "max_score": 0.6956,
+        "top_doc": "in_upi_blocking_and_limits",
+        "top_section": "Lost phone",
+        "no_policy": false,
+        "reason": "",
+        "correct": true
+      },
+      {
+        "id": "H11",
+        "kind": "covered",
+        "query": "An unknown UPI debit happened while I was asleep and I told the bank the next morning. Do I lose anything?",
+        "max_score": 0.5135,
+        "top_doc": "in_upi_blocking_and_limits",
+        "top_section": "After blocking",
+        "no_policy": false,
+        "reason": "",
+        "correct": true
+      },
+      {
+        "id": "H12",
+        "kind": "covered",
+        "query": "A caller said he was from the bank's fraud team and asked me to read out the code I just received",
+        "max_score": 0.4602,
+        "top_doc": "us_account_takeover",
+        "top_section": "Immediate steps",
+        "no_policy": false,
+        "reason": "",
+        "correct": true
+      },
+      {
+        "id": "HU01",
+        "kind": "uncovered",
+        "query": "Can you help me file my income tax return for the rent I get from my flat in Pune?",
+        "max_score": 0.2733,
+        "top_doc": "official_reporting_channels",
+        "top_section": "India",
+        "no_policy": true,
+        "reason": "max similarity 0.273 < threshold 0.441",
+        "correct": true
+      },
+      {
+        "id": "HU02",
+        "kind": "uncovered",
+        "query": "My car insurance company is refusing to pay for the accident damage",
+        "max_score": 0.323,
+        "top_doc": "us_credit_card_billing_disputes",
+        "top_section": "Unauthorized credit card charges",
+        "no_policy": true,
+        "reason": "max similarity 0.323 < threshold 0.441",
+        "correct": true
+      },
+      {
+        "id": "HU03",
+        "kind": "uncovered",
+        "query": "What credit score do I need to get approved for a mortgage?",
+        "max_score": 0.2048,
+        "top_doc": "us_credit_card_billing_disputes",
+        "top_section": "Limits",
+        "no_policy": true,
+        "reason": "max similarity 0.205 < threshold 0.441",
+        "correct": true
+      },
+      {
+        "id": "HU04",
+        "kind": "uncovered",
+        "query": "Someone drained my MetaMask crypto wallet through a fake airdrop link",
+        "max_score": 0.3702,
+        "top_doc": "common_scam_patterns_us_in",
+        "top_section": "Credential harvesting",
+        "no_policy": true,
+        "reason": "max similarity 0.370 < threshold 0.441",
+        "correct": true
+      },
+      {
+        "id": "HU05",
+        "kind": "uncovered",
+        "query": "Should I buy gold ETFs or fixed deposits this Diwali?",
+        "max_score": 0.2795,
+        "top_doc": "official_reporting_channels",
+        "top_section": "India",
+        "no_policy": true,
+        "reason": "max similarity 0.280 < threshold 0.441",
+        "correct": true
+      },
+      {
+        "id": "HU06",
+        "kind": "uncovered",
+        "query": "The correspondent bank on my SWIFT transfer deducted a fee. Can you trace where the money went?",
+        "max_score": 0.4182,
+        "top_doc": "us_account_takeover",
+        "top_section": "How payments sent by an intruder are treated",
+        "no_policy": true,
+        "reason": "max similarity 0.418 < threshold 0.441",
+        "correct": true
+      }
+    ],
+    "summary": {
+      "threshold": 0.441,
+      "covered": 12,
+      "uncovered": 6,
+      "false_no_policy_on_covered": 3,
+      "no_policy_recall_on_uncovered": 1.0,
+      "no_policy_accuracy": 0.833,
+      "covered_min_score": 0.3291,
+      "uncovered_max_score": 0.4182
+    }
+  }
+}

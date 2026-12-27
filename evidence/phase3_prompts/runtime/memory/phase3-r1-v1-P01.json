@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "session_id": "phase3-r1-v1-P01",
+    "customer_id": "CUST-001",
+    "rails": [
+      "card_debit"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {
+      "card_debit": "unauthorized"
+    },
+    "authorization_source": {
+      "card_debit": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T19:57:12+00:00",
+    "updated_at": "2026-10-26T19:57:16+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "There's a $1,249.99 charge on my BridgeWay debit card from ELECTROMART ONLINE on Oct 16 that I didn't make. What should I do and will I lose the money?"
+    },
+    {
+      "role": "assistant",
+      "text": "If you notice a charge on your BridgeWay debit card that you did not authorize, it's important to act quickly. Here are the steps you should take:\n\n1. **Contact Your Bank Immediately**: Call the customer service number on the back of your debit card or visit your local branch. Report the unauthorized charge and ask them to investigate it.\n\n2. **Dispute the Charge**: Your bank will guide you through the process of disputing the charge. They may require you to fill out a dispute form or provide additional information.\n\n3. **Monitor Your Account**: Keep an eye on your account for any further unauthorized transactions. \n\n4. **Change Your PIN**: For added security, consider changing your debit card PIN and any online banking passwords.\n\n5. **Check for Fraudulent Activity**: Review your recent transactions to ensure there are no other unauthorized charges.\n\nAs for losing money, if the charge is confirmed to be unauthorized, your bank should reverse the transaction and refund your money. However, the timeline for this can vary, so it's important to follow up with them regularly until the issue is resolved."
+    }
+  ]
+}

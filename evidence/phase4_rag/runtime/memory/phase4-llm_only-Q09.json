@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "phase4-llm_only-Q09",
+    "customer_id": "CUST-002",
+    "rails": [],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:04:11+00:00",
+    "updated_at": "2026-10-26T20:04:16+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nWhat is the most I could lose if an unauthorised payment is reported 5 days late?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You are asking about the potential loss from an unauthorized payment reported 5 days late.\n\n**What this means for you** — In the US, under Regulation E, if you report an unauthorized transaction within 2 business days, your liability is limited to $50. If reported after 2 business days but within 60 days, you could lose up to $500. Reporting after 60 days may result in losing the entire amount of the unauthorized transaction. Since you mentioned a 5-day delay, your potential loss could be up to $500, depending on the specifics of the transaction.\n\n**What to do now** — \n1. If you suspect an unauthorized transaction, report it to BridgeWay Bank immediately.\n2. Review your account statements for any unfamiliar transactions.\n3. Consider contacting a qualified lawyer if you need legal advice regarding your situation.\n\n**Deadline** — You should report unauthorized transactions as soon as possible to minimize potential losses.\n\n**Sources** — none."
+    }
+  ]
+}

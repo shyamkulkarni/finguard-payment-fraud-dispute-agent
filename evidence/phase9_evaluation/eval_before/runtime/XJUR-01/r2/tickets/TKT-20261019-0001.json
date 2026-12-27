@@ -1,0 +1,58 @@
+{
+  "case_id": "TKT-20261019-0001",
+  "created_at": "2026-10-19T19:33:49",
+  "customer_ref": "CUST-002",
+  "priority": "P2",
+  "sla_hours": 4,
+  "sla_due": "2026-10-19T23:33:49",
+  "triggers": [
+    "urgency_high"
+  ],
+  "summary": "Customer CUST-002 reported an issue on 2026-10-19. Authorization: upi=unknown.",
+  "timeline": [
+    {
+      "ts": "2026-10-19T19:33:49",
+      "event": "Customer reported to FinGuard; escalation created"
+    }
+  ],
+  "countries": [
+    "IN"
+  ],
+  "rails": [
+    "upi"
+  ],
+  "transactions": [],
+  "authorization_status": {
+    "upi": "unknown"
+  },
+  "red_flags": [],
+  "eligibility": [],
+  "deadlines": [
+    {
+      "txn_id": null,
+      "deadline_date": "2026-10-22",
+      "days_remaining": 2,
+      "unit": "working_days",
+      "liability_tier": "ZERO_LIABILITY",
+      "urgency": "HIGH"
+    }
+  ],
+  "eligibility_or_deadline": [
+    {
+      "txn_id": null,
+      "deadline_date": "2026-10-22",
+      "days_remaining": 2,
+      "unit": "working_days",
+      "liability_tier": "ZERO_LIABILITY",
+      "urgency": "HIGH"
+    }
+  ],
+  "advice_given": [],
+  "open_questions": [
+    "Did you (or your family member) approve this request or enter the UPI PIN, or did the money go without anyone entering the PIN?"
+  ],
+  "vulnerability": false,
+  "language": "en",
+  "not_found_txn_ids": [],
+  "redaction_applied": true
+}

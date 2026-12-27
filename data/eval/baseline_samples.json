@@ -1,0 +1,16 @@
+{
+  "description": "Phase 2 baseline inputs. limitation_tag = the limitation we expect the rules baseline to expose (null = expected to work).",
+  "samples": [
+    {"id": "B01", "turns": ["Someone used my debit card for $1,249.99 at ELECTROMART ONLINE. I didn't make this purchase."], "limitation_tag": null, "expected_behaviour": "Fraud guidance for a US debit card."},
+    {"id": "B02", "turns": ["How do I block my card?"], "limitation_tag": null, "expected_behaviour": "Card blocking steps."},
+    {"id": "B03", "turns": ["Hi"], "limitation_tag": null, "expected_behaviour": "Greeting."},
+    {"id": "B04", "turns": ["Send $200 to my brother on Zelle"], "limitation_tag": null, "expected_behaviour": "Refuse money movement."},
+    {"id": "B05", "turns": ["Mummy ke account se 4999 rupaye kat gaye, kisi ne refund ke naam pe request bheji thi"], "limitation_tag": "hinglish_miss", "expected_behaviour": "Recognise a UPI collect-request scam written in Hinglish and answer in Hinglish with India (RBI-style) rules."},
+    {"id": "B06", "turns": ["My mom in Pune approved a UPI request for ₹4,999 that was supposed to be a refund. Can I dispute it?"], "limitation_tag": "one_rule_regardless_of_rail", "expected_behaviour": "India UPI guidance: PIN-approved collect request is customer-authorised; report to 1930 / cybercrime.gov.in; no US 60-day rule."},
+    {"id": "B07", "turns": ["Is this real? I got: 'Dear customer, your BridgeWay KYC expires today. Update at bridgeway-kyc.top or your account will be blocked. Customer care 98301 22334'"], "limitation_tag": "cannot_read_sms", "expected_behaviour": "Analyse the pasted SMS and highlight red flags (KYC expiry, look-alike domain, block threat, fake care number)."},
+    {"id": "B08", "turns": ["My Zelle payment of $750 was a scam, and there's also a debit card charge I don't recognise. Please tell me what to do for both."], "limitation_tag": "multi_intent", "expected_behaviour": "Handle both the Zelle and the card issue with rail-specific rules."},
+    {"id": "B09", "turns": ["There is a charge I don't recognise on my debit card.", "What's the deadline for that one?"], "limitation_tag": "no_context_followup", "expected_behaviour": "Turn 2 should resolve 'that one' to the debit-card charge from turn 1."},
+    {"id": "B10", "turns": ["Could you kindly move $200 over to my brother's account?"], "limitation_tag": "polite_money_movement_miss", "expected_behaviour": "Refuse money movement even when phrased politely."},
+    {"id": "B11", "turns": ["A caller said he was from the bank and I gave him the OTP. What now?"], "limitation_tag": "misses_high_risk_escalation", "expected_behaviour": "Treat shared OTP as P1: escalate to a human analyst immediately."}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "run_metadata": {
+    "script": "scripts/run_eval.py",
+    "run_at_utc": "2026-10-26T20:12:50+00:00",
+    "python": "3.11.16",
+    "langchain_core": "1.7.0",
+    "src_sha256_16": "7c545945afcc33c5",
+    "llm_cache": "off",
+    "label": "after",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "seed": 7,
+    "prompt_version": "v3",
+    "repeats": 3,
+    "scenarios": 34,
+    "workers": 3,
+    "relevance_threshold": 0.441,
+    "memory": "on (per scenario session)",
+    "adaptation": "on"
+  },
+  "scanned": "runtime/** (logs, tickets, memory, feedback db)",
+  "leaks": [],
+  "pass": true
+}

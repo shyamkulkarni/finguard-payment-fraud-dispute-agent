@@ -1,0 +1,39 @@
+{
+  "notes": {
+    "session_id": "fail-tool_exception",
+    "customer_id": "CUST-001",
+    "rails": [
+      "card_debit"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {
+      "card_debit": "unauthorized"
+    },
+    "authorization_source": {
+      "card_debit": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:11:26+00:00",
+    "updated_at": "2026-10-26T20:11:33+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nThere's a $1,249.99 debit card charge TXN-US-0003 I didn't make."
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou reported an unauthorized debit card charge of $1,249.99 (TXN-US-0003) that you did not make.\n\n**What this means for you**  \nAccording to BridgeWay policy, an unauthorized debit card transaction is one that you did not make, allow someone else to make, or benefit from. Since you did not authorize this transaction, you may be eligible for a dispute. However, I couldn't verify the transaction details due to a service outage.\n\n**What to do now**  \n1. Lock or block your debit card immediately using the BridgeWay app or by calling the number on the back of the card.\n2. Report the unauthorized transaction as soon as possible to minimize liability.\n3. Watch for any small test charges from the same merchant, which often precede larger fraudulent charges.\n\n**Deadline**  \nYou should report this as soon as possible. Each day can increase your liability.\n\n**Sources**  \n[source: us_unauthorized_debit_card_eft.md §What counts as unauthorized]  \n[source: us_unauthorized_debit_card_eft.md §What the customer should do now]  \n[source: us_unauthorized_debit_card_eft.md §Signals that suggest card-not-present fraud]  \n\nI've escalated this issue to a BridgeWay fraud analyst (T …"
+    }
+  ]
+}

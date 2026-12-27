@@ -1,0 +1,49 @@
+// FinGuard architecture (same structure as docs/architecture.mmd), rendered by scripts/render_architecture.py
+digraph FinGuard {
+  compound=true;
+  graph [rankdir=TB, newrank=true, fontname="Helvetica", fontsize=14, nodesep=0.25, ranksep=0.3, pad=0.2,
+         label="FinGuard — defence-in-depth architecture (BridgeWay Bank, synthetic)", labelloc=t];
+  node  [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#3b5b92", fontname="Helvetica", fontsize=13];
+  edge  [color="#555555", fontname="Helvetica", fontsize=11];
+
+  U  [label="Customer message\n(CLI / FastAPI on 127.0.0.1)", fillcolor="#ffffff"];
+  R  [label="1. Redactor\nredaction.py (US + IN PII, OTP/PIN)"];
+  G  [label="2. Pre-LLM guardrail\nguardrails.py", shape=diamond, fillcolor="#fde9e7", color="#a33a2b"];
+  RF [label="Deterministic refusal\n+ what FinGuard can do\n+ official channels", fillcolor="#fde9e7", color="#a33a2b"];
+  P  [label="3. Planner (planner.py)\nsignals + LLM extraction\nper-rail sub-tasks, clarifying questions"];
+  M  [label="Memory (memory.py)\nwindow N=6, redacted case notes\nTTL 30 days, /reset", shape=cylinder, fillcolor="#f4f4f4"];
+  L  [label="4. LLM agent loop (agent.py)\nChatOpenAI.bind_tools, prompt V3\nmax 4 iterations", fillcolor="#e8f5e9", color="#2e7d32"];
+  X  [label="ToolExecutor\nallowlist, pydantic schemas\nrepeat/loop detection, max calls", fillcolor="#e8f5e9", color="#2e7d32"];
+  T1 [label="assess_scam_risk\nscam_detector.py", fillcolor="#fffde7"];
+  T2 [label="lookup_transactions\nread-only, customer-scoped", fillcolor="#fffde7"];
+  T3 [label="check_dispute_eligibility\ncompute_reporting_deadline\npolicy_engine.py + policy_params.json", fillcolor="#fffde7"];
+  T4 [label="search_policy\nretrieval.py: Chroma\ncountry/rail metadata filter", fillcolor="#fffde7"];
+  T5 [label="create_escalation_ticket\nescalation.py", fillcolor="#fffde7"];
+  O  [label="5. Post-LLM output checks (output_checks.py)\nunverified facts, refund promises, jurisdiction,\ncitations, false reassurance, conditional liability", fillcolor="#fde9e7", color="#a33a2b"];
+  E  [label="6. Deterministic escalation policy\ntriggers -> P1-P4 + SLA\nredacted handoff packet", fillcolor="#fde9e7", color="#a33a2b"];
+  A  [label="Answer to customer", fillcolor="#ffffff"];
+  Q  [label="Analyst queue\nvar/tickets", shape=cylinder, fillcolor="#f4f4f4"];
+  F  [label="Feedback (feedback.py)\nexplicit + implicit signals"];
+  LG [label="7. Structured JSON logs\ntrace id, per-step latency\ntokens, errors (redacted)", shape=cylinder, fillcolor="#f4f4f4"];
+
+  U -> R -> G;
+  G -> RF [label="money movement / approval\nlegal advice / injection"];
+  G -> P  [label="allow /\nallow_with_flags"];
+  M -> P  [dir=both];
+  P -> L;
+  L -> X  [dir=both];
+  subgraph cluster_tools { label="6 read-only tools"; style="rounded,dashed"; color="#999999"; fontsize=12;
+    T1; T2; T3; T4; T5; T1 -> T2 -> T3 -> T4 -> T5 [style=invis]; }
+  X -> T1 [lhead=cluster_tools];
+  L -> O -> E -> A;
+  E -> Q;
+  A -> F;
+  F -> P  [label="style knobs only:\nlength, simple mode,\nlanguage, k", style=dashed];
+  O -> LG [style=dotted];
+  RF -> LG [style=dotted];
+  { rank=same; G; RF; }
+  { rank=same; P; M; }
+  { rank=same; L; X; }
+  { rank=same; O; LG; }
+  { rank=same; E; Q; }
+}

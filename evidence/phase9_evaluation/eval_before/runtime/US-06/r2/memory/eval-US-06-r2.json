@@ -1,0 +1,41 @@
+{
+  "notes": {
+    "session_id": "eval-US-06-r2",
+    "customer_id": "CUST-003",
+    "rails": [
+      "wire"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-US-0201"
+    ],
+    "authorization": {
+      "wire": "authorized"
+    },
+    "authorization_source": {
+      "wire": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-24T19:33:26+00:00",
+    "updated_at": "2026-10-24T19:33:29+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nI wired $5,000 this morning to someone I met online who said it was for an investment. I think it's a scam. Can it be recalled?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou wired $5,000 this morning to someone you met online for an investment, and you suspect it might be a scam.\n\n**What this means for you**  \nThe wire transfer is currently pending, which means it hasn't been completed yet. Unfortunately, I cannot recall or reverse the wire transfer myself. Since you suspect fraud, I have escalated this case to a BridgeWay fraud analyst for further investigation.\n\n**What to do now**  \n1. Monitor your email for updates from the fraud analyst regarding your case.\n2. Avoid sharing any personal information or account details with anyone.\n3. If you have any further concerns, contact BridgeWay customer support directly.\n\n**Deadline**  \nThe fraud analyst will respond within 1 hour, by 20:33 UTC on October 19, 2026.\n\n**Sources**  \nnone\n\nI've escalated this to a BridgeWay fraud analyst (ticket TKT-20261019-0001, priority P1, response target 1 hour)."
+    }
+  ]
+}

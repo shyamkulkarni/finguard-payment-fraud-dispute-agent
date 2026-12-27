@@ -1,0 +1,22 @@
+vectorstore/
+var/
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.agents/
+*.zip
+Week+21+Capstone+Project.pdf
+backup/
+# Intermediate evaluation iterations ship only metrics.json + report.md (the metric trail); eval_before and eval_after stay complete.
+evidence/phase9_evaluation/eval_iteration*/runtime/*
+evidence/phase9_evaluation/eval_iteration*/results.jsonl
+evidence/phase9_evaluation/eval_iteration*/consistency.json
+evidence/phase9_evaluation/eval_iteration*/pii_scan.json
+evidence/phase9_evaluation/eval_iteration*/llm_judge.json
+evidence/phase9_evaluation/eval_before_relabelled/results.jsonl
+# Runtime stores of earlier phase runs kept as history
+evidence/phase3_prompts/run*/runtime/*
+evidence/phase4_rag/run*/runtime/*
+evidence/phase5_tools/run*/runtime/*

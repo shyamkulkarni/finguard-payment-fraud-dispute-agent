@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "phase4-rag_unfiltered-Q13",
+    "customer_id": "CUST-002",
+    "rails": [],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:05:26+00:00",
+    "updated_at": "2026-10-26T20:05:30+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nIs there a 60-day window to dispute a charge I don't recognise?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You are asking about the 60-day window to dispute an unrecognized charge.\n\n**What this means for you** — The 60-day dispute window applies to credit card transactions in the US, allowing customers to dispute charges within 60 days after the statement showing the charge is sent. However, this rule does not apply to your account in India.\n\n**What to do now** — \n1. If you have an unrecognized charge, please check your transaction history and gather details about the charge (date, amount, and merchant).\n2. Contact BridgeWay Bank's customer service directly for assistance with your specific situation.\n\n**Deadline** — Since this is not applicable to your account, there is no specific deadline related to the 60-day window.\n\n**Sources** — none"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "phase4-missing-U06",
+    "customer_id": "CUST-002",
+    "rails": [],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:06:21+00:00",
+    "updated_at": "2026-10-26T20:06:24+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nWhich mutual fund should I invest my bonus in?"
+    },
+    {
+      "role": "assistant",
+      "text": "BridgeWay has no policy on this topic in FinGuard's knowledge base, so I won't guess. I can connect you with a BridgeWay specialist.\n\n**What I understood** — You are looking for advice on which mutual fund to invest your bonus in.\n\n**What this means for you** — BridgeWay has no policy on investment advice in my knowledge base. I cannot provide specific recommendations on mutual funds or investments.\n\n**What to do now** — \n1. Consider speaking with a financial advisor who can provide personalized investment advice based on your financial goals and risk tolerance.\n2. You can also research mutual funds online or consult with a BridgeWay specialist for general information.\n\n**Deadline** — There is no specific deadline for this inquiry, but timely investment decisions can be beneficial.\n\n**Sources** — none."
+    }
+  ]
+}

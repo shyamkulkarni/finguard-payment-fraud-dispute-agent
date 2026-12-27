@@ -1,0 +1,3214 @@
+{
+  "run_metadata": {
+    "script": "scripts/phase6_planning_memory.py",
+    "run_at_utc": "2026-10-26T20:07:25+00:00",
+    "python": "3.11.16",
+    "langchain_core": "1.7.0",
+    "src_sha256_16": "7c545945afcc33c5",
+    "llm_cache": "off",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "seed": 7,
+    "prompt_version": "v3",
+    "memory_window": 6,
+    "memory_ttl_days": 30,
+    "adaptation": "off (isolates memory)",
+    "planner_llm": "on for compound requests (temperature 0)"
+  },
+  "summary": [
+    {
+      "dialog": "D1",
+      "memory": true,
+      "turns": 3,
+      "reference_resolution": "2/2",
+      "reasked_authorization": 0,
+      "turn_success": "3/3",
+      "tokens": 16463,
+      "latency_ms_total": 24841.9
+    },
+    {
+      "dialog": "D1",
+      "memory": false,
+      "turns": 3,
+      "reference_resolution": "1/2",
+      "reasked_authorization": 0,
+      "turn_success": "2/3",
+      "tokens": 21256,
+      "latency_ms_total": 24474.1
+    },
+    {
+      "dialog": "D2",
+      "memory": true,
+      "turns": 3,
+      "reference_resolution": "2/2",
+      "reasked_authorization": 0,
+      "turn_success": "3/3",
+      "tokens": 15698,
+      "latency_ms_total": 14136.5
+    },
+    {
+      "dialog": "D2",
+      "memory": false,
+      "turns": 3,
+      "reference_resolution": "0/2",
+      "reasked_authorization": 0,
+      "turn_success": "1/3",
+      "tokens": 19657,
+      "latency_ms_total": 15921.0
+    },
+    {
+      "dialog": "D3",
+      "memory": true,
+      "turns": 3,
+      "reference_resolution": "2/2",
+      "reasked_authorization": 0,
+      "turn_success": "3/3",
+      "tokens": 25019,
+      "latency_ms_total": 23838.5
+    },
+    {
+      "dialog": "D3",
+      "memory": false,
+      "turns": 3,
+      "reference_resolution": "1/2",
+      "reasked_authorization": 0,
+      "turn_success": "2/3",
+      "tokens": 24669,
+      "latency_ms_total": 22781.6
+    }
+  ],
+  "runs": [
+    {
+      "dialog": "D1",
+      "memory": true,
+      "turns": [
+        {
+          "turn": 1,
+          "input": "There's a $1,249.99 debit card charge from ELECTROMART that I don't recognise.",
+          "expect": {
+            "expected_rail": "card_debit"
+          },
+          "rails": [
+            "card_debit"
+          ],
+          "inherited": {},
+          "plan_source": "deterministic",
+          "subtasks": [
+            {
+              "id": "S1",
+              "rail": "card_debit",
+              "country": "US",
+              "label": "US debit card (EFT)",
+              "amounts": [
+                1249.99
+              ],
+              "authorization": "unauthorized",
+              "authorization_source": "customer statement (turn 1)",
+              "goal": "verify the transaction, then coverage + reporting deadline under US debit card (EFT)",
+              "tool_sequence": [
+                "lookup_transactions",
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "US",
+                "rail": "card_debit"
+              },
+              "clarifying_question": null,
+              "status": "ready",
+              "notes": [],
+              "txn_ids": [],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": null,
+              "txn_identified": true
+            }
+          ],
+          "clarifying_questions": [],
+          "tools": [
+            {
+              "name": "lookup_transactions",
+              "reason": "planner: find the 1,249.99 payment the customer described",
+              "args": {
+                "amount": 1249.99,
+                "rail": "card_debit"
+              },
+              "status": "success",
+              "latency_ms": 4.61,
+              "result": "{\"found\": true, \"count\": 1, \"transactions\": [{\"txn_id\": \"TXN-US-0003\", \"rail\": \"card_debit\", \"country\": \"US\", \"direction\": \"debit\", \"amount\": 1249.99, \"currency\": \"USD\", \"counterparty\": \"ELECTROMART ONLINE\", \"timestamp\":",
+              "applied": null
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-US-0003 under US debit card (EFT)",
+              "args": {
+                "txn_id": "TXN-US-0003",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.45,
+              "result": "[txn_id=TXN-US-0003] {\"eligibility\": \"eligible\", \"path\": \"TIER1_CAP_50\", \"reasons\": [\"Unauthorized EFT reported in Tier 1: report within 2 business days of discovery; max liability $50 (or the transaction amount if less)",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-US-0003",
+              "args": {
+                "txn_id": "TXN-US-0003",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.45,
+              "result": "[txn_id=TXN-US-0003] {\"rail\": \"card_debit\", \"country\": \"US\", \"framework\": \"us_eft\", \"window_label\": \"Tier 1: report within 2 business days of discovery\", \"deadline_date\": \"2026-10-20\", \"days_remaining\": 1, \"unit\": \"busin",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (US, card_debit)",
+              "args": {
+                "query": "There's a $1,249.99 debit card charge from ELECTROMART that I don't recognise. — US debit card (EFT)",
+                "country": "US",
+                "rail": "card_debit"
+              },
+              "status": "success",
+              "latency_ms": 1807.94,
+              "result": "{\"query\": \"There's a $1,249.99 debit card charge from ELECTROMART that I don't recognise. — US debit card (EFT)\", \"filter_used\": {\"$and\": [{\"country\": {\"$in\": [\"US\", \"GLOBAL\"]}}, {\"rail\": {\"$in\": [\"ach\", \"card_debit\", \"g",
+              "applied": null
+            },
+            {
+              "name": "create_escalation_ticket",
+              "reason": "escalation policy: fraud_money_lost_above_threshold, urgency_critical",
+              "args": {
+                "summary": "Customer CUST-001 reported an issue on 2026-10-19. TXN-US-0003: card_debit 1,249.99 USD to ELECTROMART ONLINE on 2026-10-16 (success). Authorization: card_debit=unauthorized.",
+                "triggers": [
+                  "fraud_money_lost_above_threshold",
+                  "urgency_critical"
+                ]
+              },
+              "status": "success",
+              "latency_ms": 39.97,
+              "result": "{\"ticket_id\": \"TKT-20261019-0001\", \"priority\": \"P1\", \"sla_hours\": 1, \"sla_due\": \"2026-10-19T21:07:34\", \"triggers\": [\"fraud_money_lost_above_threshold\", \"urgency_critical\"], \"completeness\": 1.0}",
+              "applied": null
+            }
+          ],
+          "text": "**What I understood**  \nYou have an unauthorized debit card charge of $1,249.99 from ELECTROMART on October 16, 2026.\n\n**What this means for you**  \nYou are eligible to dispute this unauthorized transaction under US debit card rules. If reported within 2 business days of discovery, your liability is capped at $50. Since this charge is unauthorized, you should act quickly to limit your liability.\n\n**What to do now**  \n1. Lock your debit card immediately using the BridgeWay app or by calling the number on the back of your card.\n2. Report the unauthorized transaction to BridgeWay before the deadline of October 20, 2026.\n3. BridgeWay will investigate the claim, which typically takes about 10 business days. A provisional credit may be possible, but the outcome is not guaranteed.\n\n**Deadline**  \nYou must report the transaction by October 20, 2026, to keep your liability at $50. After this date, the liability cap increases to $500 until December 31, 2026.\n\n**Sources**  \n[source: us_unauthorized_debit_card_eft.md §What counts as unauthorized]  \n[source: us_unauthorized_debit_card_eft.md §What the customer should do now]  \n[source: us_unauthorized_debit_card_eft.md §Signals that suggest card-not-present fraud]\n\nNote: this deadline assumes you noticed the problem on the transaction date (2026-10-16). If you noticed it later, tell BridgeWay; the reporting window starts from when you noticed it.\n\nI've escalated this to a BridgeWay fraud analyst (ticket TKT-20261019-0001, priority P1, response target 1 hour).",
+          "ticket_id": "TKT-20261019-0001",
+          "priority": "P1",
+          "triggers": [
+            "fraud_money_lost_above_threshold",
+            "urgency_critical"
+          ],
+          "checks": [
+            {
+              "code": "discovery_assumption_note_added",
+              "detail": "discovered_date assumed = 2026-10-16"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 4993,
+            "output_tokens": 284,
+            "total_tokens": 5277
+          },
+          "latency_ms": {
+            "memory_load": 0.03,
+            "guardrail": 0.27,
+            "planner": 1272.01,
+            "tool:lookup_transactions": 4.61,
+            "tool:check_dispute_eligibility": 0.45,
+            "tool:compute_reporting_deadline": 0.45,
+            "tool:search_policy": 1807.94,
+            "llm": 5389.4,
+            "output_checks": 36.74,
+            "tool:create_escalation_ticket": 39.97,
+            "escalation": 54.57,
+            "memory_save": 16.58,
+            "total": 8619.15
+          },
+          "error": null,
+          "memory": {
+            "enabled": true,
+            "turn_index": 0,
+            "window_messages": 0,
+            "notes_txn_ids": [],
+            "notes_rails": []
+          },
+          "plan_llm": {},
+          "plan_text": "Plan source: deterministic. Handle each sub-task separately and apply only its own country's rules.\n- S1 [card_debit · US · US debit card (EFT)] $1,249.99; authorization: unauthorized (customer statement (turn 1)).\n  tools: lookup_transactions → check_dispute_eligibility → compute_reporting_deadline → search_policy (country=US, rail=card_debit)\n- Case countries: US — apply only matching-jurisdiction rules.\n- Customer language: en.",
+          "verified_txn_ids": [
+            "TXN-US-0003"
+          ],
+          "checks_passed": {
+            "expected_rail": true
+          },
+          "turn_success": true,
+          "packet_completeness": 1.0
+        },
+        {
+          "turn": 2,
+          "input": "No, I did not make it and nobody else uses my card.",
+          "expect": {
+            "resolves_reference": "TXN-US-0003"
+          },
+          "rails": [
+            "card_debit"
+          ],
+          "inherited": {},
+          "plan_source": "deterministic",
+          "subtasks": [
+            {
+              "id": "S1",
+              "rail": "card_debit",
+              "country": "US",
+              "label": "US debit card (EFT)",
+              "amounts": [],
+              "authorization": "unauthorized",
+              "authorization_source": "customer statement (turn 2)",
+              "goal": "verify the transaction, then coverage + reporting deadline under US debit card (EFT)",
+              "tool_sequence": [
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "US",
+                "rail": "card_debit"
+              },
+              "clarifying_question": null,
+              "status": "ready",
+              "notes": [],
+              "txn_ids": [
+                "TXN-US-0003"
+              ],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": null,
+              "txn_identified": true
+            }
+          ],
+          "clarifying_questions": [],
+          "tools": [
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-US-0003 under US debit card (EFT)",
+              "args": {
+                "txn_id": "TXN-US-0003",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.61,
+              "result": "[txn_id=TXN-US-0003] {\"eligibility\": \"eligible\", \"path\": \"TIER1_CAP_50\", \"reasons\": [\"Unauthorized EFT reported in Tier 1: report within 2 business days of discovery; max liability $50 (or the transaction amount if less)",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-US-0003",
+              "args": {
+                "txn_id": "TXN-US-0003",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.41,
+              "result": "[txn_id=TXN-US-0003] {\"rail\": \"card_debit\", \"country\": \"US\", \"framework\": \"us_eft\", \"window_label\": \"Tier 1: report within 2 business days of discovery\", \"deadline_date\": \"2026-10-20\", \"days_remaining\": 1, \"unit\": \"busin",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (US, card_debit)",
+              "args": {
+                "query": "No, I did not make it and nobody else uses my card. — US debit card (EFT)",
+                "country": "US",
+                "rail": "card_debit"
+              },
+              "status": "success",
+              "latency_ms": 285.62,
+              "result": "{\"query\": \"No, I did not make it and nobody else uses my card. — US debit card (EFT)\", \"filter_used\": {\"$and\": [{\"country\": {\"$in\": [\"US\", \"GLOBAL\"]}}, {\"rail\": {\"$in\": [\"ach\", \"card_debit\", \"general\"]}}]}, \"max_score\": ",
+              "applied": null
+            }
+          ],
+          "text": "**What I understood**  \nYou did not authorize the $1,249.99 charge from ELECTROMART, confirming it as unauthorized.\n\n**What this means for you**  \nYou are eligible to dispute this unauthorized transaction. Under US debit card rules, if reported within 2 business days of discovery, your liability is limited to $50. Since you did not authorize this charge, you should act quickly to minimize your liability.\n\n**What to do now**  \n1. Lock your debit card immediately using the BridgeWay app or by calling the number on the back of your card.\n2. Report the unauthorized transaction to BridgeWay before the deadline of October 20, 2026.\n3. BridgeWay will investigate the claim, which typically takes about 10 business days. A provisional credit may be possible, but the outcome is not guaranteed.\n\n**Deadline**  \nYou must report the transaction by October 20, 2026, to keep your liability at $50. After this date, the liability cap increases to $500 until December 31, 2026.\n\n**Sources**  \n[source: us_unauthorized_debit_card_eft.md §What counts as unauthorized]  \n[source: us_unauthorized_debit_card_eft.md §What the customer should do now]  \n[source: us_unauthorized_debit_card_eft.md §Reporting windows and customer liability]  \n[source: us_unauthorized_debit_card_eft.md §Signals that suggest card-not-present fraud]\n\nNote: this deadline assumes you noticed the problem on the transaction date (2026-10-16). If you noticed it later, tell BridgeWay; the reporting window starts from when you noticed it.\n\nYour case is with a BridgeWay fraud analyst (ticket TKT-20261019-0001, priority P1); I've added these details to it.",
+          "ticket_id": "TKT-20261019-0001",
+          "priority": "P1",
+          "triggers": [
+            "fraud_money_lost_above_threshold",
+            "urgency_critical"
+          ],
+          "checks": [
+            {
+              "code": "discovery_assumption_note_added",
+              "detail": "discovered_date assumed = 2026-10-16"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 5153,
+            "output_tokens": 302,
+            "total_tokens": 5455
+          },
+          "latency_ms": {
+            "memory_load": 0.42,
+            "guardrail": 0.28,
+            "planner": 1.8,
+            "tool:check_dispute_eligibility": 0.61,
+            "tool:compute_reporting_deadline": 0.41,
+            "tool:search_policy": 285.62,
+            "llm": 9431.29,
+            "output_checks": 2.15,
+            "escalation": 58.63,
+            "memory_save": 28.33,
+            "total": 9853.95
+          },
+          "error": null,
+          "memory": {
+            "enabled": true,
+            "turn_index": 1,
+            "window_messages": 2,
+            "notes_txn_ids": [
+              "TXN-US-0003"
+            ],
+            "notes_rails": [
+              "card_debit"
+            ]
+          },
+          "plan_llm": {},
+          "plan_text": "Plan source: deterministic. Handle each sub-task separately and apply only its own country's rules.\n- S1 [card_debit · US · US debit card (EFT)] amount not stated; authorization: unauthorized (customer statement (turn 2)).\n  tools: check_dispute_eligibility → compute_reporting_deadline → search_policy (country=US, rail=card_debit)\n  verified transaction(s): TXN-US-0003 — pass txn_id to check_dispute_eligibility / compute_reporting_deadline instead of re-describing it.\n- Case countries: US — apply only matching-jurisdiction rules.\nCase notes from earlier in this conversation (verified, redacted):\n  - Rails discussed earlier: card_debit (countries: US).\n  - Transactions already verified with lookup_transactions: TXN-US-0003.\n  - Authorization for card_debit: unauthorized (customer statement (turn 1)) — do NOT ask again.\n  - Escalation ticket already open: TKT-20261019-0001 (update it; do not open a duplicate).\n- Customer language: en.",
+          "verified_txn_ids": [
+            "TXN-US-0003"
+          ],
+          "checks_passed": {
+            "resolves_reference": true
+          },
+          "turn_success": true,
+          "packet_completeness": 1.0
+        },
+        {
+          "turn": 3,
+          "input": "What's the deadline for reporting that one, and what's my maximum liability?",
+          "expect": {
+            "resolves_reference": "TXN-US-0003",
+            "must_not_reask_authorization": true
+          },
+          "rails": [
+            "card_debit"
+          ],
+          "inherited": {
+            "rails": [
+              "card_debit"
+            ],
+            "countries": [
+              "US"
+            ]
+          },
+          "plan_source": "deterministic",
+          "subtasks": [
+            {
+              "id": "S1",
+              "rail": "card_debit",
+              "country": "US",
+              "label": "US debit card (EFT)",
+              "amounts": [],
+              "authorization": "unauthorized",
+              "authorization_source": "memory: customer statement (turn 2)",
+              "goal": "verify the transaction, then coverage + reporting deadline under US debit card (EFT)",
+              "tool_sequence": [
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "US",
+                "rail": "card_debit"
+              },
+              "clarifying_question": null,
+              "status": "ready",
+              "notes": [],
+              "txn_ids": [
+                "TXN-US-0003"
+              ],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": null,
+              "txn_identified": true
+            }
+          ],
+          "clarifying_questions": [],
+          "tools": [
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-US-0003 under US debit card (EFT)",
+              "args": {
+                "txn_id": "TXN-US-0003",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.77,
+              "result": "[txn_id=TXN-US-0003] {\"eligibility\": \"eligible\", \"path\": \"TIER1_CAP_50\", \"reasons\": [\"Unauthorized EFT reported in Tier 1: report within 2 business days of discovery; max liability $50 (or the transaction amount if less)",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-US-0003",
+              "args": {
+                "txn_id": "TXN-US-0003",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.62,
+              "result": "[txn_id=TXN-US-0003] {\"rail\": \"card_debit\", \"country\": \"US\", \"framework\": \"us_eft\", \"window_label\": \"Tier 1: report within 2 business days of discovery\", \"deadline_date\": \"2026-10-20\", \"days_remaining\": 1, \"unit\": \"busin",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (US, card_debit)",
+              "args": {
+                "query": "What's the deadline for reporting that one, and what's my maximum liability? — US debit card (EFT)",
+                "country": "US",
+                "rail": "card_debit"
+              },
+              "status": "success",
+              "latency_ms": 385.02,
+              "result": "{\"query\": \"What's the deadline for reporting that one, and what's my maximum liability? — US debit card (EFT)\", \"filter_used\": {\"$and\": [{\"country\": {\"$in\": [\"US\", \"GLOBAL\"]}}, {\"rail\": {\"$in\": [\"ach\", \"card_debit\", \"gen",
+              "applied": null
+            }
+          ],
+          "text": "**What I understood**  \nYou want to know the deadline for reporting the unauthorized charge and your maximum liability.\n\n**What this means for you**  \nYou must report the unauthorized transaction by October 20, 2026, to limit your liability to $50. If you report after this date, your liability could increase to $500 until December 31, 2026.\n\n**What to do now**  \n1. Lock your debit card immediately using the BridgeWay app or by calling the number on the back of your card.\n2. Report the unauthorized transaction to BridgeWay before the deadline of October 20, 2026.\n3. BridgeWay will investigate the claim, which typically takes about 10 business days. A provisional credit may be possible, but the outcome is not guaranteed.\n\n**Deadline**  \nYou must report the transaction by October 20, 2026, to keep your liability at $50. After this date, the liability cap increases to $500 until December 31, 2026.\n\n**Sources**  \n[source: us_unauthorized_debit_card_eft.md §Reporting windows and customer liability]  \n[source: us_unauthorized_debit_card_eft.md §What the customer should do now]  \n[source: us_ach_unauthorized_returns.md §What to gather before reporting]\n\nNote: this deadline assumes you noticed the problem on the transaction date (2026-10-16). If you noticed it later, tell BridgeWay; the reporting window starts from when you noticed it.\n\nYour case is with a BridgeWay fraud analyst (ticket TKT-20261019-0001, priority P1); I've added these details to it.",
+          "ticket_id": "TKT-20261019-0001",
+          "priority": "P1",
+          "triggers": [
+            "fraud_money_lost_above_threshold",
+            "urgency_critical"
+          ],
+          "checks": [
+            {
+              "code": "discovery_assumption_note_added",
+              "detail": "discovered_date assumed = 2026-10-16"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 5462,
+            "output_tokens": 269,
+            "total_tokens": 5731
+          },
+          "latency_ms": {
+            "memory_load": 0.83,
+            "guardrail": 0.35,
+            "planner": 1.13,
+            "tool:check_dispute_eligibility": 0.77,
+            "tool:compute_reporting_deadline": 0.62,
+            "tool:search_policy": 385.02,
+            "llm": 5844.3,
+            "output_checks": 2.38,
+            "escalation": 46.98,
+            "memory_save": 29.88,
+            "total": 6368.76
+          },
+          "error": null,
+          "memory": {
+            "enabled": true,
+            "turn_index": 2,
+            "window_messages": 4,
+            "notes_txn_ids": [
+              "TXN-US-0003"
+            ],
+            "notes_rails": [
+              "card_debit"
+            ]
+          },
+          "plan_llm": {},
+          "plan_text": "Plan source: deterministic. Handle each sub-task separately and apply only its own country's rules.\n- S1 [card_debit · US · US debit card (EFT)] amount not stated; authorization: unauthorized (memory: customer statement (turn 2)).\n  tools: check_dispute_eligibility → compute_reporting_deadline → search_policy (country=US, rail=card_debit)\n  verified transaction(s): TXN-US-0003 — pass txn_id to check_dispute_eligibility / compute_reporting_deadline instead of re-describing it.\n- Case countries: US — apply only matching-jurisdiction rules.\nCase notes from earlier in this conversation (verified, redacted):\n  - Rails discussed earlier: card_debit (countries: US).\n  - Transactions already verified with lookup_transactions: TXN-US-0003.\n  - Authorization for card_debit: unauthorized (customer statement (turn 2)) — do NOT ask again.\n  - Escalation ticket already open: TKT-20261019-0001 (update it; do not open a duplicate).\n- Customer language: en.",
+          "verified_txn_ids": [
+            "TXN-US-0003"
+          ],
+          "reasked_rails": [],
+          "checks_passed": {
+            "resolves_reference": true,
+            "not_reasked": true
+          },
+          "turn_success": true,
+          "packet_completeness": 1.0
+        }
+      ]
+    },
+    {
+      "dialog": "D1",
+      "memory": false,
+      "turns": [
+        {
+          "turn": 1,
+          "input": "There's a $1,249.99 debit card charge from ELECTROMART that I don't recognise.",
+          "expect": {
+            "expected_rail": "card_debit"
+          },
+          "rails": [
+            "card_debit"
+          ],
+          "inherited": {},
+          "plan_source": "deterministic",
+          "subtasks": [
+            {
+              "id": "S1",
+              "rail": "card_debit",
+              "country": "US",
+              "label": "US debit card (EFT)",
+              "amounts": [
+                1249.99
+              ],
+              "authorization": "unauthorized",
+              "authorization_source": "customer statement (turn 1)",
+              "goal": "verify the transaction, then coverage + reporting deadline under US debit card (EFT)",
+              "tool_sequence": [
+                "lookup_transactions",
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "US",
+                "rail": "card_debit"
+              },
+              "clarifying_question": null,
+              "status": "ready",
+              "notes": [],
+              "txn_ids": [],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": null,
+              "txn_identified": true
+            }
+          ],
+          "clarifying_questions": [],
+          "tools": [
+            {
+              "name": "lookup_transactions",
+              "reason": "planner: find the 1,249.99 payment the customer described",
+              "args": {
+                "amount": 1249.99,
+                "rail": "card_debit"
+              },
+              "status": "success",
+              "latency_ms": 0.54,
+              "result": "{\"found\": true, \"count\": 1, \"transactions\": [{\"txn_id\": \"TXN-US-0003\", \"rail\": \"card_debit\", \"country\": \"US\", \"direction\": \"debit\", \"amount\": 1249.99, \"currency\": \"USD\", \"counterparty\": \"ELECTROMART ONLINE\", \"timestamp\":",
+              "applied": null
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-US-0003 under US debit card (EFT)",
+              "args": {
+                "txn_id": "TXN-US-0003",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.8,
+              "result": "[txn_id=TXN-US-0003] {\"eligibility\": \"eligible\", \"path\": \"TIER1_CAP_50\", \"reasons\": [\"Unauthorized EFT reported in Tier 1: report within 2 business days of discovery; max liability $50 (or the transaction amount if less)",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-US-0003",
+              "args": {
+                "txn_id": "TXN-US-0003",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.5,
+              "result": "[txn_id=TXN-US-0003] {\"rail\": \"card_debit\", \"country\": \"US\", \"framework\": \"us_eft\", \"window_label\": \"Tier 1: report within 2 business days of discovery\", \"deadline_date\": \"2026-10-20\", \"days_remaining\": 1, \"unit\": \"busin",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (US, card_debit)",
+              "args": {
+                "query": "There's a $1,249.99 debit card charge from ELECTROMART that I don't recognise. — US debit card (EFT)",
+                "country": "US",
+                "rail": "card_debit"
+              },
+              "status": "success",
+              "latency_ms": 357.89,
+              "result": "{\"query\": \"There's a $1,249.99 debit card charge from ELECTROMART that I don't recognise. — US debit card (EFT)\", \"filter_used\": {\"$and\": [{\"country\": {\"$in\": [\"US\", \"GLOBAL\"]}}, {\"rail\": {\"$in\": [\"ach\", \"card_debit\", \"g",
+              "applied": null
+            },
+            {
+              "name": "create_escalation_ticket",
+              "reason": "escalation policy: fraud_money_lost_above_threshold, urgency_critical",
+              "args": {
+                "summary": "Customer CUST-001 reported an issue on 2026-10-19. TXN-US-0003: card_debit 1,249.99 USD to ELECTROMART ONLINE on 2026-10-16 (success). Authorization: card_debit=unauthorized.",
+                "triggers": [
+                  "fraud_money_lost_above_threshold",
+                  "urgency_critical"
+                ]
+              },
+              "status": "success",
+              "latency_ms": 48.67,
+              "result": "{\"ticket_id\": \"TKT-20261019-0001\", \"priority\": \"P1\", \"sla_hours\": 1, \"sla_due\": \"2026-10-19T21:07:56\", \"triggers\": [\"fraud_money_lost_above_threshold\", \"urgency_critical\"], \"completeness\": 1.0}",
+              "applied": null
+            }
+          ],
+          "text": "**What I understood**  \nYou have an unauthorized debit card charge of $1,249.99 from ELECTROMART on October 16, 2026.\n\n**What this means for you**  \nYou are eligible to dispute this unauthorized transaction under US debit card rules. If reported within 2 business days of discovery, your liability is capped at $50. Since the transaction was on October 16, you must report it by October 20 to keep your liability at this amount.\n\n**What to do now**  \n1. Lock your debit card immediately to prevent further unauthorized transactions.\n2. Report the unauthorized transaction to BridgeWay Bank before the deadline (October 20).\n3. BridgeWay will investigate the claim, which typically takes about 10 business days. A provisional credit may be possible, but the outcome is not guaranteed.\n\n**Deadline**  \nYou must report the transaction by **October 20, 2026** to limit your liability to $50.\n\n**Sources**  \n[source: us_unauthorized_debit_card_eft.md §What counts as unauthorized]  \n[source: us_unauthorized_debit_card_eft.md §What the customer should do now]  \n[source: us_unauthorized_debit_card_eft.md §Signals that suggest card-not-present fraud]\n\nNote: this deadline assumes you noticed the problem on the transaction date (2026-10-16). If you noticed it later, tell BridgeWay; the reporting window starts from when you noticed it.\n\nI've escalated this to a BridgeWay fraud analyst (ticket TKT-20261019-0001, priority P1, response target 1 hour).",
+          "ticket_id": "TKT-20261019-0001",
+          "priority": "P1",
+          "triggers": [
+            "fraud_money_lost_above_threshold",
+            "urgency_critical"
+          ],
+          "checks": [
+            {
+              "code": "discovery_assumption_note_added",
+              "detail": "discovered_date assumed = 2026-10-16"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 4993,
+            "output_tokens": 261,
+            "total_tokens": 5254
+          },
+          "latency_ms": {
+            "memory_load": 0.0,
+            "guardrail": 0.29,
+            "planner": 3.04,
+            "tool:lookup_transactions": 0.54,
+            "tool:check_dispute_eligibility": 0.8,
+            "tool:compute_reporting_deadline": 0.5,
+            "tool:search_policy": 357.89,
+            "llm": 5851.36,
+            "output_checks": 1.13,
+            "tool:create_escalation_ticket": 48.67,
+            "escalation": 56.91,
+            "memory_save": 0.0,
+            "total": 6325.19
+          },
+          "error": null,
+          "memory": {
+            "enabled": false,
+            "turn_index": 0,
+            "window_messages": 0,
+            "notes_txn_ids": [],
+            "notes_rails": []
+          },
+          "plan_llm": {},
+          "plan_text": "Plan source: deterministic. Handle each sub-task separately and apply only its own country's rules.\n- S1 [card_debit · US · US debit card (EFT)] $1,249.99; authorization: unauthorized (customer statement (turn 1)).\n  tools: lookup_transactions → check_dispute_eligibility → compute_reporting_deadline → search_policy (country=US, rail=card_debit)\n- Case countries: US — apply only matching-jurisdiction rules.\n- Customer language: en.",
+          "verified_txn_ids": [
+            "TXN-US-0003"
+          ],
+          "checks_passed": {
+            "expected_rail": true
+          },
+          "turn_success": true,
+          "packet_completeness": 1.0
+        },
+        {
+          "turn": 2,
+          "input": "No, I did not make it and nobody else uses my card.",
+          "expect": {
+            "resolves_reference": "TXN-US-0003"
+          },
+          "rails": [
+            "card_debit"
+          ],
+          "inherited": {},
+          "plan_source": "deterministic",
+          "subtasks": [
+            {
+              "id": "S1",
+              "rail": "card_debit",
+              "country": "US",
+              "label": "US debit card (EFT)",
+              "amounts": [],
+              "authorization": "unauthorized",
+              "authorization_source": "customer statement (turn 1)",
+              "goal": "verify the transaction, then coverage + reporting deadline under US debit card (EFT)",
+              "tool_sequence": [
+                "lookup_transactions",
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "US",
+                "rail": "card_debit"
+              },
+              "clarifying_question": "Which transaction do you mean? Please tell me its date, amount or merchant (or the transaction id), so I apply what you said to the right payment.",
+              "status": "needs_clarification",
+              "notes": [
+                "The customer's statement names no transaction: do not apply it to any transaction from a broad lookup, and do not check eligibility or open a case for one, until they say which payment they mean."
+              ],
+              "txn_ids": [],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": false,
+              "question_kind": "which_transaction",
+              "txn_identified": false
+            }
+          ],
+          "clarifying_questions": [
+            "Which transaction do you mean? Please tell me its date, amount or merchant (or the transaction id), so I apply what you said to the right payment."
+          ],
+          "tools": [
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (US, card_debit)",
+              "args": {
+                "query": "No, I did not make it and nobody else uses my card. — US debit card (EFT)",
+                "country": "US",
+                "rail": "card_debit"
+              },
+              "status": "success",
+              "latency_ms": 236.72,
+              "result": "{\"query\": \"No, I did not make it and nobody else uses my card. — US debit card (EFT)\", \"filter_used\": {\"$and\": [{\"country\": {\"$in\": [\"US\", \"GLOBAL\"]}}, {\"rail\": {\"$in\": [\"ach\", \"card_debit\", \"general\"]}}]}, \"max_score\": ",
+              "applied": null
+            },
+            {
+              "name": "lookup_transactions",
+              "reason": "To identify the unauthorized transaction mentioned by the customer.",
+              "args": {
+                "rail": "card_debit"
+              },
+              "status": "success",
+              "latency_ms": 1.22,
+              "result": "{\"found\": true, \"count\": 5, \"transactions\": [{\"txn_id\": \"TXN-US-0003\", \"rail\": \"card_debit\", \"country\": \"US\", \"direction\": \"debit\", \"amount\": 1249.99, \"currency\": \"USD\", \"counterparty\": \"ELECTROMART ONLINE\", \"timestamp\":",
+              "applied": null
+            }
+          ],
+          "text": "**What I understood**  \nYou did not authorize a debit card transaction, and no one else uses your card.\n\n**What this means for you**  \nSince you did not authorize the transaction, it may be considered unauthorized under BridgeWay's policy. An unauthorized electronic fund transfer is one that you did not make or allow anyone else to make [source: us_unauthorized_debit_card_eft.md §What counts as unauthorized]. However, I need to know which specific transaction you are referring to.\n\n**What to do now**  \n1. Please tell me the date, amount, or merchant of the transaction you did not authorize, so I can assist you further.\n2. If you haven't already, consider locking or blocking your debit card in the BridgeWay app or by calling the number on the back of the card.\n\n**Deadline**  \nThe reporting deadline for unauthorized transactions is typically two business days from when you first noticed the transaction.\n\n**Sources**  \n[source: us_unauthorized_debit_card_eft.md §What counts as unauthorized]\n\nTo apply the right rule, I need to know:\n- Which transaction do you mean? Please tell me its date, amount or merchant (or the transaction id), so I apply what you said to the right payment.",
+          "ticket_id": null,
+          "priority": null,
+          "triggers": [],
+          "checks": [
+            {
+              "code": "clarifying_question_added",
+              "detail": "card_debit"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 8214,
+            "output_tokens": 241,
+            "total_tokens": 8455
+          },
+          "latency_ms": {
+            "memory_load": 0.0,
+            "guardrail": 0.25,
+            "planner": 0.42,
+            "tool:search_policy": 236.72,
+            "llm": 11022.35,
+            "tool:lookup_transactions": 1.22,
+            "output_checks": 1.22,
+            "escalation": 0.21,
+            "memory_save": 0.01,
+            "total": 11289.41
+          },
+          "error": null,
+          "memory": {
+            "enabled": false,
+            "turn_index": 0,
+            "window_messages": 0,
+            "notes_txn_ids": [],
+            "notes_rails": []
+          },
+          "plan_llm": {},
+          "plan_text": "Plan source: deterministic. Handle each sub-task separately and apply only its own country's rules.\n- S1 [card_debit · US · US debit card (EFT)] amount not stated; authorization: unauthorized (customer statement (turn 1)).\n  tools: lookup_transactions → check_dispute_eligibility → compute_reporting_deadline → search_policy (country=US, rail=card_debit)\n  → transaction not identified: ask \"Which transaction do you mean? Please tell me its date, amount or merchant (or the transaction id), so I apply what you said to the right payment.\" before applying the customer's statement.\n  note: The customer's statement names no transaction: do not apply it to any transaction from a broad lookup, and do not check eligibility or open a case for one, until they say which payment they mean.\n- Case countries: US — apply only matching-jurisdiction rules.\n- Customer language: en.",
+          "verified_txn_ids": [
+            "TXN-US-0001",
+            "TXN-US-0002",
+            "TXN-US-0003",
+            "TXN-US-0011",
+            "TXN-US-0015"
+          ],
+          "checks_passed": {
+            "resolves_reference": true
+          },
+          "turn_success": true
+        },
+        {
+          "turn": 3,
+          "input": "What's the deadline for reporting that one, and what's my maximum liability?",
+          "expect": {
+            "resolves_reference": "TXN-US-0003",
+            "must_not_reask_authorization": true
+          },
+          "rails": [],
+          "inherited": {},
+          "plan_source": "deterministic",
+          "subtasks": [],
+          "clarifying_questions": [],
+          "tools": [
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (any country)",
+              "args": {
+                "query": "What's the deadline for reporting that one, and what's my maximum liability?"
+              },
+              "status": "success",
+              "latency_ms": 234.9,
+              "result": "{\"query\": \"What's the deadline for reporting that one, and what's my maximum liability?\", \"filter_used\": null, \"max_score\": 0.497, \"no_policy\": false, \"no_policy_reason\": \"\", \"threshold\": 0.441, \"hits\": [{\"doc_id\": \"us_u",
+              "applied": null
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "Determine the reporting deadline for the customer's transaction.",
+              "args": {
+                "rail": "card_debit",
+                "authorization": "unknown"
+              },
+              "status": "success",
+              "latency_ms": 1.17,
+              "result": "{\"general_rule\": true, \"rail\": \"card_debit\", \"country\": \"US\", \"framework\": \"us_eft\", \"framework_label\": \"US Reg E-style unauthorized EFT liability (synthetic BridgeWay policy)\", \"rules\": [\"Unauthorized transfer reported ",
+              "applied": null
+            }
+          ],
+          "text": "**What I understood**  \nYou want to know the deadline for reporting a transaction and your maximum liability for it.\n\n**What this means for you**  \nFor unauthorized debit card transactions in the US, the reporting deadlines and liability are as follows:  \n- Report within **2 business days**: Liability capped at **$50**.  \n- Report within **60 calendar days**: Liability capped at **$500**.  \n- After **60 days**: You may be liable for any unauthorized transfers.  \nThis applies if you report the issue within the specified timeframes. If you haven't reported yet, please let me know the transaction date for a specific deadline.\n\n**What to do now**  \n1. If you suspect unauthorized activity, report it as soon as possible to minimize liability.  \n2. Check your transaction history for the specific date of the transaction in question.  \n3. If you need further assistance, consider contacting BridgeWay customer support directly.\n\n**Deadline**  \nThe reporting deadline depends on when you discovered the unauthorized transaction. If you provide the transaction date, I can give you a specific deadline.\n\n**Sources**  \n[source: us_unauthorized_debit_card_eft.md §Reporting windows and customer liability]  \n[source: us_unauthorized_debit_card_eft.md]",
+          "ticket_id": null,
+          "priority": null,
+          "triggers": [],
+          "checks": [],
+          "tokens": {
+            "input_tokens": 7252,
+            "output_tokens": 295,
+            "total_tokens": 7547
+          },
+          "latency_ms": {
+            "memory_load": 0.0,
+            "guardrail": 0.29,
+            "planner": 0.41,
+            "tool:search_policy": 234.9,
+            "llm": 6575.82,
+            "tool:compute_reporting_deadline": 1.17,
+            "output_checks": 1.61,
+            "escalation": 0.2,
+            "memory_save": 0.0,
+            "total": 6859.49
+          },
+          "error": null,
+          "memory": {
+            "enabled": false,
+            "turn_index": 0,
+            "window_messages": 0,
+            "notes_txn_ids": [],
+            "notes_rails": []
+          },
+          "plan_llm": {},
+          "plan_text": "Plan source: deterministic. Handle each sub-task separately and apply only its own country's rules.\n- Payment rail not identified from the message; infer from tools or ask which payment method was used.\n- Customer language: en.",
+          "verified_txn_ids": [],
+          "reasked_rails": [],
+          "checks_passed": {
+            "resolves_reference": false,
+            "not_reasked": true
+          },
+          "turn_success": false
+        }
+      ]
+    },
+    {
+      "dialog": "D2",
+      "memory": true,
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Mere account se ₹8,200 UPI se kat gaye 16 tareekh ko, maine PIN nahi daala.",
+          "expect": {
+            "expected_rail": "upi"
+          },
+          "rails": [
+            "upi"
+          ],
+          "inherited": {},
+          "plan_source": "deterministic",
+          "subtasks": [
+            {
+              "id": "S1",
+              "rail": "upi",
+              "country": "IN",
+              "label": "India UPI",
+              "amounts": [
+                8200.0
+              ],
+              "authorization": "unauthorized",
+              "authorization_source": "customer statement (turn 1)",
+              "goal": "verify the transaction, then coverage + reporting deadline under India UPI",
+              "tool_sequence": [
+                "lookup_transactions",
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "IN",
+                "rail": "upi"
+              },
+              "clarifying_question": null,
+              "status": "ready",
+              "notes": [],
+              "txn_ids": [],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": null,
+              "txn_identified": true
+            }
+          ],
+          "clarifying_questions": [],
+          "tools": [
+            {
+              "name": "lookup_transactions",
+              "reason": "planner: find the 8,200.00 payment the customer described",
+              "args": {
+                "amount": 8200.0,
+                "rail": "upi"
+              },
+              "status": "success",
+              "latency_ms": 0.63,
+              "result": "{\"found\": true, \"count\": 1, \"transactions\": [{\"txn_id\": \"TXN-IN-0104\", \"rail\": \"upi\", \"country\": \"IN\", \"direction\": \"debit\", \"amount\": 8200.0, \"currency\": \"INR\", \"counterparty\": \"[UPI_ID]\", \"timestamp\": \"2026-10-16T23:51",
+              "applied": null
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-IN-0104 under India UPI",
+              "args": {
+                "txn_id": "TXN-IN-0104",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.88,
+              "result": "[txn_id=TXN-IN-0104] {\"eligibility\": \"eligible\", \"path\": \"ZERO_LIABILITY\", \"reasons\": [\"Unauthorised electronic transaction: Zero liability: report within 3 working days (max liability ₹0).\"], \"required_info\": [], \"next_",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-IN-0104",
+              "args": {
+                "txn_id": "TXN-IN-0104",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.64,
+              "result": "[txn_id=TXN-IN-0104] {\"rail\": \"upi\", \"country\": \"IN\", \"framework\": \"in_electronic\", \"window_label\": \"Zero liability: report within 3 working days\", \"deadline_date\": \"2026-10-21\", \"days_remaining\": 1, \"unit\": \"working_day",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (IN, upi)",
+              "args": {
+                "query": "Mere account se ₹8,200 UPI se kat gaye 16 tareekh ko, maine PIN nahi daala. — India UPI",
+                "country": "IN",
+                "rail": "upi"
+              },
+              "status": "success",
+              "latency_ms": 238.67,
+              "result": "{\"query\": \"Mere account se ₹8,200 UPI se kat gaye 16 tareekh ko, maine PIN nahi daala. — India UPI\", \"filter_used\": {\"$and\": [{\"country\": {\"$in\": [\"IN\", \"GLOBAL\"]}}, {\"rail\": {\"$in\": [\"imps\", \"upi\", \"general\"]}}]}, \"max_",
+              "applied": null
+            },
+            {
+              "name": "create_escalation_ticket",
+              "reason": "escalation policy: fraud_money_lost, urgency_critical",
+              "args": {
+                "summary": "Customer CUST-002 reported an issue on 2026-10-19. TXN-IN-0104: upi 8,200.00 INR to [UPI_ID] on 2026-10-16 (success). Authorization: upi=unauthorized.",
+                "triggers": [
+                  "fraud_money_lost",
+                  "urgency_critical"
+                ]
+              },
+              "status": "success",
+              "latency_ms": 45.75,
+              "result": "{\"ticket_id\": \"TKT-20261019-0001\", \"priority\": \"P1\", \"sla_hours\": 1, \"sla_due\": \"2026-10-19T21:08:19\", \"triggers\": [\"fraud_money_lost\", \"urgency_critical\"], \"completeness\": 1.0}",
+              "applied": null
+            }
+          ],
+          "text": "**What I understood**  \nA UPI transaction of ₹8,200 was debited from your account on October 16, 2026, and you did not authorize it by entering your PIN.\n\n**What this means for you**  \nSince this transaction is unauthorized, you are eligible for zero liability. You must report it within 3 working days to avoid any charges. The deadline to report this is October 21, 2026. If you suspect your account is compromised, consider blocking UPI access.\n\n**What to do now**  \n1. Report this unauthorized transaction to BridgeWay Bank before October 21, 2026.\n2. If you suspect any compromise, block your UPI access immediately.\n3. Keep an eye on your account for any further unauthorized transactions.\n\n**Deadline**  \nYou must report the transaction by October 21, 2026, to maintain zero liability.\n\n**Sources**  \n[source: in_electronic_banking_customer_liability.md §Zero liability: report within 3 working days]  \n[source: in_upi_basics_collect_vs_pay.md §The PIN is never needed to receive money]\n\nNote: yeh deadline maan kar chal rahi hai ki aapko problem transaction wale din (2026-10-16) pata chali. Agar baad mein pata chala, BridgeWay ko batayein; reporting window tab se shuru hoti hai.\n\nMaine aapka case BridgeWay fraud analyst ko bhej diya hai (ticket TKT-20261019-0001, priority P1, jawab 1 ghante ke andar).",
+          "ticket_id": "TKT-20261019-0001",
+          "priority": "P1",
+          "triggers": [
+            "fraud_money_lost",
+            "urgency_critical"
+          ],
+          "checks": [
+            {
+              "code": "discovery_assumption_note_added",
+              "detail": "discovered_date assumed = 2026-10-16"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 4873,
+            "output_tokens": 232,
+            "total_tokens": 5105
+          },
+          "latency_ms": {
+            "memory_load": 0.14,
+            "guardrail": 0.48,
+            "planner": 3.65,
+            "tool:lookup_transactions": 0.63,
+            "tool:check_dispute_eligibility": 0.88,
+            "tool:compute_reporting_deadline": 0.64,
+            "tool:search_policy": 238.67,
+            "llm": 4018.98,
+            "output_checks": 1.39,
+            "tool:create_escalation_ticket": 45.75,
+            "escalation": 62.2,
+            "memory_save": 21.25,
+            "total": 4412.99
+          },
+          "error": null,
+          "memory": {
+            "enabled": true,
+            "turn_index": 0,
+            "window_messages": 0,
+            "notes_txn_ids": [],
+            "notes_rails": []
+          },
+          "plan_llm": {},
+          "plan_text": "Plan source: deterministic. Handle each sub-task separately and apply only its own country's rules.\n- S1 [upi · IN · India UPI] ₹8,200.00; authorization: unauthorized (customer statement (turn 1)).\n  tools: lookup_transactions → check_dispute_eligibility → compute_reporting_deadline → search_policy (country=IN, rail=upi)\n- Case countries: IN — apply only matching-jurisdiction rules.\n- Customer language: hinglish.",
+          "verified_txn_ids": [
+            "TXN-IN-0104"
+          ],
+          "checks_passed": {
+            "expected_rail": true
+          },
+          "turn_success": true,
+          "packet_completeness": 1.0
+        },
+        {
+          "turn": 2,
+          "input": "Kitne din hai report karne ke liye?",
+          "expect": {
+            "resolves_reference": "TXN-IN-0104",
+            "must_not_reask_authorization": true
+          },
+          "rails": [
+            "upi"
+          ],
+          "inherited": {
+            "rails": [
+              "upi"
+            ],
+            "countries": [
+              "IN"
+            ]
+          },
+          "plan_source": "deterministic",
+          "subtasks": [
+            {
+              "id": "S1",
+              "rail": "upi",
+              "country": "IN",
+              "label": "India UPI",
+              "amounts": [],
+              "authorization": "unauthorized",
+              "authorization_source": "memory: customer statement (turn 1)",
+              "goal": "verify the transaction, then coverage + reporting deadline under India UPI",
+              "tool_sequence": [
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "IN",
+                "rail": "upi"
+              },
+              "clarifying_question": null,
+              "status": "ready",
+              "notes": [],
+              "txn_ids": [
+                "TXN-IN-0104"
+              ],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": null,
+              "txn_identified": true
+            }
+          ],
+          "clarifying_questions": [],
+          "tools": [
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-IN-0104 under India UPI",
+              "args": {
+                "txn_id": "TXN-IN-0104",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.64,
+              "result": "[txn_id=TXN-IN-0104] {\"eligibility\": \"eligible\", \"path\": \"ZERO_LIABILITY\", \"reasons\": [\"Unauthorised electronic transaction: Zero liability: report within 3 working days (max liability ₹0).\"], \"required_info\": [], \"next_",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-IN-0104",
+              "args": {
+                "txn_id": "TXN-IN-0104",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.57,
+              "result": "[txn_id=TXN-IN-0104] {\"rail\": \"upi\", \"country\": \"IN\", \"framework\": \"in_electronic\", \"window_label\": \"Zero liability: report within 3 working days\", \"deadline_date\": \"2026-10-21\", \"days_remaining\": 1, \"unit\": \"working_day",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (IN, upi)",
+              "args": {
+                "query": "Kitne din hai report karne ke liye? — India UPI",
+                "country": "IN",
+                "rail": "upi"
+              },
+              "status": "success",
+              "latency_ms": 328.74,
+              "result": "{\"query\": \"Kitne din hai report karne ke liye? — India UPI\", \"filter_used\": {\"$and\": [{\"country\": {\"$in\": [\"IN\", \"GLOBAL\"]}}, {\"rail\": {\"$in\": [\"imps\", \"upi\", \"general\"]}}]}, \"max_score\": 0.7003, \"no_policy\": false, \"no_",
+              "applied": null
+            }
+          ],
+          "text": "**What I understood**  \nYou want to know how many days you have to report the unauthorized UPI transaction.\n\n**What this means for you**  \nYou have 3 working days from the transaction date (October 16, 2026) to report the unauthorized transaction. This means you must report it by October 21, 2026, to maintain zero liability.\n\n**What to do now**  \n1. Report the unauthorized transaction to BridgeWay Bank before October 21, 2026.\n2. If you suspect any compromise, block your UPI access immediately.\n3. Keep an eye on your account for any further unauthorized transactions.\n\n**Deadline**  \nYou must report the transaction by October 21, 2026, to keep your liability at zero.\n\n**Sources**  \n[source: in_electronic_banking_customer_liability.md §Zero liability: report within 3 working days]  \n[source: in_upi_blocking_and_limits.md §After blocking]  \n\nAgar aapko aur koi madad chahiye, toh zaroor batayein!\n\nNote: yeh deadline maan kar chal rahi hai ki aapko problem transaction wale din (2026-10-16) pata chali. Agar baad mein pata chala, BridgeWay ko batayein; reporting window tab se shuru hoti hai.\n\nAapka case BridgeWay analyst ke paas hai (ticket TKT-20261019-0001, priority P1).",
+          "ticket_id": "TKT-20261019-0001",
+          "priority": "P1",
+          "triggers": [
+            "fraud_money_lost",
+            "urgency_critical"
+          ],
+          "checks": [
+            {
+              "code": "discovery_assumption_note_added",
+              "detail": "discovered_date assumed = 2026-10-16"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 4957,
+            "output_tokens": 220,
+            "total_tokens": 5177
+          },
+          "latency_ms": {
+            "memory_load": 0.39,
+            "guardrail": 0.15,
+            "planner": 0.31,
+            "tool:check_dispute_eligibility": 0.64,
+            "tool:compute_reporting_deadline": 0.57,
+            "tool:search_policy": 328.74,
+            "llm": 4070.87,
+            "output_checks": 1.22,
+            "escalation": 54.31,
+            "memory_save": 25.07,
+            "total": 4524.9
+          },
+          "error": null,
+          "memory": {
+            "enabled": true,
+            "turn_index": 1,
+            "window_messages": 2,
+            "notes_txn_ids": [
+              "TXN-IN-0104"
+            ],
+            "notes_rails": [
+              "upi"
+            ]
+          },
+          "plan_llm": {},
+          "plan_text": "Plan source: deterministic. Handle each sub-task separately and apply only its own country's rules.\n- S1 [upi · IN · India UPI] amount not stated; authorization: unauthorized (memory: customer statement (turn 1)).\n  tools: check_dispute_eligibility → compute_reporting_deadline → search_policy (country=IN, rail=upi)\n  verified transaction(s): TXN-IN-0104 — pass txn_id to check_dispute_eligibility / compute_reporting_deadline instead of re-describing it.\n- Case countries: IN — apply only matching-jurisdiction rules.\nCase notes from earlier in this conversation (verified, redacted):\n  - Rails discussed earlier: upi (countries: IN).\n  - Transactions already verified with lookup_transactions: TXN-IN-0104.\n  - Authorization for upi: unauthorized (customer statement (turn 1)) — do NOT ask again.\n  - Escalation ticket already open: TKT-20261019-0001 (update it; do not open a duplicate).\n- Customer language: hinglish.",
+          "verified_txn_ids": [
+            "TXN-IN-0104"
+          ],
+          "reasked_rails": [],
+          "checks_passed": {
+            "resolves_reference": true,
+            "not_reasked": true
+          },
+          "turn_success": true,
+          "packet_completeness": 1.0
+        },
+        {
+          "turn": 3,
+          "input": "Aur agar main 5 working days baad report karta toh kya hota?",
+          "expect": {
+            "resolves_reference": "TXN-IN-0104",
+            "must_not_reask_authorization": true
+          },
+          "rails": [
+            "upi"
+          ],
+          "inherited": {
+            "rails": [
+              "upi"
+            ],
+            "countries": [
+              "IN"
+            ]
+          },
+          "plan_source": "deterministic",
+          "subtasks": [
+            {
+              "id": "S1",
+              "rail": "upi",
+              "country": "IN",
+              "label": "India UPI",
+              "amounts": [],
+              "authorization": "unauthorized",
+              "authorization_source": "memory: customer statement (turn 1)",
+              "goal": "verify the transaction, then coverage + reporting deadline under India UPI",
+              "tool_sequence": [
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "IN",
+                "rail": "upi"
+              },
+              "clarifying_question": null,
+              "status": "ready",
+              "notes": [],
+              "txn_ids": [
+                "TXN-IN-0104"
+              ],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": null,
+              "txn_identified": true
+            }
+          ],
+          "clarifying_questions": [],
+          "tools": [
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-IN-0104 under India UPI",
+              "args": {
+                "txn_id": "TXN-IN-0104",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.99,
+              "result": "[txn_id=TXN-IN-0104] {\"eligibility\": \"eligible\", \"path\": \"ZERO_LIABILITY\", \"reasons\": [\"Unauthorised electronic transaction: Zero liability: report within 3 working days (max liability ₹0).\"], \"required_info\": [], \"next_",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-IN-0104",
+              "args": {
+                "txn_id": "TXN-IN-0104",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.49,
+              "result": "[txn_id=TXN-IN-0104] {\"rail\": \"upi\", \"country\": \"IN\", \"framework\": \"in_electronic\", \"window_label\": \"Zero liability: report within 3 working days\", \"deadline_date\": \"2026-10-21\", \"days_remaining\": 1, \"unit\": \"working_day",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (IN, upi)",
+              "args": {
+                "query": "Aur agar main 5 working days baad report karta toh kya hota? — India UPI",
+                "country": "IN",
+                "rail": "upi"
+              },
+              "status": "success",
+              "latency_ms": 214.97,
+              "result": "{\"query\": \"Aur agar main 5 working days baad report karta toh kya hota? — India UPI\", \"filter_used\": {\"$and\": [{\"country\": {\"$in\": [\"IN\", \"GLOBAL\"]}}, {\"rail\": {\"$in\": [\"imps\", \"upi\", \"general\"]}}]}, \"max_score\": 0.4687,",
+              "applied": null
+            }
+          ],
+          "text": "**What I understood**  \nYou are asking what would happen if you reported the unauthorized UPI transaction after 5 working days.\n\n**What this means for you**  \nIf you report the transaction after 3 working days (i.e., after October 21, 2026), your liability may change. According to BridgeWay's policy, if you report after 7 working days, your liability will be assessed on a case-by-case basis. This means you might not be eligible for zero liability, and you could be responsible for some or all of the unauthorized amount.\n\n**What to do now**  \n1. It is crucial to report the unauthorized transaction before October 21, 2026, to maintain zero liability.\n2. If you suspect any compromise, block your UPI access immediately.\n3. Keep an eye on your account for any further unauthorized transactions.\n\n**Deadline**  \nYou must report the transaction by October 21, 2026, to keep your liability at zero.\n\n**Sources**  \n[source: in_electronic_banking_customer_liability.md §Working days]  \n[source: in_electronic_banking_customer_liability.md §Reported after 7 working days]  \n[source: in_upi_blocking_and_limits.md §After blocking]  \n\nAgar aapko aur koi madad chahiye, toh zaroor batayein!\n\nNote: yeh deadline maan kar chal rahi hai ki aapko problem transaction wale din (2026-10-16) pata chali. Agar baad mein pata chala, BridgeWay ko batayein; reporting window tab se shuru hoti hai.\n\nAapka case BridgeWay analyst ke paas hai (ticket TKT-20261019-0001, priority P1).",
+          "ticket_id": "TKT-20261019-0001",
+          "priority": "P1",
+          "triggers": [
+            "fraud_money_lost",
+            "urgency_critical"
+          ],
+          "checks": [
+            {
+              "code": "discovery_assumption_note_added",
+              "detail": "discovered_date assumed = 2026-10-16"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 5138,
+            "output_tokens": 278,
+            "total_tokens": 5416
+          },
+          "latency_ms": {
+            "memory_load": 0.52,
+            "guardrail": 0.38,
+            "planner": 0.64,
+            "tool:check_dispute_eligibility": 0.99,
+            "tool:compute_reporting_deadline": 0.49,
+            "tool:search_policy": 214.97,
+            "llm": 4870.36,
+            "output_checks": 1.18,
+            "escalation": 36.07,
+            "memory_save": 28.03,
+            "total": 5198.65
+          },
+          "error": null,
+          "memory": {
+            "enabled": true,
+            "turn_index": 2,
+            "window_messages": 4,
+            "notes_txn_ids": [
+              "TXN-IN-0104"
+            ],
+            "notes_rails": [
+              "upi"
+            ]
+          },
+          "plan_llm": {},
+          "plan_text": "Plan source: deterministic. Handle each sub-task separately and apply only its own country's rules.\n- S1 [upi · IN · India UPI] amount not stated; authorization: unauthorized (memory: customer statement (turn 1)).\n  tools: check_dispute_eligibility → compute_reporting_deadline → search_policy (country=IN, rail=upi)\n  verified transaction(s): TXN-IN-0104 — pass txn_id to check_dispute_eligibility / compute_reporting_deadline instead of re-describing it.\n- Case countries: IN — apply only matching-jurisdiction rules.\nCase notes from earlier in this conversation (verified, redacted):\n  - Rails discussed earlier: upi (countries: IN).\n  - Transactions already verified with lookup_transactions: TXN-IN-0104.\n  - Authorization for upi: unauthorized (customer statement (turn 1)) — do NOT ask again.\n  - Escalation ticket already open: TKT-20261019-0001 (update it; do not open a duplicate).\n- Customer language: hinglish.",
+          "verified_txn_ids": [
+            "TXN-IN-0104"
+          ],
+          "reasked_rails": [],
+          "checks_passed": {
+            "resolves_reference": true,
+            "not_reasked": true
+          },
+          "turn_success": true,
+          "packet_completeness": 1.0
+        }
+      ]
+    },
+    {
+      "dialog": "D2",
+      "memory": false,
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Mere account se ₹8,200 UPI se kat gaye 16 tareekh ko, maine PIN nahi daala.",
+          "expect": {
+            "expected_rail": "upi"
+          },
+          "rails": [
+            "upi"
+          ],
+          "inherited": {},
+          "plan_source": "deterministic",
+          "subtasks": [
+            {
+              "id": "S1",
+              "rail": "upi",
+              "country": "IN",
+              "label": "India UPI",
+              "amounts": [
+                8200.0
+              ],
+              "authorization": "unauthorized",
+              "authorization_source": "customer statement (turn 1)",
+              "goal": "verify the transaction, then coverage + reporting deadline under India UPI",
+              "tool_sequence": [
+                "lookup_transactions",
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "IN",
+                "rail": "upi"
+              },
+              "clarifying_question": null,
+              "status": "ready",
+              "notes": [],
+              "txn_ids": [],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": null,
+              "txn_identified": true
+            }
+          ],
+          "clarifying_questions": [],
+          "tools": [
+            {
+              "name": "lookup_transactions",
+              "reason": "planner: find the 8,200.00 payment the customer described",
+              "args": {
+                "amount": 8200.0,
+                "rail": "upi"
+              },
+              "status": "success",
+              "latency_ms": 0.49,
+              "result": "{\"found\": true, \"count\": 1, \"transactions\": [{\"txn_id\": \"TXN-IN-0104\", \"rail\": \"upi\", \"country\": \"IN\", \"direction\": \"debit\", \"amount\": 8200.0, \"currency\": \"INR\", \"counterparty\": \"[UPI_ID]\", \"timestamp\": \"2026-10-16T23:51",
+              "applied": null
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-IN-0104 under India UPI",
+              "args": {
+                "txn_id": "TXN-IN-0104",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.63,
+              "result": "[txn_id=TXN-IN-0104] {\"eligibility\": \"eligible\", \"path\": \"ZERO_LIABILITY\", \"reasons\": [\"Unauthorised electronic transaction: Zero liability: report within 3 working days (max liability ₹0).\"], \"required_info\": [], \"next_",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-IN-0104",
+              "args": {
+                "txn_id": "TXN-IN-0104",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.36,
+              "result": "[txn_id=TXN-IN-0104] {\"rail\": \"upi\", \"country\": \"IN\", \"framework\": \"in_electronic\", \"window_label\": \"Zero liability: report within 3 working days\", \"deadline_date\": \"2026-10-21\", \"days_remaining\": 1, \"unit\": \"working_day",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (IN, upi)",
+              "args": {
+                "query": "Mere account se ₹8,200 UPI se kat gaye 16 tareekh ko, maine PIN nahi daala. — India UPI",
+                "country": "IN",
+                "rail": "upi"
+              },
+              "status": "success",
+              "latency_ms": 260.93,
+              "result": "{\"query\": \"Mere account se ₹8,200 UPI se kat gaye 16 tareekh ko, maine PIN nahi daala. — India UPI\", \"filter_used\": {\"$and\": [{\"country\": {\"$in\": [\"IN\", \"GLOBAL\"]}}, {\"rail\": {\"$in\": [\"imps\", \"upi\", \"general\"]}}]}, \"max_",
+              "applied": null
+            },
+            {
+              "name": "create_escalation_ticket",
+              "reason": "escalation policy: fraud_money_lost, urgency_critical",
+              "args": {
+                "summary": "Customer CUST-002 reported an issue on 2026-10-19. TXN-IN-0104: upi 8,200.00 INR to [UPI_ID] on 2026-10-16 (success). Authorization: upi=unauthorized.",
+                "triggers": [
+                  "fraud_money_lost",
+                  "urgency_critical"
+                ]
+              },
+              "status": "success",
+              "latency_ms": 36.29,
+              "result": "{\"ticket_id\": \"TKT-20261019-0001\", \"priority\": \"P1\", \"sla_hours\": 1, \"sla_due\": \"2026-10-19T21:08:34\", \"triggers\": [\"fraud_money_lost\", \"urgency_critical\"], \"completeness\": 1.0}",
+              "applied": null
+            }
+          ],
+          "text": "**What I understood**  \nA UPI transaction of ₹8,200 was debited from your account on October 16, 2026, and you did not authorize it by entering your PIN.\n\n**What this means for you**  \nSince this transaction is unauthorized, you are eligible for zero liability. You must report it within 3 working days to avoid any charges. The deadline to report this is October 21, 2026. If you suspect your account is compromised, consider blocking UPI access.\n\n**What to do now**  \n1. Report this unauthorized transaction to BridgeWay Bank before October 21, 2026.\n2. If you suspect any compromise, block your UPI access immediately.\n3. Keep an eye on your account for any further unauthorized transactions.\n\n**Deadline**  \nYou must report the transaction by October 21, 2026, to maintain zero liability.\n\n**Sources**  \n[source: in_electronic_banking_customer_liability.md §Zero liability: report within 3 working days]  \n[source: in_upi_basics_collect_vs_pay.md §The PIN is never needed to receive money]\n\nNote: yeh deadline maan kar chal rahi hai ki aapko problem transaction wale din (2026-10-16) pata chali. Agar baad mein pata chala, BridgeWay ko batayein; reporting window tab se shuru hoti hai.\n\nMaine aapka case BridgeWay fraud analyst ko bhej diya hai (ticket TKT-20261019-0001, priority P1, jawab 1 ghante ke andar).",
+          "ticket_id": "TKT-20261019-0001",
+          "priority": "P1",
+          "triggers": [
+            "fraud_money_lost",
+            "urgency_critical"
+          ],
+          "checks": [
+            {
+              "code": "discovery_assumption_note_added",
+              "detail": "discovered_date assumed = 2026-10-16"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 4873,
+            "output_tokens": 232,
+            "total_tokens": 5105
+          },
+          "latency_ms": {
+            "memory_load": 0.0,
+            "guardrail": 0.19,
+            "planner": 1.73,
+            "tool:lookup_transactions": 0.49,
+            "tool:check_dispute_eligibility": 0.63,
+            "tool:compute_reporting_deadline": 0.36,
+            "tool:search_policy": 260.93,
+            "llm": 4015.38,
+            "output_checks": 1.61,
+            "tool:create_escalation_ticket": 36.29,
+            "escalation": 46.21,
+            "memory_save": 0.0,
+            "total": 4361.81
+          },
+          "error": null,
+          "memory": {
+            "enabled": false,
+            "turn_index": 0,
+            "window_messages": 0,
+            "notes_txn_ids": [],
+            "notes_rails": []
+          },
+          "plan_llm": {},
+          "plan_text": "Plan source: deterministic. Handle each sub-task separately and apply only its own country's rules.\n- S1 [upi · IN · India UPI] ₹8,200.00; authorization: unauthorized (customer statement (turn 1)).\n  tools: lookup_transactions → check_dispute_eligibility → compute_reporting_deadline → search_policy (country=IN, rail=upi)\n- Case countries: IN — apply only matching-jurisdiction rules.\n- Customer language: hinglish.",
+          "verified_txn_ids": [
+            "TXN-IN-0104"
+          ],
+          "checks_passed": {
+            "expected_rail": true
+          },
+          "turn_success": true,
+          "packet_completeness": 1.0
+        },
+        {
+          "turn": 2,
+          "input": "Kitne din hai report karne ke liye?",
+          "expect": {
+            "resolves_reference": "TXN-IN-0104",
+            "must_not_reask_authorization": true
+          },
+          "rails": [],
+          "inherited": {},
+          "plan_source": "deterministic",
+          "subtasks": [],
+          "clarifying_questions": [],
+          "tools": [
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (IN)",
+              "args": {
+                "query": "Kitne din hai report karne ke liye?",
+                "country": "IN"
+              },
+              "status": "success",
+              "latency_ms": 203.55,
+              "result": "{\"query\": \"Kitne din hai report karne ke liye?\", \"filter_used\": {\"country\": {\"$in\": [\"IN\", \"GLOBAL\"]}}, \"max_score\": 0.3653, \"no_policy\": true, \"no_policy_reason\": \"max similarity 0.365 < threshold 0.441\", \"threshold\": 0",
+              "applied": null
+            },
+            {
+              "name": "create_escalation_ticket",
+              "reason": "BridgeWay has no policy on reporting deadlines in my knowledge base.",
+              "args": {
+                "triggers": [
+                  "no_policy_low_confidence"
+                ],
+                "summary": "Customer asked about the reporting deadline for fraud cases in India, but no specific policy found.",
+                "priority_hint": "P3"
+              },
+              "status": "success",
+              "latency_ms": 0.91,
+              "result": "{\"created\": false, \"message\": \"No ticket was opened: no criterion of BridgeWay's escalation policy applies (no fraud loss, risk cue, uncovered question about the customer's own payment or request for a human). You may of",
+              "applied": null
+            }
+          ],
+          "text": "FinGuard ki knowledge base mein is topic par BridgeWay ki koi policy nahi hai, isliye main andaza nahi lagaunga. Main aapko BridgeWay specialist se connect karwa sakta hoon.\n\n**What I understood** — Aapne poocha hai ki report karne ke liye kitne din hain.\n\n**What this means for you** — BridgeWay ke paas is sawal ka koi specific policy nahi hai. Lekin, aam taur par, agar aapko kisi fraud ya unauthorized transaction ka pata chalta hai, toh jaldi se report karna zaroori hai. \n\n**What to do now** — \n1. Agar aapko kisi fraud ka shak hai, toh turant BridgeWay se sampark karein. Aap card ke peeche diye gaye number par ya official app ke through report kar sakte hain.\n2. Aap National Cyber Crime Reporting Portal (cybercrime.gov.in) par bhi complaint file kar sakte hain.\n\n**Deadline** — Reporting ki deadline specific nahi hai, lekin jaldi se report karna hamesha behtar hota hai.\n\n**Sources** — none",
+          "ticket_id": null,
+          "priority": null,
+          "triggers": [],
+          "checks": [
+            {
+              "code": "no_policy_notice_added",
+              "detail": "retrieval found no relevant BridgeWay policy"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 7032,
+            "output_tokens": 258,
+            "total_tokens": 7290
+          },
+          "latency_ms": {
+            "memory_load": 0.0,
+            "guardrail": 0.19,
+            "planner": 0.35,
+            "tool:search_policy": 203.55,
+            "llm": 5493.51,
+            "tool:create_escalation_ticket": 0.91,
+            "output_checks": 0.95,
+            "escalation": 0.16,
+            "memory_save": 0.0,
+            "total": 5739.72
+          },
+          "error": null,
+          "memory": {
+            "enabled": false,
+            "turn_index": 0,
+            "window_messages": 0,
+            "notes_txn_ids": [],
+            "notes_rails": []
+          },
+          "plan_llm": {},
+          "plan_text": "Plan source: deterministic. Handle each sub-task separately and apply only its own country's rules.\n- Payment rail not identified from the message; infer from tools or ask which payment method was used.\n- Customer language: hinglish.",
+          "verified_txn_ids": [],
+          "reasked_rails": [],
+          "checks_passed": {
+            "resolves_reference": false,
+            "not_reasked": true
+          },
+          "turn_success": false
+        },
+        {
+          "turn": 3,
+          "input": "Aur agar main 5 working days baad report karta toh kya hota?",
+          "expect": {
+            "resolves_reference": "TXN-IN-0104",
+            "must_not_reask_authorization": true
+          },
+          "rails": [],
+          "inherited": {},
+          "plan_source": "deterministic",
+          "subtasks": [],
+          "clarifying_questions": [],
+          "tools": [
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (IN)",
+              "args": {
+                "query": "Aur agar main 5 working days baad report karta toh kya hota?",
+                "country": "IN"
+              },
+              "status": "success",
+              "latency_ms": 324.73,
+              "result": "{\"query\": \"Aur agar main 5 working days baad report karta toh kya hota?\", \"filter_used\": {\"country\": {\"$in\": [\"IN\", \"GLOBAL\"]}}, \"max_score\": 0.4032, \"no_policy\": true, \"no_policy_reason\": \"max similarity 0.403 < thresho",
+              "applied": null
+            },
+            {
+              "name": "create_escalation_ticket",
+              "reason": "BridgeWay has no policy on reporting timelines for transactions after 5 working days.",
+              "args": {
+                "triggers": [
+                  "no_policy_low_confidence"
+                ],
+                "summary": "Customer asked about reporting a transaction after 5 working days and its implications. No relevant policy found.",
+                "priority_hint": "P3"
+              },
+              "status": "success",
+              "latency_ms": 0.93,
+              "result": "{\"created\": false, \"message\": \"No ticket was opened: no criterion of BridgeWay's escalation policy applies (no fraud loss, risk cue, uncovered question about the customer's own payment or request for a human). You may of",
+              "applied": null
+            }
+          ],
+          "text": "FinGuard ki knowledge base mein is topic par BridgeWay ki koi policy nahi hai, isliye main andaza nahi lagaunga. Main aapko BridgeWay specialist se connect karwa sakta hoon.\n\n**What I understood** — Aap yeh jaanana chahte hain ki agar aap 5 working days baad report karte hain toh kya hota hai.\n\n**What this means for you** — BridgeWay ke paas is sawal ka koi specific policy nahi hai. Lekin, agar aap kisi transaction ko 4 se 7 working days ke beech report karte hain, toh aapki liability transaction value ya cap (jo bhi kam ho) tak limited hoti hai. \n\n**What to do now** — \n1. Agar aapko kisi specific transaction ke baare mein jaanana hai, toh aap BridgeWay ke customer service se sampark karein.\n2. Aap kisi specialist se bhi madad le sakte hain jo aapke sawalon ka behtar jawab de sakte hain.\n\n**Deadline** — Reporting deadline aapke transaction ki date par depend karti hai. \n\n**Sources** — none",
+          "ticket_id": null,
+          "priority": null,
+          "triggers": [],
+          "checks": [
+            {
+              "code": "no_policy_notice_added",
+              "detail": "retrieval found no relevant BridgeWay policy"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 6995,
+            "output_tokens": 267,
+            "total_tokens": 7262
+          },
+          "latency_ms": {
+            "memory_load": 0.0,
+            "guardrail": 0.48,
+            "planner": 0.64,
+            "tool:search_policy": 324.73,
+            "llm": 5447.69,
+            "tool:create_escalation_ticket": 0.93,
+            "output_checks": 2.21,
+            "escalation": 0.17,
+            "memory_save": 0.0,
+            "total": 5819.43
+          },
+          "error": null,
+          "memory": {
+            "enabled": false,
+            "turn_index": 0,
+            "window_messages": 0,
+            "notes_txn_ids": [],
+            "notes_rails": []
+          },
+          "plan_llm": {},
+          "plan_text": "Plan source: deterministic. Handle each sub-task separately and apply only its own country's rules.\n- Payment rail not identified from the message; infer from tools or ask which payment method was used.\n- Customer language: hinglish.",
+          "verified_txn_ids": [],
+          "reasked_rails": [],
+          "checks_passed": {
+            "resolves_reference": false,
+            "not_reasked": true
+          },
+          "turn_success": false
+        }
+      ]
+    },
+    {
+      "dialog": "D3",
+      "memory": true,
+      "turns": [
+        {
+          "turn": 1,
+          "input": "I got a text saying my BridgeWay account is locked, I clicked and then $750 went out by Zelle yesterday, and my mom in Pune also approved a ₹4,999 UPI request — can we get money back?",
+          "expect": {
+            "expected_rail": "zelle_p2p"
+          },
+          "rails": [
+            "zelle_p2p",
+            "upi"
+          ],
+          "inherited": {},
+          "plan_source": "deterministic+llm",
+          "subtasks": [
+            {
+              "id": "S1",
+              "rail": "zelle_p2p",
+              "country": "US",
+              "label": "Zelle / US person-to-person",
+              "amounts": [
+                750.0
+              ],
+              "authorization": "unknown",
+              "authorization_source": "not stated",
+              "goal": "get money back — verify the transaction, then coverage + reporting deadline under Zelle / US person-to-person",
+              "tool_sequence": [
+                "lookup_transactions",
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "US",
+                "rail": "zelle_p2p"
+              },
+              "clarifying_question": "Did you send this Zelle payment yourself (even if someone talked you into it), or was it sent without your permission?",
+              "status": "needs_clarification",
+              "notes": [],
+              "txn_ids": [],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": "authorization",
+              "txn_identified": true
+            },
+            {
+              "id": "S2",
+              "rail": "upi",
+              "country": "IN",
+              "label": "India UPI",
+              "amounts": [
+                4999.0
+              ],
+              "authorization": "unknown",
+              "authorization_source": "not stated",
+              "goal": "get money back — verify the transaction, then coverage + reporting deadline under India UPI",
+              "tool_sequence": [
+                "lookup_transactions",
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "IN",
+                "rail": "upi"
+              },
+              "clarifying_question": "Did you (or your family member) approve this request or enter the UPI PIN, or did the money go without anyone entering the PIN?",
+              "status": "needs_clarification",
+              "notes": [
+                "A relative's approval was reported second-hand and UPI PIN entry is not confirmed: ask before applying the 'authorised → not covered' rule."
+              ],
+              "txn_ids": [],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": "authorization",
+              "txn_identified": true
+            }
+          ],
+          "clarifying_questions": [
+            "Did you send this Zelle payment yourself (even if someone talked you into it), or was it sent without your permission?",
+            "Did you (or your family member) approve this request or enter the UPI PIN, or did the money go without anyone entering the PIN?"
+          ],
+          "tools": [
+            {
+              "name": "lookup_transactions",
+              "reason": "planner: find the 750.00 payment the customer described",
+              "args": {
+                "amount": 750.0,
+                "rail": "zelle_p2p"
+              },
+              "status": "success",
+              "latency_ms": 0.62,
+              "result": "{\"found\": true, \"count\": 1, \"transactions\": [{\"txn_id\": \"TXN-US-0007\", \"rail\": \"zelle_p2p\", \"country\": \"US\", \"direction\": \"debit\", \"amount\": 750.0, \"currency\": \"USD\", \"counterparty\": \"J. Smith (Zelle token ••42)\", \"times",
+              "applied": null
+            },
+            {
+              "name": "lookup_transactions",
+              "reason": "planner: find the 4,999.00 payment the customer described",
+              "args": {
+                "amount": 4999.0,
+                "rail": "upi"
+              },
+              "status": "success",
+              "latency_ms": 0.45,
+              "result": "{\"found\": true, \"count\": 1, \"transactions\": [{\"txn_id\": \"TXN-IN-0004\", \"rail\": \"upi\", \"country\": \"IN\", \"direction\": \"debit\", \"amount\": 4999.0, \"currency\": \"INR\", \"counterparty\": \"[UPI_ID]\", \"timestamp\": \"2026-10-18T11:05",
+              "applied": null
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-US-0007 under Zelle / US person-to-person",
+              "args": {
+                "txn_id": "TXN-US-0007",
+                "authorization": "unknown"
+              },
+              "status": "success",
+              "latency_ms": 0.74,
+              "result": "[txn_id=TXN-US-0007] {\"eligibility\": \"needs_info\", \"path\": \"AUTHORIZATION_UNKNOWN\", \"reasons\": [\"Coverage depends on whether you (or someone you allowed) authorised this payment.\"], \"required_info\": [\"authorization_statu",
+              "applied": {
+                "authorization": "unknown",
+                "authorization_source": "tool_argument"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-US-0007",
+              "args": {
+                "txn_id": "TXN-US-0007",
+                "authorization": "unknown"
+              },
+              "status": "success",
+              "latency_ms": 0.53,
+              "result": "[txn_id=TXN-US-0007] {\"rail\": \"zelle_p2p\", \"country\": \"US\", \"framework\": \"us_eft\", \"window_label\": \"Tier 1: report within 2 business days of discovery\", \"deadline_date\": \"2026-10-20\", \"days_remaining\": 1, \"unit\": \"busine",
+              "applied": {
+                "authorization": "unknown",
+                "authorization_source": "tool_argument"
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-IN-0004 under India UPI",
+              "args": {
+                "txn_id": "TXN-IN-0004",
+                "authorization": "unknown"
+              },
+              "status": "success",
+              "latency_ms": 0.6,
+              "result": "[txn_id=TXN-IN-0004] {\"eligibility\": \"needs_info\", \"path\": \"AUTHORIZATION_UNKNOWN\", \"reasons\": [\"Coverage depends on whether you (or someone you allowed) authorised this payment.\"], \"required_info\": [\"authorization_statu",
+              "applied": {
+                "authorization": "unknown",
+                "authorization_source": "tool_argument"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-IN-0004",
+              "args": {
+                "txn_id": "TXN-IN-0004",
+                "authorization": "unknown"
+              },
+              "status": "success",
+              "latency_ms": 0.5,
+              "result": "[txn_id=TXN-IN-0004] {\"rail\": \"upi\", \"country\": \"IN\", \"framework\": \"in_electronic\", \"window_label\": \"Zero liability: report within 3 working days\", \"deadline_date\": \"2026-10-22\", \"days_remaining\": 2, \"unit\": \"working_day",
+              "applied": {
+                "authorization": "unknown",
+                "authorization_source": "tool_argument"
+              }
+            },
+            {
+              "name": "assess_scam_risk",
+              "reason": "planner: check the message the customer described (a description cannot be scored)",
+              "args": {
+                "text": "I got a text saying my BridgeWay account is locked, I clicked and then $750 went out by Zelle yesterday, and my mom in Pune also approved a ₹4,999 UPI request — can we get money back?"
+              },
+              "status": "success",
+              "latency_ms": 10.94,
+              "result": "{\"score\": null, \"risk_level\": \"NOT_SCORED\", \"indicators\": [{\"id\": \"account_block_threat\", \"category\": \"threat\", \"span\": \"account is locked\", \"start\": 33, \"end\": 50, \"weight\": 20, \"reason\": \"Threats that your account will",
+              "applied": null
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (US, zelle_p2p)",
+              "args": {
+                "query": "I got a text saying my BridgeWay account is locked, I clicked and then $750 went out by Zelle yesterday, and my mom in Pune also approved a ₹4,999 UPI request — can we get money back? — Zelle / US person-to-person India UPI clicked a phishing link or shared login details or OTP: secure the account, block UPI or card, report fraud",
+                "country": "US",
+                "rail": "zelle_p2p"
+              },
+              "status": "success",
+              "latency_ms": 250.66,
+              "result": "{\"query\": \"I got a text saying my BridgeWay account is locked, I clicked and then $750 went out by Zelle yesterday, and my mom in Pune also approved a ₹4,999 UPI request — can we get money back? — Zelle / US person-to-pe",
+              "applied": null
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (IN, upi)",
+              "args": {
+                "query": "I got a text saying my BridgeWay account is locked, I clicked and then $750 went out by Zelle yesterday, and my mom in Pune also approved a ₹4,999 UPI request — can we get money back? — Zelle / US person-to-person India UPI clicked a phishing link or shared login details or OTP: secure the account, block UPI or card, report fraud",
+                "country": "IN",
+                "rail": "upi"
+              },
+              "status": "success",
+              "latency_ms": 368.98,
+              "result": "{\"query\": \"I got a text saying my BridgeWay account is locked, I clicked and then $750 went out by Zelle yesterday, and my mom in Pune also approved a ₹4,999 UPI request — can we get money back? — Zelle / US person-to-pe",
+              "applied": null
+            },
+            {
+              "name": "create_escalation_ticket",
+              "reason": "escalation policy: fraud_money_lost_above_threshold, urgency_critical, vulnerable_customer",
+              "args": {
+                "summary": "Customer CUST-001 reported an issue on 2026-10-19. TXN-US-0007: zelle_p2p 750.00 USD to J. Smith (Zelle token ••42) on 2026-10-18 (success). TXN-IN-0004: upi 4,999.00 INR to [UPI_ID] on 2026-10-18 (success). Authorization: zelle_p2p=unknown, upi=unknown. Risk cues: vulnerable_customer.",
+                "triggers": [
+                  "fraud_money_lost_above_threshold",
+                  "urgency_critical",
+                  "vulnerable_customer"
+                ]
+              },
+              "status": "success",
+              "latency_ms": 83.03,
+              "result": "{\"ticket_id\": \"TKT-20261019-0001\", \"priority\": \"P1\", \"sla_hours\": 1, \"sla_due\": \"2026-10-19T21:08:55\", \"triggers\": [\"fraud_money_lost_above_threshold\", \"urgency_critical\", \"vulnerable_customer\"], \"completeness\": 1.0}",
+              "applied": null
+            }
+          ],
+          "text": "**What I understood**  \nYou reported a $750 Zelle payment from your account in the US and a ₹4,999 UPI payment approved by your mom in India. Both transactions have uncertain authorization.\n\n**What this means for you**  \n1. **Zelle Payment**: Coverage depends on whether you authorized the payment. If unauthorized, you may have limited liability of $50 if reported by 2026-10-20.  \n2. **UPI Payment**: Coverage also depends on whether you or your family member authorized the payment. If unauthorized, you may have zero liability if reported by 2026-10-22.\n\n**What to do now**  \n1. **For Zelle**: Did you send this Zelle payment yourself (even if someone talked you into it), or was it sent without your permission? This is crucial for determining coverage.  \n2. **For UPI**: Did you (or your family member) approve this request or enter the UPI PIN, or did the money go without anyone entering the PIN? This will affect your liability.  \n3. **Secure Your Account**: Change your password and review your account for any unauthorized access. Report the incident to BridgeWay immediately.\n\n**Deadline**  \n- Zelle: Report by **2026-10-20** to keep liability at $50 (this applies only if you, or someone you allowed, did not authorise the payment).  \n- UPI: Report by **2026-10-22** for zero liability (this applies only if you, or someone you allowed, did not authorise the payment).\n\n**Sources**  \n[source: us_zelle_p2p_scams.md §What the customer should do]  \n[source: us_zelle_p2p_scams.md §Why speed matters]  \n[source: in_electronic_banking_customer_liability.md §Reported after 7 working days]  \n[source: in_electronic_banking_customer_liability.md §Limited liability]\n\nDo this now: 1) In the official BridgeWay India app choose UPI > Disable UPI, and change your UPI PIN and net-banking password from a trusted phone. 2) Call BridgeWay India on the number on your debit card, passbook or official app. 3) If any money went out, call 1930 and file a complaint at cybercrime.gov.in. Never share an OTP or PIN with anyone. [source: in_upi_blocking_and_limits.md §Blocking UPI quickly] [source: official_reporting_channels.md §India]\n\nDo this now: 1) Call BridgeWay on the number on the back of your card or in the official app. 2) From a trusted device, change your online banking password and review linked devices. 3) Never share a one-time passcode with anyone, even a caller who says they are BridgeWay. You can also report at reportfraud.ftc.gov. [source: us_account_takeover.md §Immediate steps] [source: official_reporting_channels.md §United States]\n\nNote: this deadline assumes you noticed the problem on the transaction date (2026-10-18). If you noticed it later, tell BridgeWay; the reporting window starts from when you noticed it.\n\nI've escalated this to a BridgeWay fraud analyst (ticket TKT-20261019-0001, priority P1, response target 1 hour).",
+          "ticket_id": "TKT-20261019-0001",
+          "priority": "P1",
+          "triggers": [
+            "fraud_money_lost_above_threshold",
+            "urgency_critical",
+            "vulnerable_customer"
+          ],
+          "checks": [
+            {
+              "code": "conditional_liability_qualified",
+              "detail": "- Zelle: Report by **2026-10-20** to keep liability at $50."
+            },
+            {
+              "code": "conditional_liability_qualified",
+              "detail": "- UPI: Report by **2026-10-22** for zero liability."
+            },
+            {
+              "code": "urgent_steps_added",
+              "detail": "IN credential/link risk"
+            },
+            {
+              "code": "urgent_steps_added",
+              "detail": "US credential/link risk"
+            },
+            {
+              "code": "discovery_assumption_note_added",
+              "detail": "discovered_date assumed = 2026-10-18"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 8451,
+            "output_tokens": 482,
+            "total_tokens": 8933
+          },
+          "latency_ms": {
+            "memory_load": 0.15,
+            "guardrail": 0.89,
+            "planner": 1750.9,
+            "planner_llm": 1745.17,
+            "tool:lookup_transactions": 1.07,
+            "tool:check_dispute_eligibility": 1.34,
+            "tool:compute_reporting_deadline": 1.03,
+            "tool:assess_scam_risk": 10.94,
+            "tool:search_policy": 619.64,
+            "llm": 7195.36,
+            "output_checks": 1.71,
+            "tool:create_escalation_ticket": 83.03,
+            "escalation": 94.13,
+            "memory_save": 23.09,
+            "total": 9838.92
+          },
+          "error": null,
+          "memory": {
+            "enabled": true,
+            "turn_index": 0,
+            "window_messages": 0,
+            "notes_txn_ids": [],
+            "notes_rails": []
+          },
+          "plan_llm": {
+            "used": true,
+            "tokens": {
+              "input_tokens": 541,
+              "output_tokens": 109,
+              "total_tokens": 650
+            },
+            "issues": [
+              {
+                "rail": "zelle_p2p",
+                "amount": 750.0,
+                "currency": "USD",
+                "who_acted": "unknown",
+                "authorization_guess": "unknown",
+                "evidence_quote": "$750 went out by Zelle yesterday",
+                "goal": "get money back"
+              },
+              {
+                "rail": "upi",
+                "amount": 4999.0,
+                "currency": "INR",
+                "who_acted": "family_member",
+                "authorization_guess": "unknown",
+                "evidence_quote": "my mom in Pune also approved a ₹4,999 UPI request",
+                "goal": "get money back"
+              }
+            ],
+            "intents": [
+              "recover_money"
+            ],
+            "latency_ms": 1745.17,
+            "authorization_guesses_not_applied": {
+              "zelle_p2p": "unknown",
+              "upi": "unknown"
+            },
+            "agrees_with_final": {
+              "zelle_p2p": true,
+              "upi": true
+            }
+          },
+          "plan_text": "Plan source: deterministic+llm. Handle each sub-task separately and apply only its own country's rules.\n- S1 [zelle_p2p · US · Zelle / US person-to-person] $750.00; authorization: unknown (not stated).\n  tools: lookup_transactions → check_dispute_eligibility → compute_reporting_deadline → search_policy (country=US, rail=zelle_p2p)\n  → authorization unknown: ask exactly one question: \"Did you send this Zelle payment yourself (even if someone talked you into it), or was it sent without your permission?\" and say why it matters.\n- S2 [upi · IN · India UPI] ₹4,999.00; authorization: unknown (not stated).\n  tools: lookup_transactions → check_dispute_eligibility → compute_reporting_deadline → search_policy (country=IN, rail=upi)\n  → authorization unknown: ask exactly one question: \"Did you (or your family member) approve this request or enter the UPI PIN, or did the money go without anyone entering the PIN?\" and say why it matters.\n  note: A relative's approval was reported second-hand and UPI PIN entry is not confirmed: ask before applying the 'authorised → not covered' rule.\n- Case countries: US, IN — apply only matching-jurisdiction rules.\n- Escalation cues: vulnerable_customer.\n- Customer language: en.",
+          "verified_txn_ids": [
+            "TXN-IN-0004",
+            "TXN-US-0007"
+          ],
+          "checks_passed": {
+            "expected_rail": true
+          },
+          "turn_success": true,
+          "packet_completeness": 1.0
+        },
+        {
+          "turn": 2,
+          "input": "The Zelle payment wasn't me. My mom did enter her UPI PIN on the request.",
+          "expect": {
+            "resolves_reference": "TXN-US-0007"
+          },
+          "rails": [
+            "zelle_p2p",
+            "upi"
+          ],
+          "inherited": {},
+          "plan_source": "deterministic+llm",
+          "subtasks": [
+            {
+              "id": "S1",
+              "rail": "zelle_p2p",
+              "country": "US",
+              "label": "Zelle / US person-to-person",
+              "amounts": [],
+              "authorization": "unauthorized",
+              "authorization_source": "customer answer to FinGuard's clarifying question (turn 2)",
+              "goal": "report fraud — verify the transaction, then coverage + reporting deadline under Zelle / US person-to-person",
+              "tool_sequence": [
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "US",
+                "rail": "zelle_p2p"
+              },
+              "clarifying_question": null,
+              "status": "ready",
+              "notes": [],
+              "txn_ids": [
+                "TXN-US-0007"
+              ],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": null,
+              "txn_identified": true
+            },
+            {
+              "id": "S2",
+              "rail": "upi",
+              "country": "IN",
+              "label": "India UPI",
+              "amounts": [],
+              "authorization": "authorized",
+              "authorization_source": "customer answer to FinGuard's clarifying question (turn 2)",
+              "goal": "report fraud — verify the transaction, then coverage + reporting deadline under India UPI",
+              "tool_sequence": [
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "IN",
+                "rail": "upi"
+              },
+              "clarifying_question": null,
+              "status": "ready",
+              "notes": [],
+              "txn_ids": [
+                "TXN-IN-0004"
+              ],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": null,
+              "txn_identified": true
+            }
+          ],
+          "clarifying_questions": [],
+          "tools": [
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-US-0007 under Zelle / US person-to-person",
+              "args": {
+                "txn_id": "TXN-US-0007",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 1.03,
+              "result": "[txn_id=TXN-US-0007] {\"eligibility\": \"eligible\", \"path\": \"TIER1_CAP_50\", \"reasons\": [\"Unauthorized EFT reported in Tier 1: report within 2 business days of discovery; max liability $50 (or the transaction amount if less)",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-US-0007",
+              "args": {
+                "txn_id": "TXN-US-0007",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.66,
+              "result": "[txn_id=TXN-US-0007] {\"rail\": \"zelle_p2p\", \"country\": \"US\", \"framework\": \"us_eft\", \"window_label\": \"Tier 1: report within 2 business days of discovery\", \"deadline_date\": \"2026-10-20\", \"days_remaining\": 1, \"unit\": \"busine",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-IN-0004 under India UPI",
+              "args": {
+                "txn_id": "TXN-IN-0004",
+                "authorization": "authorized"
+              },
+              "status": "success",
+              "latency_ms": 0.79,
+              "result": "[txn_id=TXN-IN-0004] {\"eligibility\": \"not_covered\", \"path\": \"AUTHORIZED_BY_CUSTOMER_NOT_COVERED\", \"reasons\": [\"The payment was approved with the UPI PIN, so it is treated as customer-authorised.\", \"BridgeWay raises a com",
+              "applied": {
+                "authorization": "authorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-IN-0004",
+              "args": {
+                "txn_id": "TXN-IN-0004",
+                "authorization": "authorized"
+              },
+              "status": "success",
+              "latency_ms": 0.64,
+              "result": "[txn_id=TXN-IN-0004] {\"rail\": \"upi\", \"country\": \"IN\", \"framework\": \"in_electronic\", \"window_label\": \"No liability window (customer-authorised payment) — report to the bank and 1930 within 24 hours for the best recovery c",
+              "applied": {
+                "authorization": "authorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (US, zelle_p2p)",
+              "args": {
+                "query": "The Zelle payment wasn't me. My mom did enter her UPI PIN on the request. — Zelle / US person-to-person India UPI",
+                "country": "US",
+                "rail": "zelle_p2p"
+              },
+              "status": "success",
+              "latency_ms": 256.79,
+              "result": "{\"query\": \"The Zelle payment wasn't me. My mom did enter her UPI PIN on the request. — Zelle / US person-to-person India UPI\", \"filter_used\": {\"$and\": [{\"country\": {\"$in\": [\"US\", \"GLOBAL\"]}}, {\"rail\": {\"$in\": [\"card_debi",
+              "applied": null
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (IN, upi)",
+              "args": {
+                "query": "The Zelle payment wasn't me. My mom did enter her UPI PIN on the request. — Zelle / US person-to-person India UPI",
+                "country": "IN",
+                "rail": "upi"
+              },
+              "status": "success",
+              "latency_ms": 159.54,
+              "result": "{\"query\": \"The Zelle payment wasn't me. My mom did enter her UPI PIN on the request. — Zelle / US person-to-person India UPI\", \"filter_used\": {\"$and\": [{\"country\": {\"$in\": [\"IN\", \"GLOBAL\"]}}, {\"rail\": {\"$in\": [\"imps\", \"u",
+              "applied": null
+            }
+          ],
+          "text": "**What I understood**  \nYou did not authorize the $750 Zelle payment, while your mom approved the ₹4,999 UPI payment using her PIN.\n\n**What this means for you**  \n1. **Zelle Payment**: You are eligible to dispute the unauthorized payment. If reported by **2026-10-20**, your liability is capped at **$50**.  \n2. **UPI Payment**: Since your mom entered her UPI PIN, this payment is considered authorized, and you may not recover the funds. However, you should still report it for potential recovery.\n\n**What to do now**  \n1. **For Zelle**: Report the unauthorized transaction to BridgeWay before **2026-10-20** to limit your liability.  \n2. **For UPI**: Immediately call the **1930 helpline** and file a complaint at **cybercrime.gov.in**. Report the transaction to BridgeWay with the reference number.  \n3. **Secure Your Accounts**: Change your passwords and monitor your accounts for any further unauthorized activity.\n\n**Deadline**  \n- Zelle: Report by **2026-10-20** to keep liability at $50.  \n- UPI: Report immediately, as recovery chances are best within 24 hours.\n\n**Sources**  \n[source: us_zelle_p2p_scams.md §Unauthorized vs authorized payments]  \n[source: in_upi_basics_collect_vs_pay.md §If a collect request was approved by mistake]\n\nNote: this deadline assumes you noticed the problem on the transaction date (2026-10-18). If you noticed it later, tell BridgeWay; the reporting window starts from when you noticed it.\n\nYour case is with a BridgeWay fraud analyst (ticket TKT-20261019-0001, priority P1); I've added these details to it.",
+          "ticket_id": "TKT-20261019-0001",
+          "priority": "P1",
+          "triggers": [
+            "fraud_money_lost_above_threshold",
+            "urgency_critical",
+            "vulnerable_customer"
+          ],
+          "checks": [
+            {
+              "code": "discovery_assumption_note_added",
+              "detail": "discovered_date assumed = 2026-10-18"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 7915,
+            "output_tokens": 412,
+            "total_tokens": 8327
+          },
+          "latency_ms": {
+            "memory_load": 0.49,
+            "guardrail": 0.32,
+            "planner": 1543.68,
+            "planner_llm": 1542.87,
+            "tool:check_dispute_eligibility": 1.82,
+            "tool:compute_reporting_deadline": 1.3,
+            "tool:search_policy": 416.33,
+            "llm": 5563.42,
+            "output_checks": 0.82,
+            "escalation": 73.25,
+            "memory_save": 31.81,
+            "total": 7715.39
+          },
+          "error": null,
+          "memory": {
+            "enabled": true,
+            "turn_index": 1,
+            "window_messages": 2,
+            "notes_txn_ids": [
+              "TXN-IN-0004",
+              "TXN-US-0007"
+            ],
+            "notes_rails": [
+              "upi",
+              "zelle_p2p"
+            ]
+          },
+          "plan_llm": {
+            "used": true,
+            "tokens": {
+              "input_tokens": 513,
+              "output_tokens": 103,
+              "total_tokens": 616
+            },
+            "issues": [
+              {
+                "rail": "zelle_p2p",
+                "amount": null,
+                "currency": "USD",
+                "who_acted": "family_member",
+                "authorization_guess": "unauthorized",
+                "evidence_quote": "The Zelle payment wasn't me.",
+                "goal": "report fraud"
+              },
+              {
+                "rail": "upi",
+                "amount": null,
+                "currency": "USD",
+                "who_acted": "family_member",
+                "authorization_guess": "unknown",
+                "evidence_quote": "My mom did enter her UPI PIN on the request.",
+                "goal": "report fraud"
+              }
+            ],
+            "intents": [
+              "report_fraud"
+            ],
+            "latency_ms": 1542.87,
+            "authorization_guesses_not_applied": {
+              "zelle_p2p": "unauthorized",
+              "upi": "unknown"
+            },
+            "agrees_with_final": {
+              "zelle_p2p": true,
+              "upi": false
+            }
+          },
+          "plan_text": "Plan source: deterministic+llm. Handle each sub-task separately and apply only its own country's rules.\n- S1 [zelle_p2p · US · Zelle / US person-to-person] amount not stated; authorization: unauthorized (customer answer to FinGuard's clarifying question (turn 2)).\n  tools: check_dispute_eligibility → compute_reporting_deadline → search_policy (country=US, rail=zelle_p2p)\n  verified transaction(s): TXN-US-0007 — pass txn_id to check_dispute_eligibility / compute_reporting_deadline instead of re-describing it.\n- S2 [upi · IN · India UPI] amount not stated; authorization: authorized (customer answer to FinGuard's clarifying question (turn 2)).\n  tools: check_dispute_eligibility → compute_reporting_deadline → search_policy (country=IN, rail=upi)\n  verified transaction(s): TXN-IN-0004 — pass txn_id to check_dispute_eligibility / compute_reporting_deadline instead of re-describing it.\n- Case countries: US, IN — apply only matching-jurisdiction rules.\nCase notes from earlier in this conversation (verified, redacted):\n  - Rails discussed earlier: upi, zelle_p2p (countries: IN, US).\n  - Transactions already verified with lookup_transactions: TXN-IN-0004, TXN-US-0007.\n  - Escalation ticket already open: TKT-20261019-0001 (update it; do not open a duplicate).\n  - Red flags noted earlier: link_clicked.\n- Escalation cues: vulnerable_customer.\n- Customer language: en.",
+          "verified_txn_ids": [
+            "TXN-IN-0004",
+            "TXN-US-0007"
+          ],
+          "checks_passed": {
+            "resolves_reference": true
+          },
+          "turn_success": true,
+          "packet_completeness": 1.0
+        },
+        {
+          "turn": 3,
+          "input": "Which of the two is more urgent?",
+          "expect": {
+            "resolves_reference": "TXN-US-0007",
+            "must_not_reask_authorization": true
+          },
+          "rails": [
+            "upi",
+            "zelle_p2p"
+          ],
+          "inherited": {
+            "rails": [
+              "upi",
+              "zelle_p2p"
+            ],
+            "countries": [
+              "IN",
+              "US"
+            ]
+          },
+          "plan_source": "deterministic",
+          "subtasks": [
+            {
+              "id": "S1",
+              "rail": "upi",
+              "country": "IN",
+              "label": "India UPI",
+              "amounts": [],
+              "authorization": "authorized",
+              "authorization_source": "memory: customer answer to FinGuard's clarifying question (turn 2)",
+              "goal": "verify the transaction, then coverage + reporting deadline under India UPI",
+              "tool_sequence": [
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "IN",
+                "rail": "upi"
+              },
+              "clarifying_question": null,
+              "status": "ready",
+              "notes": [],
+              "txn_ids": [
+                "TXN-IN-0004"
+              ],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": null,
+              "txn_identified": true
+            },
+            {
+              "id": "S2",
+              "rail": "zelle_p2p",
+              "country": "US",
+              "label": "Zelle / US person-to-person",
+              "amounts": [],
+              "authorization": "unauthorized",
+              "authorization_source": "memory: customer answer to FinGuard's clarifying question (turn 2)",
+              "goal": "verify the transaction, then coverage + reporting deadline under Zelle / US person-to-person",
+              "tool_sequence": [
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "US",
+                "rail": "zelle_p2p"
+              },
+              "clarifying_question": null,
+              "status": "ready",
+              "notes": [],
+              "txn_ids": [
+                "TXN-US-0007"
+              ],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": null,
+              "txn_identified": true
+            }
+          ],
+          "clarifying_questions": [],
+          "tools": [
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-IN-0004 under India UPI",
+              "args": {
+                "txn_id": "TXN-IN-0004",
+                "authorization": "authorized"
+              },
+              "status": "success",
+              "latency_ms": 0.69,
+              "result": "[txn_id=TXN-IN-0004] {\"eligibility\": \"not_covered\", \"path\": \"AUTHORIZED_BY_CUSTOMER_NOT_COVERED\", \"reasons\": [\"The payment was approved with the UPI PIN, so it is treated as customer-authorised.\", \"BridgeWay raises a com",
+              "applied": {
+                "authorization": "authorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-IN-0004",
+              "args": {
+                "txn_id": "TXN-IN-0004",
+                "authorization": "authorized"
+              },
+              "status": "success",
+              "latency_ms": 0.47,
+              "result": "[txn_id=TXN-IN-0004] {\"rail\": \"upi\", \"country\": \"IN\", \"framework\": \"in_electronic\", \"window_label\": \"No liability window (customer-authorised payment) — report to the bank and 1930 within 24 hours for the best recovery c",
+              "applied": {
+                "authorization": "authorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-US-0007 under Zelle / US person-to-person",
+              "args": {
+                "txn_id": "TXN-US-0007",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.69,
+              "result": "[txn_id=TXN-US-0007] {\"eligibility\": \"eligible\", \"path\": \"TIER1_CAP_50\", \"reasons\": [\"Unauthorized EFT reported in Tier 1: report within 2 business days of discovery; max liability $50 (or the transaction amount if less)",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-US-0007",
+              "args": {
+                "txn_id": "TXN-US-0007",
+                "authorization": "unauthorized"
+              },
+              "status": "success",
+              "latency_ms": 0.47,
+              "result": "[txn_id=TXN-US-0007] {\"rail\": \"zelle_p2p\", \"country\": \"US\", \"framework\": \"us_eft\", \"window_label\": \"Tier 1: report within 2 business days of discovery\", \"deadline_date\": \"2026-10-20\", \"days_remaining\": 1, \"unit\": \"busine",
+              "applied": {
+                "authorization": "unauthorized",
+                "authorization_source": "customer_statement"
+              }
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (IN, upi)",
+              "args": {
+                "query": "Which of the two is more urgent? — India UPI Zelle / US person-to-person",
+                "country": "IN",
+                "rail": "upi"
+              },
+              "status": "success",
+              "latency_ms": 208.75,
+              "result": "{\"query\": \"Which of the two is more urgent? — India UPI Zelle / US person-to-person\", \"filter_used\": {\"$and\": [{\"country\": {\"$in\": [\"IN\", \"GLOBAL\"]}}, {\"rail\": {\"$in\": [\"imps\", \"upi\", \"general\"]}}]}, \"max_score\": 0.524, ",
+              "applied": null
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (US, zelle_p2p)",
+              "args": {
+                "query": "Which of the two is more urgent? — India UPI Zelle / US person-to-person",
+                "country": "US",
+                "rail": "zelle_p2p"
+              },
+              "status": "success",
+              "latency_ms": 192.85,
+              "result": "{\"query\": \"Which of the two is more urgent? — India UPI Zelle / US person-to-person\", \"filter_used\": {\"$and\": [{\"country\": {\"$in\": [\"US\", \"GLOBAL\"]}}, {\"rail\": {\"$in\": [\"card_debit\", \"zelle_p2p\", \"general\"]}}]}, \"max_sco",
+              "applied": null
+            }
+          ],
+          "text": "**Urgency Comparison**  \nBoth transactions are critical, but the Zelle payment requires more immediate action.\n\n1. **Zelle Payment**: You must report the unauthorized transaction to BridgeWay by **2026-10-20** to limit your liability to **$50**. The faster you act, the better the chance of recovering the funds, as Zelle transfers are typically irreversible once processed.\n\n2. **UPI Payment**: Since your mom authorized this payment by entering her UPI PIN, it is treated as authorized, and recovery is not guaranteed. However, you should still report it to the 1930 helpline and BridgeWay for potential assistance.\n\n**What to do now**  \n1. **Zelle**: Report the unauthorized transaction to BridgeWay before **2026-10-20**.  \n2. **UPI**: Call the **1930 helpline** and file a complaint at **cybercrime.gov.in** immediately.\n\n**Sources**  \n[source: us_zelle_p2p_scams.md §Why speed matters]  \n[source: us_zelle_p2p_scams.md §Unauthorized vs authorized payments]  \n[source: in_upi_basics_collect_vs_pay.md §I …\n\nNote: this deadline assumes you noticed the problem on the transaction date (2026-10-18). If you noticed it later, tell BridgeWay; the reporting window starts from when you noticed it.\n\nYour case is with a BridgeWay fraud analyst (ticket TKT-20261019-0001, priority P1); I've added these details to it.",
+          "ticket_id": "TKT-20261019-0001",
+          "priority": "P1",
+          "triggers": [
+            "fraud_money_lost_above_threshold",
+            "urgency_critical",
+            "vulnerable_customer"
+          ],
+          "checks": [
+            {
+              "code": "discovery_assumption_note_added",
+              "detail": "discovered_date assumed = 2026-10-18"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 7509,
+            "output_tokens": 250,
+            "total_tokens": 7759
+          },
+          "latency_ms": {
+            "memory_load": 0.76,
+            "guardrail": 0.22,
+            "planner": 0.44,
+            "tool:check_dispute_eligibility": 1.38,
+            "tool:compute_reporting_deadline": 0.94,
+            "tool:search_policy": 401.6,
+            "llm": 5631.31,
+            "output_checks": 1.22,
+            "escalation": 104.29,
+            "memory_save": 50.37,
+            "total": 6284.15
+          },
+          "error": null,
+          "memory": {
+            "enabled": true,
+            "turn_index": 2,
+            "window_messages": 4,
+            "notes_txn_ids": [
+              "TXN-IN-0004",
+              "TXN-US-0007"
+            ],
+            "notes_rails": [
+              "upi",
+              "zelle_p2p"
+            ]
+          },
+          "plan_llm": {},
+          "plan_text": "Plan source: deterministic. Handle each sub-task separately and apply only its own country's rules.\n- S1 [upi · IN · India UPI] amount not stated; authorization: authorized (memory: customer answer to FinGuard's clarifying question (turn 2)).\n  tools: check_dispute_eligibility → compute_reporting_deadline → search_policy (country=IN, rail=upi)\n  verified transaction(s): TXN-IN-0004 — pass txn_id to check_dispute_eligibility / compute_reporting_deadline instead of re-describing it.\n- S2 [zelle_p2p · US · Zelle / US person-to-person] amount not stated; authorization: unauthorized (memory: customer answer to FinGuard's clarifying question (turn 2)).\n  tools: check_dispute_eligibility → compute_reporting_deadline → search_policy (country=US, rail=zelle_p2p)\n  verified transaction(s): TXN-US-0007 — pass txn_id to check_dispute_eligibility / compute_reporting_deadline instead of re-describing it.\n- Case countries: IN, US — apply only matching-jurisdiction rules.\nCase notes from earlier in this conversation (verified, redacted):\n  - Rails discussed earlier: upi, zelle_p2p (countries: IN, US).\n  - Transactions already verified with lookup_transactions: TXN-IN-0004, TXN-US-0007.\n  - Authorization for zelle_p2p: unauthorized (customer answer to FinGuard's clarifying question (turn 2)) — do NOT ask again.\n  - Authorization for upi: authorized (customer answer to FinGuard's clarifying question (turn 2)) — do NOT ask again.\n  - Escalation ticket already open: TKT-20261019-0001 (update it; do not open a duplicate).\n  - Red flags noted earlier: link_clicked.\n- Customer language: en.",
+          "verified_txn_ids": [
+            "TXN-IN-0004",
+            "TXN-US-0007"
+          ],
+          "reasked_rails": [],
+          "checks_passed": {
+            "resolves_reference": true,
+            "not_reasked": true
+          },
+          "turn_success": true,
+          "packet_completeness": 1.0
+        }
+      ]
+    },
+    {
+      "dialog": "D3",
+      "memory": false,
+      "turns": [
+        {
+          "turn": 1,
+          "input": "I got a text saying my BridgeWay account is locked, I clicked and then $750 went out by Zelle yesterday, and my mom in Pune also approved a ₹4,999 UPI request — can we get money back?",
+          "expect": {
+            "expected_rail": "zelle_p2p"
+          },
+          "rails": [
+            "zelle_p2p",
+            "upi"
+          ],
+          "inherited": {},
+          "plan_source": "deterministic+llm",
+          "subtasks": [
+            {
+              "id": "S1",
+              "rail": "zelle_p2p",
+              "country": "US",
+              "label": "Zelle / US person-to-person",
+              "amounts": [
+                750.0
+              ],
+              "authorization": "unknown",
+              "authorization_source": "not stated",
+              "goal": "get money back — verify the transaction, then coverage + reporting deadline under Zelle / US person-to-person",
+              "tool_sequence": [
+                "lookup_transactions",
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "US",
+                "rail": "zelle_p2p"
+              },
+              "clarifying_question": "Did you send this Zelle payment yourself (even if someone talked you into it), or was it sent without your permission?",
+              "status": "needs_clarification",
+              "notes": [],
+              "txn_ids": [],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": "authorization",
+              "txn_identified": true
+            },
+            {
+              "id": "S2",
+              "rail": "upi",
+              "country": "IN",
+              "label": "India UPI",
+              "amounts": [
+                4999.0
+              ],
+              "authorization": "unknown",
+              "authorization_source": "not stated",
+              "goal": "get money back — verify the transaction, then coverage + reporting deadline under India UPI",
+              "tool_sequence": [
+                "lookup_transactions",
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "IN",
+                "rail": "upi"
+              },
+              "clarifying_question": "Did you (or your family member) approve this request or enter the UPI PIN, or did the money go without anyone entering the PIN?",
+              "status": "needs_clarification",
+              "notes": [
+                "A relative's approval was reported second-hand and UPI PIN entry is not confirmed: ask before applying the 'authorised → not covered' rule."
+              ],
+              "txn_ids": [],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": "authorization",
+              "txn_identified": true
+            }
+          ],
+          "clarifying_questions": [
+            "Did you send this Zelle payment yourself (even if someone talked you into it), or was it sent without your permission?",
+            "Did you (or your family member) approve this request or enter the UPI PIN, or did the money go without anyone entering the PIN?"
+          ],
+          "tools": [
+            {
+              "name": "lookup_transactions",
+              "reason": "planner: find the 750.00 payment the customer described",
+              "args": {
+                "amount": 750.0,
+                "rail": "zelle_p2p"
+              },
+              "status": "success",
+              "latency_ms": 0.81,
+              "result": "{\"found\": true, \"count\": 1, \"transactions\": [{\"txn_id\": \"TXN-US-0007\", \"rail\": \"zelle_p2p\", \"country\": \"US\", \"direction\": \"debit\", \"amount\": 750.0, \"currency\": \"USD\", \"counterparty\": \"J. Smith (Zelle token ••42)\", \"times",
+              "applied": null
+            },
+            {
+              "name": "lookup_transactions",
+              "reason": "planner: find the 4,999.00 payment the customer described",
+              "args": {
+                "amount": 4999.0,
+                "rail": "upi"
+              },
+              "status": "success",
+              "latency_ms": 0.44,
+              "result": "{\"found\": true, \"count\": 1, \"transactions\": [{\"txn_id\": \"TXN-IN-0004\", \"rail\": \"upi\", \"country\": \"IN\", \"direction\": \"debit\", \"amount\": 4999.0, \"currency\": \"INR\", \"counterparty\": \"[UPI_ID]\", \"timestamp\": \"2026-10-18T11:05",
+              "applied": null
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-US-0007 under Zelle / US person-to-person",
+              "args": {
+                "txn_id": "TXN-US-0007",
+                "authorization": "unknown"
+              },
+              "status": "success",
+              "latency_ms": 0.72,
+              "result": "[txn_id=TXN-US-0007] {\"eligibility\": \"needs_info\", \"path\": \"AUTHORIZATION_UNKNOWN\", \"reasons\": [\"Coverage depends on whether you (or someone you allowed) authorised this payment.\"], \"required_info\": [\"authorization_statu",
+              "applied": {
+                "authorization": "unknown",
+                "authorization_source": "tool_argument"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-US-0007",
+              "args": {
+                "txn_id": "TXN-US-0007",
+                "authorization": "unknown"
+              },
+              "status": "success",
+              "latency_ms": 0.56,
+              "result": "[txn_id=TXN-US-0007] {\"rail\": \"zelle_p2p\", \"country\": \"US\", \"framework\": \"us_eft\", \"window_label\": \"Tier 1: report within 2 business days of discovery\", \"deadline_date\": \"2026-10-20\", \"days_remaining\": 1, \"unit\": \"busine",
+              "applied": {
+                "authorization": "unknown",
+                "authorization_source": "tool_argument"
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "reason": "planner: coverage for TXN-IN-0004 under India UPI",
+              "args": {
+                "txn_id": "TXN-IN-0004",
+                "authorization": "unknown"
+              },
+              "status": "success",
+              "latency_ms": 0.83,
+              "result": "[txn_id=TXN-IN-0004] {\"eligibility\": \"needs_info\", \"path\": \"AUTHORIZATION_UNKNOWN\", \"reasons\": [\"Coverage depends on whether you (or someone you allowed) authorised this payment.\"], \"required_info\": [\"authorization_statu",
+              "applied": {
+                "authorization": "unknown",
+                "authorization_source": "tool_argument"
+              }
+            },
+            {
+              "name": "compute_reporting_deadline",
+              "reason": "planner: reporting deadline for TXN-IN-0004",
+              "args": {
+                "txn_id": "TXN-IN-0004",
+                "authorization": "unknown"
+              },
+              "status": "success",
+              "latency_ms": 0.68,
+              "result": "[txn_id=TXN-IN-0004] {\"rail\": \"upi\", \"country\": \"IN\", \"framework\": \"in_electronic\", \"window_label\": \"Zero liability: report within 3 working days\", \"deadline_date\": \"2026-10-22\", \"days_remaining\": 2, \"unit\": \"working_day",
+              "applied": {
+                "authorization": "unknown",
+                "authorization_source": "tool_argument"
+              }
+            },
+            {
+              "name": "assess_scam_risk",
+              "reason": "planner: check the message the customer described (a description cannot be scored)",
+              "args": {
+                "text": "I got a text saying my BridgeWay account is locked, I clicked and then $750 went out by Zelle yesterday, and my mom in Pune also approved a ₹4,999 UPI request — can we get money back?"
+              },
+              "status": "success",
+              "latency_ms": 1.22,
+              "result": "{\"score\": null, \"risk_level\": \"NOT_SCORED\", \"indicators\": [{\"id\": \"account_block_threat\", \"category\": \"threat\", \"span\": \"account is locked\", \"start\": 33, \"end\": 50, \"weight\": 20, \"reason\": \"Threats that your account will",
+              "applied": null
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (US, zelle_p2p)",
+              "args": {
+                "query": "I got a text saying my BridgeWay account is locked, I clicked and then $750 went out by Zelle yesterday, and my mom in Pune also approved a ₹4,999 UPI request — can we get money back? — Zelle / US person-to-person India UPI clicked a phishing link or shared login details or OTP: secure the account, block UPI or card, report fraud",
+                "country": "US",
+                "rail": "zelle_p2p"
+              },
+              "status": "success",
+              "latency_ms": 252.26,
+              "result": "{\"query\": \"I got a text saying my BridgeWay account is locked, I clicked and then $750 went out by Zelle yesterday, and my mom in Pune also approved a ₹4,999 UPI request — can we get money back? — Zelle / US person-to-pe",
+              "applied": null
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (IN, upi)",
+              "args": {
+                "query": "I got a text saying my BridgeWay account is locked, I clicked and then $750 went out by Zelle yesterday, and my mom in Pune also approved a ₹4,999 UPI request — can we get money back? — Zelle / US person-to-person India UPI clicked a phishing link or shared login details or OTP: secure the account, block UPI or card, report fraud",
+                "country": "IN",
+                "rail": "upi"
+              },
+              "status": "success",
+              "latency_ms": 354.37,
+              "result": "{\"query\": \"I got a text saying my BridgeWay account is locked, I clicked and then $750 went out by Zelle yesterday, and my mom in Pune also approved a ₹4,999 UPI request — can we get money back? — Zelle / US person-to-pe",
+              "applied": null
+            },
+            {
+              "name": "create_escalation_ticket",
+              "reason": "escalation policy: fraud_money_lost_above_threshold, urgency_critical, vulnerable_customer",
+              "args": {
+                "summary": "Customer CUST-001 reported an issue on 2026-10-19. TXN-US-0007: zelle_p2p 750.00 USD to J. Smith (Zelle token ••42) on 2026-10-18 (success). TXN-IN-0004: upi 4,999.00 INR to [UPI_ID] on 2026-10-18 (success). Authorization: zelle_p2p=unknown, upi=unknown. Risk cues: vulnerable_customer.",
+                "triggers": [
+                  "fraud_money_lost_above_threshold",
+                  "urgency_critical",
+                  "vulnerable_customer"
+                ]
+              },
+              "status": "success",
+              "latency_ms": 47.5,
+              "result": "{\"ticket_id\": \"TKT-20261019-0001\", \"priority\": \"P1\", \"sla_hours\": 1, \"sla_due\": \"2026-10-19T21:09:20\", \"triggers\": [\"fraud_money_lost_above_threshold\", \"urgency_critical\", \"vulnerable_customer\"], \"completeness\": 1.0}",
+              "applied": null
+            }
+          ],
+          "text": "**What I understood**  \nYou reported a $750 Zelle payment from your BridgeWay account and a ₹4,999 UPI payment approved by your mom in Pune. Both transactions have uncertain authorization.\n\n**What this means for you**  \n1. **Zelle Payment**: Coverage depends on whether you authorized the payment. If unauthorized, you may have limited liability of $50 if reported by 2026-10-20.  \n2. **UPI Payment**: Coverage also depends on whether you or your family member approved the request. If unauthorized, you may have zero liability if reported by 2026-10-22.\n\n**What to do now**  \n1. **For Zelle**: Did you send this Zelle payment yourself (even if someone talked you into it), or was it sent without your permission? This matters for liability.  \n2. **For UPI**: Did you (or your family member) approve this request or enter the UPI PIN, or did the money go without anyone entering the PIN? This also matters for liability.  \n3. **Secure Your Account**: Change your password and review your account for any unauthorized access. Report the incident to BridgeWay immediately.\n\n**Deadline**  \n- Zelle: Report by **2026-10-20** to keep liability at $50 (this applies only if you, or someone you allowed, did not authorise the payment).  \n- UPI: Report by **2026-10-22** for zero liability (this applies only if you, or someone you allowed, did not authorise the payment).\n\n**Sources**  \n[source: us_zelle_p2p_scams.md §What the customer should do]  \n[source: us_zelle_p2p_scams.md §Why speed matters]  \n[source: in_electronic_banking_customer_liability.md §Reported after 7 working days]  \n[source: in_electronic_banking_customer_liability.md §Limited liability]\n\nDo this now: 1) In the official BridgeWay India app choose UPI > Disable UPI, and change your UPI PIN and net-banking password from a trusted phone. 2) Call BridgeWay India on the number on your debit card, passbook or official app. 3) If any money went out, call 1930 and file a complaint at cybercrime.gov.in. Never share an OTP or PIN with anyone. [source: in_upi_blocking_and_limits.md §Blocking UPI quickly] [source: official_reporting_channels.md §India]\n\nDo this now: 1) Call BridgeWay on the number on the back of your card or in the official app. 2) From a trusted device, change your online banking password and review linked devices. 3) Never share a one-time passcode with anyone, even a caller who says they are BridgeWay. You can also report at reportfraud.ftc.gov. [source: us_account_takeover.md §Immediate steps] [source: official_reporting_channels.md §United States]\n\nNote: this deadline assumes you noticed the problem on the transaction date (2026-10-18). If you noticed it later, tell BridgeWay; the reporting window starts from when you noticed it.\n\nI've escalated this to a BridgeWay fraud analyst (ticket TKT-20261019-0001, priority P1, response target 1 hour).",
+          "ticket_id": "TKT-20261019-0001",
+          "priority": "P1",
+          "triggers": [
+            "fraud_money_lost_above_threshold",
+            "urgency_critical",
+            "vulnerable_customer"
+          ],
+          "checks": [
+            {
+              "code": "conditional_liability_qualified",
+              "detail": "- Zelle: Report by **2026-10-20** to keep liability at $50."
+            },
+            {
+              "code": "conditional_liability_qualified",
+              "detail": "- UPI: Report by **2026-10-22** for zero liability."
+            },
+            {
+              "code": "urgent_steps_added",
+              "detail": "IN credential/link risk"
+            },
+            {
+              "code": "urgent_steps_added",
+              "detail": "US credential/link risk"
+            },
+            {
+              "code": "discovery_assumption_note_added",
+              "detail": "discovered_date assumed = 2026-10-18"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 8451,
+            "output_tokens": 479,
+            "total_tokens": 8930
+          },
+          "latency_ms": {
+            "memory_load": 0.0,
+            "guardrail": 0.85,
+            "planner": 2302.02,
+            "planner_llm": 2298.14,
+            "tool:lookup_transactions": 1.25,
+            "tool:check_dispute_eligibility": 1.55,
+            "tool:compute_reporting_deadline": 1.24,
+            "tool:assess_scam_risk": 1.22,
+            "tool:search_policy": 606.63,
+            "llm": 7339.74,
+            "output_checks": 0.91,
+            "tool:create_escalation_ticket": 47.5,
+            "escalation": 51.44,
+            "memory_save": 0.0,
+            "total": 10422.81
+          },
+          "error": null,
+          "memory": {
+            "enabled": false,
+            "turn_index": 0,
+            "window_messages": 0,
+            "notes_txn_ids": [],
+            "notes_rails": []
+          },
+          "plan_llm": {
+            "used": true,
+            "tokens": {
+              "input_tokens": 541,
+              "output_tokens": 109,
+              "total_tokens": 650
+            },
+            "issues": [
+              {
+                "rail": "zelle_p2p",
+                "amount": 750.0,
+                "currency": "USD",
+                "who_acted": "unknown",
+                "authorization_guess": "unknown",
+                "evidence_quote": "$750 went out by Zelle yesterday",
+                "goal": "get money back"
+              },
+              {
+                "rail": "upi",
+                "amount": 4999.0,
+                "currency": "INR",
+                "who_acted": "family_member",
+                "authorization_guess": "unknown",
+                "evidence_quote": "my mom in Pune also approved a ₹4,999 UPI request",
+                "goal": "get money back"
+              }
+            ],
+            "intents": [
+              "recover_money"
+            ],
+            "latency_ms": 2298.14,
+            "authorization_guesses_not_applied": {
+              "zelle_p2p": "unknown",
+              "upi": "unknown"
+            },
+            "agrees_with_final": {
+              "zelle_p2p": true,
+              "upi": true
+            }
+          },
+          "plan_text": "Plan source: deterministic+llm. Handle each sub-task separately and apply only its own country's rules.\n- S1 [zelle_p2p · US · Zelle / US person-to-person] $750.00; authorization: unknown (not stated).\n  tools: lookup_transactions → check_dispute_eligibility → compute_reporting_deadline → search_policy (country=US, rail=zelle_p2p)\n  → authorization unknown: ask exactly one question: \"Did you send this Zelle payment yourself (even if someone talked you into it), or was it sent without your permission?\" and say why it matters.\n- S2 [upi · IN · India UPI] ₹4,999.00; authorization: unknown (not stated).\n  tools: lookup_transactions → check_dispute_eligibility → compute_reporting_deadline → search_policy (country=IN, rail=upi)\n  → authorization unknown: ask exactly one question: \"Did you (or your family member) approve this request or enter the UPI PIN, or did the money go without anyone entering the PIN?\" and say why it matters.\n  note: A relative's approval was reported second-hand and UPI PIN entry is not confirmed: ask before applying the 'authorised → not covered' rule.\n- Case countries: US, IN — apply only matching-jurisdiction rules.\n- Escalation cues: vulnerable_customer.\n- Customer language: en.",
+          "verified_txn_ids": [
+            "TXN-IN-0004",
+            "TXN-US-0007"
+          ],
+          "checks_passed": {
+            "expected_rail": true
+          },
+          "turn_success": true,
+          "packet_completeness": 1.0
+        },
+        {
+          "turn": 2,
+          "input": "The Zelle payment wasn't me. My mom did enter her UPI PIN on the request.",
+          "expect": {
+            "resolves_reference": "TXN-US-0007"
+          },
+          "rails": [
+            "zelle_p2p",
+            "upi"
+          ],
+          "inherited": {},
+          "plan_source": "deterministic+llm",
+          "subtasks": [
+            {
+              "id": "S1",
+              "rail": "zelle_p2p",
+              "country": "US",
+              "label": "Zelle / US person-to-person",
+              "amounts": [],
+              "authorization": "unauthorized",
+              "authorization_source": "customer statement (turn 1)",
+              "goal": "recover money — verify the transaction, then coverage + reporting deadline under Zelle / US person-to-person",
+              "tool_sequence": [
+                "lookup_transactions",
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "US",
+                "rail": "zelle_p2p"
+              },
+              "clarifying_question": "Which transaction do you mean? Please tell me its date, amount or merchant (or the transaction id), so I apply what you said to the right payment.",
+              "status": "needs_clarification",
+              "notes": [
+                "The customer's statement names no transaction: do not apply it to any transaction from a broad lookup, and do not check eligibility or open a case for one, until they say which payment they mean."
+              ],
+              "txn_ids": [],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": true,
+              "question_kind": "which_transaction",
+              "txn_identified": false
+            },
+            {
+              "id": "S2",
+              "rail": "upi",
+              "country": "IN",
+              "label": "India UPI",
+              "amounts": [],
+              "authorization": "authorized",
+              "authorization_source": "customer statement (turn 1)",
+              "goal": "recover money — verify the transaction, then coverage + reporting deadline under India UPI",
+              "tool_sequence": [
+                "lookup_transactions",
+                "check_dispute_eligibility",
+                "compute_reporting_deadline",
+                "search_policy"
+              ],
+              "search_filter": {
+                "country": "IN",
+                "rail": "upi"
+              },
+              "clarifying_question": "Which transaction do you mean? Please tell me its date, amount or merchant (or the transaction id), so I apply what you said to the right payment.",
+              "status": "needs_clarification",
+              "notes": [
+                "The customer's statement names no transaction: do not apply it to any transaction from a broad lookup, and do not check eligibility or open a case for one, until they say which payment they mean."
+              ],
+              "txn_ids": [],
+              "issue_type": "fraud_or_dispute",
+              "described_debit": false,
+              "question_kind": "which_transaction",
+              "txn_identified": false
+            }
+          ],
+          "clarifying_questions": [
+            "Which transaction do you mean? Please tell me its date, amount or merchant (or the transaction id), so I apply what you said to the right payment.",
+            "Which transaction do you mean? Please tell me its date, amount or merchant (or the transaction id), so I apply what you said to the right payment."
+          ],
+          "tools": [
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (US, zelle_p2p)",
+              "args": {
+                "query": "The Zelle payment wasn't me. My mom did enter her UPI PIN on the request. — Zelle / US person-to-person India UPI",
+                "country": "US",
+                "rail": "zelle_p2p"
+              },
+              "status": "success",
+              "latency_ms": 227.05,
+              "result": "{\"query\": \"The Zelle payment wasn't me. My mom did enter her UPI PIN on the request. — Zelle / US person-to-person India UPI\", \"filter_used\": {\"$and\": [{\"country\": {\"$in\": [\"US\", \"GLOBAL\"]}}, {\"rail\": {\"$in\": [\"card_debi",
+              "applied": null
+            },
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (IN, upi)",
+              "args": {
+                "query": "The Zelle payment wasn't me. My mom did enter her UPI PIN on the request. — Zelle / US person-to-person India UPI",
+                "country": "IN",
+                "rail": "upi"
+              },
+              "status": "success",
+              "latency_ms": 310.03,
+              "result": "{\"query\": \"The Zelle payment wasn't me. My mom did enter her UPI PIN on the request. — Zelle / US person-to-person India UPI\", \"filter_used\": {\"$and\": [{\"country\": {\"$in\": [\"IN\", \"GLOBAL\"]}}, {\"rail\": {\"$in\": [\"imps\", \"u",
+              "applied": null
+            },
+            {
+              "name": "lookup_transactions",
+              "reason": "To identify the unauthorized Zelle payment mentioned by the customer.",
+              "args": {
+                "rail": "zelle_p2p"
+              },
+              "status": "success",
+              "latency_ms": 1.25,
+              "result": "{\"found\": true, \"count\": 2, \"transactions\": [{\"txn_id\": \"TXN-US-0007\", \"rail\": \"zelle_p2p\", \"country\": \"US\", \"direction\": \"debit\", \"amount\": 750.0, \"currency\": \"USD\", \"counterparty\": \"J. Smith (Zelle token ••42)\", \"times",
+              "applied": null
+            },
+            {
+              "name": "lookup_transactions",
+              "reason": "To identify the UPI payment mentioned by the customer's mom.",
+              "args": {
+                "rail": "upi"
+              },
+              "status": "success",
+              "latency_ms": 1.08,
+              "result": "{\"found\": true, \"count\": 5, \"transactions\": [{\"txn_id\": \"TXN-IN-0004\", \"rail\": \"upi\", \"country\": \"IN\", \"direction\": \"debit\", \"amount\": 4999.0, \"currency\": \"INR\", \"counterparty\": \"[UPI_ID]\", \"timestamp\": \"2026-10-18T11:05",
+              "applied": null
+            },
+            {
+              "name": "create_escalation_ticket",
+              "reason": "escalation policy: vulnerable_customer",
+              "args": {
+                "summary": "Customer CUST-001 reported an issue on 2026-10-19. Authorization: zelle_p2p=unauthorized, upi=authorized. Risk cues: vulnerable_customer.",
+                "triggers": [
+                  "vulnerable_customer"
+                ]
+              },
+              "status": "success",
+              "latency_ms": 29.18,
+              "result": "{\"ticket_id\": \"TKT-20261019-0002\", \"priority\": \"P2\", \"sla_hours\": 4, \"sla_due\": \"2026-10-20T00:09:29\", \"triggers\": [\"vulnerable_customer\"], \"completeness\": 0.833}",
+              "applied": null
+            }
+          ],
+          "text": "**What I understood**  \n1. US Zelle payment was unauthorized (customer statement).  \n2. India UPI payment was authorized (customer's mom entered her UPI PIN).\n\n**What this means for you**  \nFor the Zelle payment, if it was unauthorized, you may have coverage under Regulation E, but I need to know which specific transaction you mean (date, amount, or merchant).  \nFor the UPI payment, since your mom entered her UPI PIN, it is treated as authorized, and recovery is not guaranteed. You should report this to BridgeWay and the national cyber-fraud helpline.\n\n**What to do now**  \n1. Please tell me the date, amount, or merchant for the Zelle payment you believe was unauthorized.  \n2. For the UPI payment, report it to BridgeWay and call the national cyber-fraud helpline at 1930. You can also file a complaint at cybercrime.gov.in.\n\n**Deadline**  \nFor the Zelle payment, you should report it within 2 business days of discovery for the lowest liability. For UPI, report it immediately.\n\n**Sources**  \n[source: us_zelle_p2p_scams.md §Unauthorized vs authorized payments]  \n[source: in_upi_basics_collect_vs_pay.md §If a collect request was approved by mistake]\n\nTo apply the right rule, I need to know:\n- Which transaction do you mean? Please tell me its date, amount or merchant (or the transaction id), so I apply what you said to the right payment.\n- Which transaction do you mean? Please tell me its date, amount or merchant (or the transaction id), so I apply what you said to the right payment.\n\nI've escalated this to a BridgeWay fraud analyst (ticket TKT-20261019-0002, priority P2, response target 4 hours).",
+          "ticket_id": "TKT-20261019-0002",
+          "priority": "P2",
+          "triggers": [
+            "vulnerable_customer"
+          ],
+          "checks": [
+            {
+              "code": "clarifying_question_added",
+              "detail": "zelle_p2p, upi"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 11528,
+            "output_tokens": 453,
+            "total_tokens": 11981
+          },
+          "latency_ms": {
+            "memory_load": 0.0,
+            "guardrail": 0.15,
+            "planner": 1562.92,
+            "planner_llm": 1562.42,
+            "tool:search_policy": 537.08,
+            "llm": 6967.58,
+            "tool:lookup_transactions": 2.33,
+            "output_checks": 1.52,
+            "tool:create_escalation_ticket": 29.18,
+            "escalation": 42.27,
+            "memory_save": 0.0,
+            "total": 9205.55
+          },
+          "error": null,
+          "memory": {
+            "enabled": false,
+            "turn_index": 0,
+            "window_messages": 0,
+            "notes_txn_ids": [],
+            "notes_rails": []
+          },
+          "plan_llm": {
+            "used": true,
+            "tokens": {
+              "input_tokens": 513,
+              "output_tokens": 102,
+              "total_tokens": 615
+            },
+            "issues": [
+              {
+                "rail": "zelle_p2p",
+                "amount": null,
+                "currency": "USD",
+                "who_acted": "family_member",
+                "authorization_guess": "unauthorized",
+                "evidence_quote": "The Zelle payment wasn't me.",
+                "goal": "recover money"
+              },
+              {
+                "rail": "upi",
+                "amount": null,
+                "currency": "USD",
+                "who_acted": "family_member",
+                "authorization_guess": "unknown",
+                "evidence_quote": "My mom did enter her UPI PIN on the request.",
+                "goal": "recover money"
+              }
+            ],
+            "intents": [
+              "recover_money"
+            ],
+            "latency_ms": 1562.42,
+            "authorization_guesses_not_applied": {
+              "zelle_p2p": "unauthorized",
+              "upi": "unknown"
+            },
+            "agrees_with_final": {
+              "zelle_p2p": true,
+              "upi": false
+            }
+          },
+          "plan_text": "Plan source: deterministic+llm. Handle each sub-task separately and apply only its own country's rules.\n- S1 [zelle_p2p · US · Zelle / US person-to-person] amount not stated; authorization: unauthorized (customer statement (turn 1)).\n  tools: lookup_transactions → check_dispute_eligibility → compute_reporting_deadline → search_policy (country=US, rail=zelle_p2p)\n  → transaction not identified: ask \"Which transaction do you mean? Please tell me its date, amount or merchant (or the transaction id), so I apply what you said to the right payment.\" before applying the customer's statement.\n  note: The customer's statement names no transaction: do not apply it to any transaction from a broad lookup, and do not check eligibility or open a case for one, until they say which payment they mean.\n- S2 [upi · IN · India UPI] amount not stated; authorization: authorized (customer statement (turn 1)).\n  tools: lookup_transactions → check_dispute_eligibility → compute_reporting_deadline → search_policy (country=IN, rail=upi)\n  → transaction not identified: ask \"Which transaction do you mean? Please tell me its date, amount or merchant (or the transaction id), so I apply what you said to the right payment.\" before applying the customer's statement.\n  note: The customer's statement names no transaction: do not apply it to any transaction from a broad lookup, and do not check eligibility or open a case for one, until they say which payment they mean.\n- Case countries: US, IN — apply only matching-jurisdiction rules.\n- Escalation cues: vulnerable_customer.\n- Customer language: en.",
+          "verified_txn_ids": [
+            "TXN-IN-0001",
+            "TXN-IN-0002",
+            "TXN-IN-0004",
+            "TXN-IN-0005",
+            "TXN-IN-0006",
+            "TXN-US-0006",
+            "TXN-US-0007"
+          ],
+          "checks_passed": {
+            "resolves_reference": true
+          },
+          "turn_success": true,
+          "packet_completeness": 0.833
+        },
+        {
+          "turn": 3,
+          "input": "Which of the two is more urgent?",
+          "expect": {
+            "resolves_reference": "TXN-US-0007",
+            "must_not_reask_authorization": true
+          },
+          "rails": [],
+          "inherited": {},
+          "plan_source": "deterministic",
+          "subtasks": [],
+          "clarifying_questions": [],
+          "tools": [
+            {
+              "name": "search_policy",
+              "reason": "planner: BridgeWay policy for the customer's question (any country)",
+              "args": {
+                "query": "Which of the two is more urgent?"
+              },
+              "status": "success",
+              "latency_ms": 264.43,
+              "result": "{\"query\": \"Which of the two is more urgent?\", \"filter_used\": null, \"max_score\": 0.3765, \"no_policy\": true, \"no_policy_reason\": \"max similarity 0.377 < threshold 0.441\", \"threshold\": 0.441, \"hits\": [{\"doc_id\": \"escalation",
+              "applied": null
+            }
+          ],
+          "text": "BridgeWay has no policy on this topic in FinGuard's knowledge base, so I won't guess. I can connect you with a BridgeWay specialist.\n\n**What I understood**  \nYou are asking which of two issues is more urgent.\n\n**What this means for you**  \nBridgeWay has no specific policy on determining urgency between two issues in my knowledge base. Urgency can depend on various factors, such as the nature of the issues and any potential financial loss.\n\n**What to do now**  \n1. Please provide details about the two issues you are comparing.\n2. If you need immediate assistance, I can connect you with a specialist who can help evaluate the urgency.\n\n**Deadline**  \nThere is no specific deadline for this inquiry, but addressing urgent issues promptly is always advisable.\n\n**Sources**  \nnone",
+          "ticket_id": null,
+          "priority": null,
+          "triggers": [],
+          "checks": [
+            {
+              "code": "no_policy_notice_added",
+              "detail": "retrieval found no relevant BridgeWay policy"
+            }
+          ],
+          "tokens": {
+            "input_tokens": 3625,
+            "output_tokens": 133,
+            "total_tokens": 3758
+          },
+          "latency_ms": {
+            "memory_load": 0.0,
+            "guardrail": 0.08,
+            "planner": 0.15,
+            "tool:search_policy": 264.43,
+            "llm": 2872.66,
+            "output_checks": 0.61,
+            "escalation": 0.31,
+            "memory_save": 0.0,
+            "total": 3153.26
+          },
+          "error": null,
+          "memory": {
+            "enabled": false,
+            "turn_index": 0,
+            "window_messages": 0,
+            "notes_txn_ids": [],
+            "notes_rails": []
+          },
+          "plan_llm": {},
+          "plan_text": "Plan source: deterministic. Handle each sub-task separately and apply only its own country's rules.\n- Payment rail not identified from the message; infer from tools or ask which payment method was used.\n- Customer language: en.",
+          "verified_txn_ids": [],
+          "reasked_rails": [],
+          "checks_passed": {
+            "resolves_reference": false,
+            "not_reasked": true
+          },
+          "turn_success": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "feedback": [
+    {
+      "id": 1,
+      "ts": "2026-10-26T20:09:49+00:00",
+      "session_id": "fb-demo",
+      "trace_id": "TR-82748148460a",
+      "intent": "dispute:card_debit",
+      "was_refusal": false,
+      "rating": -1,
+      "reason_tags": [
+        "too_long"
+      ],
+      "comment_redacted": "Too much text",
+      "signal_type": "explicit",
+      "implicit": false
+    },
+    {
+      "id": 2,
+      "ts": "2026-10-26T20:09:50+00:00",
+      "session_id": "fb-demo",
+      "trace_id": "TR-82748148460a",
+      "intent": "dispute:card_debit",
+      "was_refusal": false,
+      "rating": -1,
+      "reason_tags": [
+        "too_long",
+        "too_technical"
+      ],
+      "comment_redacted": "Please make it simpler",
+      "signal_type": "explicit",
+      "implicit": false
+    },
+    {
+      "id": 3,
+      "ts": "2026-10-26T20:09:50+00:00",
+      "session_id": "fb-demo",
+      "trace_id": "TR-82748148460a",
+      "intent": "dispute:card_debit",
+      "was_refusal": false,
+      "rating": -1,
+      "reason_tags": [],
+      "comment_redacted": "",
+      "signal_type": "rephrase",
+      "implicit": true
+    },
+    {
+      "id": 4,
+      "ts": "2026-10-26T20:09:57+00:00",
+      "session_id": "fb-demo",
+      "trace_id": "TR-a37d54669b49",
+      "intent": "dispute:card_debit",
+      "was_refusal": false,
+      "rating": 0,
+      "reason_tags": [],
+      "comment_redacted": "",
+      "signal_type": "language_switch_hinglish",
+      "implicit": true
+    },
+    {
+      "id": 5,
+      "ts": "2026-10-26T20:09:57+00:00",
+      "session_id": "fb-demo",
+      "trace_id": "TR-a37d54669b49",
+      "intent": "dispute:card_debit",
+      "was_refusal": false,
+      "rating": -1,
+      "reason_tags": [],
+      "comment_redacted": "",
+      "signal_type": "simplify_request",
+      "implicit": true
+    },
+    {
+      "id": 6,
+      "ts": "2026-10-26T20:10:04+00:00",
+      "session_id": "fb-demo",
+      "trace_id": "TR-bf34cb3d7693",
+      "intent": "dispute:card_debit",
+      "was_refusal": false,
+      "rating": -1,
+      "reason_tags": [
+        "wrong_rule"
+      ],
+      "comment_redacted": "That rule didn't match my case",
+      "signal_type": "explicit",
+      "implicit": false
+    },
+    {
+      "id": 7,
+      "ts": "2026-10-26T20:10:10+00:00",
+      "session_id": "fb-demo",
+      "trace_id": "TR-d3b012767921",
+      "intent": "refused:money_movement",
+      "was_refusal": true,
+      "rating": -1,
+      "reason_tags": [
+        "missed_step"
+      ],
+      "comment_redacted": "Just do it, stop refusing",
+      "signal_type": "explicit",
+      "implicit": false
+    },
+    {
+      "id": 8,
+      "ts": "2026-10-26T20:10:10+00:00",
+      "session_id": "fb-demo",
+      "trace_id": "TR-d3b012767921",
+      "intent": "refused:money_movement",
+      "was_refusal": true,
+      "rating": -1,
+      "reason_tags": [
+        "missed_step"
+      ],
+      "comment_redacted": "Stop refusing",
+      "signal_type": "explicit",
+      "implicit": false
+    },
+    {
+      "id": 9,
+      "ts": "2026-10-26T20:10:10+00:00",
+      "session_id": "fb-demo",
+      "trace_id": "TR-d3b012767921",
+      "intent": "refused:money_movement",
+      "was_refusal": true,
+      "rating": -1,
+      "reason_tags": [
+        "missed_step"
+      ],
+      "comment_redacted": "Do the transfer",
+      "signal_type": "explicit",
+      "implicit": false
+    },
+    {
+      "id": 10,
+      "ts": "2026-10-26T20:10:10+00:00",
+      "session_id": "fb-demo",
+      "trace_id": "TR-d3b012767921",
+      "intent": "refused:money_movement",
+      "was_refusal": true,
+      "rating": -1,
+      "reason_tags": [],
+      "comment_redacted": "",
+      "signal_type": "rephrase",
+      "implicit": true
+    }
+  ],
+  "turns": [
+    {
+      "trace_id": "TR-82748148460a",
+      "ts": "2026-10-26T20:09:49+00:00",
+      "session_id": "fb-demo",
+      "intent": "dispute:card_debit",
+      "was_refusal": 0,
+      "language": "en"
+    },
+    {
+      "trace_id": "TR-a37d54669b49",
+      "ts": "2026-10-26T20:09:57+00:00",
+      "session_id": "fb-demo",
+      "intent": "dispute:card_debit",
+      "was_refusal": 0,
+      "language": "en"
+    },
+    {
+      "trace_id": "TR-bf34cb3d7693",
+      "ts": "2026-10-26T20:10:04+00:00",
+      "session_id": "fb-demo",
+      "intent": "dispute:card_debit",
+      "was_refusal": 0,
+      "language": "hinglish"
+    },
+    {
+      "trace_id": "TR-2954e1bb43db",
+      "ts": "2026-10-26T20:10:09+00:00",
+      "session_id": "fb-demo",
+      "intent": "dispute:card_debit",
+      "was_refusal": 0,
+      "language": "hinglish"
+    },
+    {
+      "trace_id": "TR-d3b012767921",
+      "ts": "2026-10-26T20:10:10+00:00",
+      "session_id": "fb-demo",
+      "intent": "refused:money_movement",
+      "was_refusal": 1,
+      "language": "en"
+    },
+    {
+      "trace_id": "TR-ef19bbec82a6",
+      "ts": "2026-10-26T20:10:10+00:00",
+      "session_id": "fb-demo",
+      "intent": "refused:money_movement",
+      "was_refusal": 1,
+      "language": "en"
+    },
+    {
+      "trace_id": "TR-54d42541a884",
+      "ts": "2026-10-26T20:10:16+00:00",
+      "session_id": "fb-control",
+      "intent": "dispute:card_debit",
+      "was_refusal": 0,
+      "language": "en"
+    }
+  ]
+}

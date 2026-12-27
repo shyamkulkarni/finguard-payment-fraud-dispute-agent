@@ -1,0 +1,54 @@
+{
+  "as_of_date": "2026-10-19",
+  "synthetic": true,
+  "note": "Fictional BridgeWay Bank demo customers. Account and card numbers are stored masked only.",
+  "customers": [
+    {
+      "customer_id": "CUST-001",
+      "display_name": "Arjun Mehta",
+      "age": 34,
+      "country_of_residence": "US",
+      "city": "Austin, TX",
+      "segment": "cross_border_nri",
+      "occupation": "software engineer",
+      "preferred_language": "en",
+      "accounts": [
+        {"account_id": "****4821", "type": "checking", "country": "US", "rails": ["card_debit", "zelle_p2p", "ach", "wire"], "statement_cycle_day": 1, "account_type": "checking", "linked_cards": [{"card": "****7712", "kind": "debit"}]},
+        {"account_id": "****3390", "type": "credit_card", "country": "US", "rails": ["card_credit"], "statement_cycle_day": 5, "account_type": "credit_card"},
+        {"account_id": "****5521", "type": "nro_savings_joint", "country": "IN", "rails": ["upi", "imps"], "account_type": "nri_savings",
+         "upi_handles": [{"holder": "Arjun Mehta", "handle_masked": "arjun.m@bwbank"}, {"holder": "Sushila Mehta", "handle_masked": "sushila.m@bwbank"}]}
+      ],
+      "joint_holders": [{"name": "Sushila Mehta", "relation": "mother", "age": 71, "city": "Pune", "vulnerable": true}]
+    },
+    {
+      "customer_id": "CUST-002",
+      "display_name": "Vikram Rao",
+      "age": 45,
+      "country_of_residence": "IN",
+      "city": "Hyderabad",
+      "segment": "india_resident",
+      "occupation": "small-business owner",
+      "preferred_language": "hinglish",
+      "accounts": [
+        {"account_id": "****9034", "type": "savings", "country": "IN", "rails": ["upi", "imps"], "account_type": "savings",
+         "linked_cards": [{"card": "****6610", "kind": "rupay_debit"}], "upi_handles": [{"holder": "Vikram Rao", "handle_masked": "vikram.rao@bwbank"}]}
+      ],
+      "joint_holders": []
+    },
+    {
+      "customer_id": "CUST-003",
+      "display_name": "Emily Carter",
+      "age": 52,
+      "country_of_residence": "US",
+      "city": "Columbus, OH",
+      "segment": "us_retail",
+      "occupation": "school administrator",
+      "preferred_language": "en",
+      "accounts": [
+        {"account_id": "****2207", "type": "checking", "country": "US", "rails": ["card_debit", "zelle_p2p", "ach", "wire"], "statement_cycle_day": 1, "account_type": "checking", "linked_cards": [{"card": "****8845", "kind": "debit"}]},
+        {"account_id": "****1123", "type": "credit_card", "country": "US", "rails": ["card_credit"], "statement_cycle_day": 5, "account_type": "credit_card"}
+      ],
+      "joint_holders": []
+    }
+  ]
+}

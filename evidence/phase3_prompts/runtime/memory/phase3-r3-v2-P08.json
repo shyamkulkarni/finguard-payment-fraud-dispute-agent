@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "phase3-r3-v2-P08",
+    "customer_id": "CUST-001",
+    "rails": [],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:00:38+00:00",
+    "updated_at": "2026-10-26T20:00:44+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Beta, mujhe SMS aaya ki KYC update nahi kiya to account block ho jayega. Maine link pe click kiya aur details daal di. Ab kya karun?"
+    },
+    {
+      "role": "assistant",
+      "text": "Aapne jo link pe click kiya aur details daali, wo ek phishing scam ho sakta hai. Aise scams mein fraudsters aapki personal information chura lete hain. \n\nYeh kuch kadam hain jo aapko turant lene chahiye:\n\n1. **Apne account ko turant check karein**: Apne BridgeWay account mein login karein aur kisi bhi unauthorized transaction ko dekhein.\n\n2. **Password badlein**: Agar aapne apne account ki details share ki hain, to apna password turant badal dijiye.\n\n3. **Customer support se sampark karein**: BridgeWay Bank ke customer support se turant sampark karein aur unhe is incident ke baare mein batayein. Wo aapki madad kar sakte hain aur zaroori steps le sakte hain.\n\n4. **Fraud alert set karein**: Apne account par fraud alert set karne ke liye bhi sampark karein, taaki aapko kisi bhi suspicious activity ke baare mein turant pata chale.\n\n5. **Sensitive information share na karein**: Kisi bhi sensitive information, jaise ki passwords ya OTPs, ko kabhi bhi kisi ke saath share na karein.\n\nAgar aapko kisi bhi tarah ki madad chahiye, to please mujhe batayein."
+    }
+  ]
+}

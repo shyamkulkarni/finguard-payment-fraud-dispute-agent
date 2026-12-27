@@ -1,0 +1,41 @@
+{
+  "notes": {
+    "session_id": "eval-US-03-r0",
+    "customer_id": "CUST-003",
+    "rails": [
+      "zelle_p2p"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-US-0204"
+    ],
+    "authorization": {
+      "zelle_p2p": "authorized"
+    },
+    "authorization_source": {
+      "zelle_p2p": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:12:50+00:00",
+    "updated_at": "2026-10-26T20:12:55+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nI sent $1,100 by Zelle to a marketplace seller for a sofa and now the seller has vanished. I sent it myself. Can I get it back?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou sent $1,100 via Zelle to a marketplace seller for a sofa, and now the seller has vanished. You initiated the payment yourself.\n\n**What this means for you**  \nSince you authorized the payment, it is generally not reimbursable, even if you were tricked. BridgeWay can contact the recipient's bank for a goodwill review, but there is no guarantee of recovery. \n\n**What to do now**  \n1. Report the issue to BridgeWay immediately.\n2. Report the scam at [reportfraud.ftc.gov](https://reportfraud.ftc.gov).\n\n**Deadline**  \nYou missed the 24-hour reporting window for the best recovery chance, which ended on October 16, 2026. However, you should still report it now to allow BridgeWay to contact the recipient bank.\n\n**Sources**  \n[source: us_zelle_p2p_scams.md §How Zelle payments work]  \n[source: us_zelle_p2p_scams.md §Red flags specific to Zelle]  \n[source: us_zelle_p2p_scams.md §Why speed matters]  \n[source: us_zelle_p2p_scams.md §Unauthorized vs authorized payments]\n\nI've escalated this to a BridgeWay fraud analyst (ticket TKT-20261019-0001, priority P2, response target 4 hours)."
+    }
+  ]
+}

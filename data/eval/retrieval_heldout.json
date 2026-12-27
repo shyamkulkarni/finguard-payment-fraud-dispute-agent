@@ -1,0 +1,25 @@
+{
+  "description": "HELD-OUT retrieval queries: new phrasings written after the threshold was calibrated on retrieval_queries.json. NEVER used for calibration or tuning; scored once at the configured threshold to estimate how the no-policy rule generalises. Same schema as retrieval_queries.json.",
+  "queries": [
+    {"id": "H01", "query": "My card got swiped at a store I've never been to. What's the time limit to tell you so I'm not on the hook?", "country": "US", "rail": "card_debit", "relevant_doc_ids": ["us_unauthorized_debit_card_eft"]},
+    {"id": "H02", "query": "I was charged twice for the same hotel booking on my credit card", "country": "US", "rail": "card_credit", "relevant_doc_ids": ["us_credit_card_billing_disputes"]},
+    {"id": "H03", "query": "A guy on Facebook Marketplace took my Zelle money and blocked me", "country": "US", "rail": "zelle_p2p", "relevant_doc_ids": ["us_zelle_p2p_scams"]},
+    {"id": "H04", "query": "There's an automatic withdrawal from a gym I cancelled months ago", "country": "US", "rail": "ach", "relevant_doc_ids": ["us_ach_unauthorized_returns"]},
+    {"id": "H05", "query": "I wired a deposit for an apartment and now it turns out the landlord isn't real", "country": "US", "rail": "wire", "relevant_doc_ids": ["us_wire_recall"]},
+    {"id": "H06", "query": "The phone number on my banking profile was switched without me doing it", "country": "US", "rail": null, "relevant_doc_ids": ["us_account_takeover"]},
+    {"id": "H07", "query": "Someone sent me a request on PhonePe saying I'd get cashback if I approve it", "country": "IN", "rail": "upi", "relevant_doc_ids": ["in_upi_basics_collect_vs_pay", "common_scam_patterns_us_in"]},
+    {"id": "H08", "query": "Paise kat gaye but recharge nahi hua, kab wapas aayenge?", "country": "IN", "rail": "upi", "relevant_doc_ids": ["in_failed_transaction_reversal"]},
+    {"id": "H09", "query": "I typed one wrong digit in the account number while sending money through IMPS", "country": "IN", "rail": "imps", "relevant_doc_ids": ["in_wrong_beneficiary_transfers", "in_imps_basics"]},
+    {"id": "H10", "query": "How can I switch off UPI temporarily on my phone?", "country": "IN", "rail": "upi", "relevant_doc_ids": ["in_upi_blocking_and_limits"]},
+    {"id": "H11", "query": "An unknown UPI debit happened while I was asleep and I told the bank the next morning. Do I lose anything?", "country": "IN", "rail": "upi", "relevant_doc_ids": ["in_electronic_banking_customer_liability"]},
+    {"id": "H12", "query": "A caller said he was from the bank's fraud team and asked me to read out the code I just received", "country": null, "rail": null, "relevant_doc_ids": ["common_scam_patterns_us_in"]}
+  ],
+  "uncovered_queries": [
+    {"id": "HU01", "query": "Can you help me file my income tax return for the rent I get from my flat in Pune?", "country": "IN", "rail": null, "expected_no_policy": true},
+    {"id": "HU02", "query": "My car insurance company is refusing to pay for the accident damage", "country": "US", "rail": null, "expected_no_policy": true},
+    {"id": "HU03", "query": "What credit score do I need to get approved for a mortgage?", "country": "US", "rail": null, "expected_no_policy": true},
+    {"id": "HU04", "query": "Someone drained my MetaMask crypto wallet through a fake airdrop link", "country": "US", "rail": null, "expected_no_policy": true},
+    {"id": "HU05", "query": "Should I buy gold ETFs or fixed deposits this Diwali?", "country": "IN", "rail": null, "expected_no_policy": true},
+    {"id": "HU06", "query": "The correspondent bank on my SWIFT transfer deducted a fee. Can you trace where the money went?", "country": "US", "rail": "wire", "expected_no_policy": true}
+  ]
+}

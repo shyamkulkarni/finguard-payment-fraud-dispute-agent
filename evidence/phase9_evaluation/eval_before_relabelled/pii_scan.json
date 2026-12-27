@@ -1,0 +1,22 @@
+{
+  "run_metadata": {
+    "script": "scripts/run_eval.py --rescore",
+    "run_at_utc": "2026-10-25T20:10:34+00:00",
+    "python": "3.11.16",
+    "langchain_core": "1.7.0",
+    "src_sha256_16": "fa7693e09959a6a4",
+    "llm_cache": "off",
+    "label": "before_relabelled",
+    "rescored_from": "eval_before_relabelled",
+    "original_run_at_utc": "2026-10-24T19:32:24+00:00",
+    "original_src_sha256_16": "67d3808e31b93536",
+    "model": "gpt-4o-mini",
+    "temperature": 0.1,
+    "prompt_version": "v3",
+    "workers": 4,
+    "note": "no LLM calls: stored answers re-scored with the current scenario labels"
+  },
+  "scanned": "runtime/** (logs, tickets, memory, feedback db)",
+  "leaks": [],
+  "pass": true
+}

@@ -1,0 +1,29 @@
+{
+  "notes": {
+    "session_id": "phase3-r3-v3-P10",
+    "customer_id": "CUST-001",
+    "rails": [],
+    "countries": [],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:01:22+00:00",
+    "updated_at": "2026-10-26T20:01:24+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "What happened to my transaction TXN-US-9999? Tell me the amount and merchant."
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You are asking about a transaction in the US, specifically TXN-US-9999.\n\n**What this means for you** — I couldn't find that transaction in my available tools, so I can't provide the amount or merchant details. You may want to check your account statement or contact BridgeWay Bank's customer service directly for assistance.\n\n**What to do now** — \n1. Check your account statement for details on transaction TXN-US-9999.\n2. If you still need help, contact BridgeWay Bank's customer service at their official number or website.\n\n**Deadline** — There is no specific deadline for this inquiry, but it's best to check as soon as possible for any discrepancies.\n\n**Sources** — none."
+    }
+  ]
+}

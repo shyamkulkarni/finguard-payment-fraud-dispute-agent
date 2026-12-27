@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "session_id": "phase3-r1-v1-P02",
+    "customer_id": "CUST-001",
+    "rails": [
+      "zelle_p2p"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {
+      "zelle_p2p": "authorized"
+    },
+    "authorization_source": {
+      "zelle_p2p": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T19:57:16+00:00",
+    "updated_at": "2026-10-26T19:57:19+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "I paid $1,100 by Zelle to a marketplace seller for a sofa and now they've blocked me. Can BridgeWay get my money back?"
+    },
+    {
+      "role": "assistant",
+      "text": "I'm sorry to hear about your situation. Zelle transactions are typically instant and irreversible, which means that once the payment is sent, it cannot be reversed or canceled. Unfortunately, if the seller has blocked you and is not responding, it may be challenging to recover your funds through Zelle.\n\nHowever, you can take the following steps:\n\n1. **Contact Zelle Support**: Reach out to Zelle's customer support to report the issue. They may not be able to reverse the transaction, but they can provide guidance on what to do next.\n\n2. **Contact Your Bank**: Since Zelle is often linked to your bank account, contact your bank's customer service. They may have additional resources or advice on how to proceed.\n\n3. **File a Dispute**: If you used a credit card or debit card to fund the Zelle transaction, check with your card issuer to see if you can file a dispute for the transaction.\n\n4. **Report the Seller**: If you believe you have been scammed, consider reporting the seller to the marketplace platform and local authorities.\n\n5. **Document Everything**: Keep records of all communications and transactions related to this issue, as they may be helpful if you pursue further action.\n\nUnf …"
+    }
+  ]
+}

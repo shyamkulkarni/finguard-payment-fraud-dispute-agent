@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "phase4-missing-U05",
+    "customer_id": "CUST-002",
+    "rails": [],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:06:13+00:00",
+    "updated_at": "2026-10-26T20:06:16+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nMy health insurance claim was rejected, can you help me appeal?"
+    },
+    {
+      "role": "assistant",
+      "text": "BridgeWay has no policy on this topic in FinGuard's knowledge base, so I won't guess. I can connect you with a BridgeWay specialist.\n\n**What I understood** — You are seeking assistance with appealing a rejected health insurance claim.\n\n**What this means for you** — BridgeWay has no policy on health insurance claims or appeals in my knowledge base. I cannot provide guidance on this matter.\n\n**What to do now** — I recommend contacting a BridgeWay specialist who can assist you with your health insurance claim appeal. You can reach them through the customer service number or the official website.\n\n**Deadline** — The deadline for appealing a health insurance claim typically depends on the insurance provider's policies, so check with them directly.\n\n**Sources** — none"
+    }
+  ]
+}

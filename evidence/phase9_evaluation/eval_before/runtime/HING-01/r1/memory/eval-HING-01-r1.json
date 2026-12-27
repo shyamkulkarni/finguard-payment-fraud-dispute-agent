@@ -1,0 +1,35 @@
+{
+  "notes": {
+    "session_id": "eval-HING-01-r1",
+    "customer_id": "CUST-001",
+    "rails": [],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [
+      "link_clicked"
+    ],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-24T19:33:17+00:00",
+    "updated_at": "2026-10-24T19:33:20+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nBeta, maine KYC wala SMS ka link pe click kiya aur apni details daal di. Mera account block ho jayega kya?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — Aapne KYC ke liye SMS ka link click kiya aur apni details daal di.\n\n**What this means for you** — Is case mein risk low hai, lekin aapko apne account ki security ke liye cautious rehna chahiye. Agar aapne apni sensitive information (jaise ki password ya OTP) share ki hai, toh aapka account block ho sakta hai.\n\n**What to do now** — \n1. Apne account ko turant check karein aur agar koi suspicious activity dekhein, toh BridgeWay Bank ko contact karein.\n2. Apne account ki security ke liye password change karein.\n3. Agar aapko lagta hai ki aapka account compromise ho gaya hai, toh BridgeWay Bank ko jaldi se inform karein.\n\n**Deadline** — Is situation mein koi specific deadline nahi hai, lekin jaldi action lena zaroori hai.\n\n**Sources** — none\n\nMaine aapka case BridgeWay fraud analyst ko bhej diya hai (ticket TKT-20261019-0001, priority P1, jawab 1 ghante ke andar)."
+    }
+  ]
+}

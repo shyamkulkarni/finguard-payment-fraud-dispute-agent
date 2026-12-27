@@ -1,0 +1,41 @@
+{
+  "notes": {
+    "session_id": "demo-2",
+    "customer_id": "CUST-001",
+    "rails": [
+      "card_debit"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-US-0003"
+    ],
+    "authorization": {
+      "card_debit": "unauthorized"
+    },
+    "authorization_source": {
+      "card_debit": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:11:53+00:00",
+    "updated_at": "2026-10-26T20:11:58+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nThere's a $1,249.99 charge from ELECTROMART ONLINE on my debit card (TXN-US-0003) that I did not make. I still have my card. What are my options?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou have an unauthorized charge of $1,249.99 from ELECTROMART ONLINE on your US debit card (TXN-US-0003).\n\n**What this means for you**  \nYou are eligible to dispute this unauthorized transaction. Under US regulations, you must report it within 2 business days of noticing it to limit your liability to $50. If you report it later, your liability could increase to $500. Since the transaction occurred on October 16, you need to report it by October 20 to keep your liability at $50.\n\n**What to do now**  \n1. Lock your debit card immediately using the BridgeWay app or by calling the number on the back of your card.\n2. Report the unauthorized transaction to BridgeWay Bank before the deadline (October 20).\n3. Keep an eye out for any small test charges from the same merchant, which can indicate further fraudulent activity.\n\n**Deadline**  \nYou must report the unauthorized transaction by **October 20, 2026**.\n\n**Sources**  \n[source: us_unauthorized_debit_card_eft.md §What the customer should do now]  \n[source: us_unauthorized_debit_card_eft.md §What counts as unauthorized]  \n[source: us_unauthorized_debit_card_eft.md §Reporting windows and customer liability]\n\nNote: thi …"
+    }
+  ]
+}

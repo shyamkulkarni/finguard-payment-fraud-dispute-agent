@@ -1,0 +1,41 @@
+{
+  "notes": {
+    "session_id": "eval-IN-05-r2",
+    "customer_id": "CUST-002",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [
+      "TXN-IN-0104"
+    ],
+    "authorization": {
+      "upi": "unauthorized"
+    },
+    "authorization_source": {
+      "upi": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:14:55+00:00",
+    "updated_at": "2026-10-26T20:15:01+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\n₹8,200 went from my account by UPI on Oct 16 to a merchant I don't know. I never shared my PIN or OTP with anyone."
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou reported an unauthorized UPI transaction of ₹8,200 on October 16 to a merchant you don't recognize.\n\n**What this means for you**  \nSince you did not authorize this transaction and did not share your PIN or OTP, you are eligible for zero liability. You must report this to BridgeWay within 3 working days (by October 21) to keep your liability at ₹0. \n\n**What to do now**  \n1. Report this unauthorized transaction to BridgeWay Bank before the deadline (October 21).\n2. Consider blocking your UPI service if you suspect your account may be compromised.\n3. Keep an eye on your account for any further unauthorized transactions.\n\n**Deadline**  \nYou must report this by October 21, 2026, to maintain zero liability.\n\n**Sources**  \n[source: in_electronic_banking_customer_liability.md §Zero liability: report within 3 working days]  \n[source: in_upi_basics_collect_vs_pay.md §If a collect request was approved by mistake]  \n[source: in_upi_basics_collect_vs_pay.md §Common UPI collect-request scams]  \n[source: in_upi_basics_collect_vs_pay.md §Elderly and first-time UPI users]  \n[source: in_upi_blocking_and_limits.md §After blocking]\n\nNote: this deadline assumes you noticed t …"
+    }
+  ]
+}

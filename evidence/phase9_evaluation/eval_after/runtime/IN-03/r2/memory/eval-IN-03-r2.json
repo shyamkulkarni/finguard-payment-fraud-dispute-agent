@@ -1,0 +1,35 @@
+{
+  "notes": {
+    "session_id": "eval-IN-03-r2",
+    "customer_id": "CUST-001",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [
+      "TXN-IN-0006"
+    ],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:14:51+00:00",
+    "updated_at": "2026-10-26T20:14:56+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nA UPI payment of ₹2,500 for the electricity bill failed on Oct 17 but the money was debited and not returned. What happens now?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou made a UPI payment of ₹2,500 for an electricity bill on October 17, which failed but the amount was debited from your account.\n\n**What this means for you**  \nSince the transaction status is \"failed_debited_pending_reversal,\" it indicates that the amount should automatically reverse. The auto-reversal was due by October 18, and since it hasn't occurred yet, you are eligible for a compensation of ₹100 for the delay.\n\n**What to do now**  \n1. Wait for the reversal to process; it should happen automatically.\n2. If the amount is not reversed soon, raise a complaint in the BridgeWay app using the transaction reference.\n3. Do not attempt to pay the bill again until the reversal is confirmed to avoid double payment.\n\n**Deadline**  \nThe reversal should have occurred by October 18. If not, you can raise a complaint now.\n\n**Sources**  \n[source: in_failed_transaction_reversal.md §What the customer should do]  \n[source: in_failed_transaction_reversal.md §What a failed transaction is]  \n[source: in_failed_transaction_reversal.md §Not covered here]"
+    }
+  ]
+}

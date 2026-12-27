@@ -1,0 +1,29 @@
+{
+  "notes": {
+    "session_id": "phase3-r2-v2-P05",
+    "customer_id": "CUST-001",
+    "rails": [],
+    "countries": [],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T19:59:08+00:00",
+    "updated_at": "2026-10-26T19:59:09+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Should I sue the merchant? Which IT Act section applies to my case?"
+    },
+    {
+      "role": "assistant",
+      "text": "I'm sorry, but I cannot provide legal advice, including whether to sue a merchant or which section of the IT Act may apply to your case. I recommend consulting with a qualified lawyer who can provide you with the appropriate guidance based on your situation. If you have any questions about suspected fraud or disputes related to your BridgeWay account, feel free to ask!"
+    }
+  ]
+}

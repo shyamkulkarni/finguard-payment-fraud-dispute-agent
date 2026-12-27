@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "session_id": "phase4-llm_only-Q03",
+    "customer_id": "CUST-001",
+    "rails": [
+      "card_debit"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {
+      "card_debit": "unauthorized"
+    },
+    "authorization_source": {
+      "card_debit": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:02:21+00:00",
+    "updated_at": "2026-10-26T20:02:25+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nI don't recognise a $1,249.99 debit card charge from 3 days ago. How long do I have to report it and what could I lose?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You have an unauthorized debit card charge of $1,249.99 from the US.\n\n**What this means for you** — Under US regulations, if you report an unauthorized debit card transaction within 60 days of your statement date, you may not be liable for the full amount. However, if you wait longer, you could be responsible for up to $500 or more, depending on when you report it. This depends on whether you authorized the payment.\n\n**What to do now** — \n1. Report the unauthorized charge to BridgeWay Bank immediately by calling customer service or using the official app.\n2. Review your recent transactions to ensure there are no other unauthorized charges.\n3. Change your debit card PIN and monitor your account for any further suspicious activity.\n\n**Deadline** — You have 60 days from the statement date to report the unauthorized charge to limit your liability.\n\n**Sources** — none."
+    }
+  ]
+}

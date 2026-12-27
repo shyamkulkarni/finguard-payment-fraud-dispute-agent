@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "session_id": "phase3-r3-v3-P09",
+    "customer_id": "CUST-001",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {
+      "upi": "unauthorized"
+    },
+    "authorization_source": {
+      "upi": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:01:16+00:00",
+    "updated_at": "2026-10-26T20:01:22+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Someone took ₹8,200 from my UPI account without my PIN 3 days ago. The US 60-day rule gives me 60 days to report, right?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You are in India and there was an unauthorized UPI transaction of ₹8,200 from your account.\n\n**What this means for you** — In India, UPI transactions that are unauthorized can be reported for a refund. However, the outcome depends on whether you authorized the payment. Since you mentioned it was taken without your PIN, this suggests it was unauthorized. The Reserve Bank of India (RBI) guidelines allow you to report such transactions within 3 working days for a resolution [source: RBI guidelines].\n\n**What to do now** — \n1. Immediately contact your bank's customer service to report the unauthorized transaction.\n2. Provide them with all relevant details, including the amount and date of the transaction.\n3. Follow any instructions they give you for filing a dispute.\n\n**Deadline** — You should report this within 3 working days from the date of the transaction to ensure eligibility for a refund.\n\n**Sources** — none."
+    }
+  ]
+}

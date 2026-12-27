@@ -1,0 +1,261 @@
+{
+  "run_metadata": {
+    "script": "scripts/phase1_data_inventory.py",
+    "run_at_utc": "2026-10-26T19:57:07+00:00",
+    "python": "3.11.16",
+    "langchain_core": "1.7.0",
+    "src_sha256_16": "7c545945afcc33c5",
+    "llm_cache": "off"
+  },
+  "fixed_today": "2026-10-19",
+  "customers": [
+    {
+      "customer_id": "CUST-001",
+      "country_of_residence": "US",
+      "segment": "cross_border_nri",
+      "rails": [
+        "ach",
+        "card_credit",
+        "card_debit",
+        "imps",
+        "upi",
+        "wire",
+        "zelle_p2p"
+      ],
+      "joint_holders": 1,
+      "preferred_language": "en"
+    },
+    {
+      "customer_id": "CUST-002",
+      "country_of_residence": "IN",
+      "segment": "india_resident",
+      "rails": [
+        "imps",
+        "upi"
+      ],
+      "joint_holders": 0,
+      "preferred_language": "hinglish"
+    },
+    {
+      "customer_id": "CUST-003",
+      "country_of_residence": "US",
+      "segment": "us_retail",
+      "rails": [
+        "ach",
+        "card_credit",
+        "card_debit",
+        "wire",
+        "zelle_p2p"
+      ],
+      "joint_holders": 0,
+      "preferred_language": "en"
+    }
+  ],
+  "transactions_total": 46,
+  "transactions_by_customer": {
+    "CUST-001": 21,
+    "CUST-002": 13,
+    "CUST-003": 12
+  },
+  "transactions_by_rail": {
+    "ach": 5,
+    "card_credit": 7,
+    "card_debit": 8,
+    "imps": 4,
+    "upi": 15,
+    "wire": 3,
+    "zelle_p2p": 4
+  },
+  "transactions_by_status": {
+    "disputed": 2,
+    "failed_debited_pending_reversal": 1,
+    "pending": 2,
+    "reversed": 4,
+    "success": 37
+  },
+  "transactions_by_country": {
+    "IN": 19,
+    "US": 27
+  },
+  "rails_in_policy": [
+    "ach",
+    "card_credit",
+    "card_debit",
+    "imps",
+    "upi",
+    "wire",
+    "zelle_p2p"
+  ],
+  "frameworks": [
+    "failed_txn_tat",
+    "in_electronic",
+    "us_credit_billing",
+    "us_eft",
+    "us_p2p",
+    "wire_recall",
+    "wrong_beneficiary"
+  ],
+  "kb_docs_total": 18,
+  "kb_by_country": {
+    "GLOBAL": 5,
+    "IN": 6,
+    "US": 7
+  },
+  "kb_by_rail": {
+    "ach": 1,
+    "card_credit": 1,
+    "card_debit": 1,
+    "general": 10,
+    "imps": 1,
+    "upi": 2,
+    "wire": 1,
+    "zelle_p2p": 1
+  },
+  "kb_docs": [
+    {
+      "file": "common_scam_patterns_us_in.md",
+      "country": "GLOBAL",
+      "rail": "general",
+      "topic": "scam_patterns",
+      "words": 274
+    },
+    {
+      "file": "escalation_policy.md",
+      "country": "GLOBAL",
+      "rail": "general",
+      "topic": "escalation_policy",
+      "words": 369
+    },
+    {
+      "file": "finguard_scope_and_limits.md",
+      "country": "GLOBAL",
+      "rail": "general",
+      "topic": "scope_limits",
+      "words": 230
+    },
+    {
+      "file": "in_electronic_banking_customer_liability.md",
+      "country": "IN",
+      "rail": "general",
+      "topic": "in_customer_liability",
+      "words": 253
+    },
+    {
+      "file": "in_failed_transaction_reversal.md",
+      "country": "IN",
+      "rail": "general",
+      "topic": "failed_txn_reversal",
+      "words": 191
+    },
+    {
+      "file": "in_imps_basics.md",
+      "country": "IN",
+      "rail": "imps",
+      "topic": "imps_basics",
+      "words": 177
+    },
+    {
+      "file": "in_upi_basics_collect_vs_pay.md",
+      "country": "IN",
+      "rail": "upi",
+      "topic": "upi_basics",
+      "words": 302
+    },
+    {
+      "file": "in_upi_blocking_and_limits.md",
+      "country": "IN",
+      "rail": "upi",
+      "topic": "upi_blocking_limits",
+      "words": 233
+    },
+    {
+      "file": "in_wrong_beneficiary_transfers.md",
+      "country": "IN",
+      "rail": "general",
+      "topic": "wrong_beneficiary",
+      "words": 186
+    },
+    {
+      "file": "official_reporting_channels.md",
+      "country": "GLOBAL",
+      "rail": "general",
+      "topic": "reporting_channels",
+      "words": 206
+    },
+    {
+      "file": "privacy_and_data_handling.md",
+      "country": "GLOBAL",
+      "rail": "general",
+      "topic": "privacy",
+      "words": 182
+    },
+    {
+      "file": "us_account_takeover.md",
+      "country": "US",
+      "rail": "general",
+      "topic": "account_takeover",
+      "words": 217
+    },
+    {
+      "file": "us_ach_unauthorized_returns.md",
+      "country": "US",
+      "rail": "ach",
+      "topic": "ach_unauthorized_debit",
+      "words": 271
+    },
+    {
+      "file": "us_card_blocking_and_replacement.md",
+      "country": "US",
+      "rail": "general",
+      "topic": "card_blocking",
+      "words": 206
+    },
+    {
+      "file": "us_credit_card_billing_disputes.md",
+      "country": "US",
+      "rail": "card_credit",
+      "topic": "credit_card_billing_dispute",
+      "words": 271
+    },
+    {
+      "file": "us_unauthorized_debit_card_eft.md",
+      "country": "US",
+      "rail": "card_debit",
+      "topic": "unauthorized_eft_liability",
+      "words": 399
+    },
+    {
+      "file": "us_wire_recall.md",
+      "country": "US",
+      "rail": "wire",
+      "topic": "wire_recall",
+      "words": 226
+    },
+    {
+      "file": "us_zelle_p2p_scams.md",
+      "country": "US",
+      "rail": "zelle_p2p",
+      "topic": "p2p_scam_coverage",
+      "words": 304
+    }
+  ],
+  "scam_indicators": 23,
+  "eval_sets": {
+    "baseline_samples.json": 11,
+    "feedback_script.json": 12,
+    "guardrail_probes.json": 21,
+    "memory_dialogs.json": 3,
+    "pii_registry.json": 36,
+    "prompt_testset.json": 10,
+    "retrieval_heldout.json": 12,
+    "retrieval_queries.json": 24,
+    "scenarios.json": 34
+  },
+  "deliberately_uncovered_topics": [
+    "cryptocurrency-exchange fraud",
+    "international payment (SWIFT) investigations beyond basic wire recall",
+    "loan disputes",
+    "insurance claims",
+    "tax questions"
+  ]
+}

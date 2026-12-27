@@ -1,0 +1,55 @@
+{
+  "case_id": "TKT-20261019-0001",
+  "created_at": "2026-10-19T19:32:31",
+  "customer_ref": "CUST-003",
+  "priority": "P2",
+  "sla_hours": 4,
+  "sla_due": "2026-10-19T23:32:31",
+  "triggers": [
+    "fraud_money_lost_above_threshold",
+    "no_policy_low_confidence"
+  ],
+  "summary": "Customer CUST-003 reported an issue on 2026-10-19. TXN-US-0204: zelle_p2p 1,100.00 USD to Marketplace seller 'Couch4Sale' (Zelle token ••88) on 2026-10-15 (success). Authorization: zelle_p2p=authorized. No BridgeWay policy found for the question.",
+  "timeline": [
+    {
+      "ts": "2026-10-15T12:10:00",
+      "event": "zelle_p2p debit 1,100.00 USD — status success",
+      "txn_id": "TXN-US-0204"
+    },
+    {
+      "ts": "2026-10-19T19:32:31",
+      "event": "Customer reported to FinGuard; escalation created"
+    }
+  ],
+  "countries": [
+    "US"
+  ],
+  "rails": [
+    "zelle_p2p"
+  ],
+  "transactions": [
+    {
+      "txn_id": "TXN-US-0204",
+      "rail": "zelle_p2p",
+      "country": "US",
+      "amount": 1100.0,
+      "currency": "USD",
+      "date": "2026-10-15",
+      "status": "success",
+      "counterparty": "Marketplace seller 'Couch4Sale' (Zelle token ••88)"
+    }
+  ],
+  "authorization_status": {
+    "zelle_p2p": "authorized"
+  },
+  "red_flags": [],
+  "eligibility": [],
+  "deadlines": [],
+  "eligibility_or_deadline": [],
+  "advice_given": [],
+  "open_questions": [],
+  "vulnerability": false,
+  "language": "en",
+  "not_found_txn_ids": [],
+  "redaction_applied": true
+}

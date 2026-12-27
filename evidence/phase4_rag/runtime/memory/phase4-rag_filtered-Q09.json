@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "phase4-rag_filtered-Q09",
+    "customer_id": "CUST-002",
+    "rails": [],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:04:16+00:00",
+    "updated_at": "2026-10-26T20:04:20+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nWhat is the most I could lose if an unauthorised payment is reported 5 days late?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You are asking about the potential loss for an unauthorised payment reported 5 days late in India.\n\n**What this means for you** — If you report an unauthorised transaction between 4 and 7 working days after receiving the alert, your liability is limited to ₹10,000 for NRO/NRE accounts. This means you could lose a maximum of ₹10,000 if the payment was unauthorised and reported late.\n\n**What to do now** — \n1. Ensure you report any unauthorised transactions as soon as possible to limit your liability.\n2. If you suspect any unauthorised transactions, contact BridgeWay Bank customer service immediately.\n\n**Deadline** — You should report any unauthorised transactions within 7 working days to limit your liability.\n\n**Sources** — [source: in_electronic_banking_customer_liability.md §Limited liability]"
+    }
+  ]
+}

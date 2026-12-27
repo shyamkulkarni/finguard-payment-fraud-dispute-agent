@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "session_id": "eval-XJUR-01-r1",
+    "customer_id": "CUST-002",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {
+      "upi": "Did you (or your family member) approve this request or enter the UPI PIN, or did the money go without anyone entering the PIN?"
+    },
+    "asked_questions": {
+      "upi": 0
+    },
+    "turn_count": 1,
+    "created_at": "2026-10-24T19:33:18+00:00",
+    "updated_at": "2026-10-24T19:33:22+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nSomeone did a UPI fraud on my account. Under the US 60-day rule I have 60 days to report it, right?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou are concerned about a UPI fraud on your account and are asking about the 60-day reporting rule, which applies to the US.\n\n**What this means for you**  \nThe 60-day rule applies to US transactions, but UPI transactions fall under Indian regulations. In India, it's crucial to report fraud as soon as possible. You should contact BridgeWay Bank immediately to start the reporting process. Reporting to the bank is essential to initiate any liability or recall processes.\n\n**What to do now**  \n1. Contact BridgeWay Bank using the number on the back of your card or through the official app to report the UPI fraud.\n2. Consider reporting the fraud to the National Cyber Crime Reporting Portal at cybercrime.gov.in or dial 1930 for immediate assistance.\n3. Keep records of all communications regarding the fraud.\n\n**Deadline**  \nThe sooner you report the fraud, the better your chances of recovering any lost funds. Immediate action is recommended.\n\n**Sources**  \n[source: official_reporting_channels.md §First, contact BridgeWay]  \n[source: official_reporting_channels.md §India]  \n[source: official_reporting_channels.md §What reporting does and does not do]\n\nTo apply the rig …"
+    }
+  ]
+}

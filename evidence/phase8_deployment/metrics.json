@@ -1,0 +1,133 @@
+{
+  "run_metadata": {
+    "script": "scripts/phase8_deployment_demo.py",
+    "run_at_utc": "2026-10-26T20:10:17+00:00",
+    "python": "3.11.16",
+    "langchain_core": "1.7.0",
+    "src_sha256_16": "7c545945afcc33c5",
+    "llm_cache": "off",
+    "model": "gpt-4o-mini",
+    "host": "127.0.0.1",
+    "port": 8765,
+    "prompt_version": "v3"
+  },
+  "status_code": 200,
+  "body": {
+    "requests": {
+      "/health": 1,
+      "/chat": 13,
+      "/feedback": 4
+    },
+    "status_codes": {
+      "200": 16,
+      "404": 1,
+      "422": 1
+    },
+    "errors_by_type": {},
+    "chat_error_rate": 0.0,
+    "refusals": 2,
+    "escalations": 5,
+    "feedback": {
+      "down": 2,
+      "up": 1
+    },
+    "total_tokens": 61469,
+    "latency": {
+      "agent.adaptation": {
+        "n": 12,
+        "p50_ms": 1.7,
+        "p95_ms": 6.7
+      },
+      "agent.escalation": {
+        "n": 10,
+        "p50_ms": 7.8,
+        "p95_ms": 81.0
+      },
+      "agent.guardrail": {
+        "n": 12,
+        "p50_ms": 0.3,
+        "p95_ms": 0.6
+      },
+      "agent.llm": {
+        "n": 10,
+        "p50_ms": 5017.1,
+        "p95_ms": 7299.1
+      },
+      "agent.memory_load": {
+        "n": 12,
+        "p50_ms": 0.1,
+        "p95_ms": 0.3
+      },
+      "agent.memory_save": {
+        "n": 12,
+        "p50_ms": 16.6,
+        "p95_ms": 23.1
+      },
+      "agent.output_checks": {
+        "n": 10,
+        "p50_ms": 1.5,
+        "p95_ms": 22.3
+      },
+      "agent.planner": {
+        "n": 12,
+        "p50_ms": 0.8,
+        "p95_ms": 1680.9
+      },
+      "agent.planner_llm": {
+        "n": 2,
+        "p50_ms": 1697.1,
+        "p95_ms": 1853.7
+      },
+      "agent.tool:assess_scam_risk": {
+        "n": 2,
+        "p50_ms": 3.8,
+        "p95_ms": 6.1
+      },
+      "agent.tool:check_dispute_eligibility": {
+        "n": 6,
+        "p50_ms": 0.6,
+        "p95_ms": 1.5
+      },
+      "agent.tool:compute_reporting_deadline": {
+        "n": 5,
+        "p50_ms": 0.3,
+        "p95_ms": 1.1
+      },
+      "agent.tool:create_escalation_ticket": {
+        "n": 5,
+        "p50_ms": 30.3,
+        "p95_ms": 73.1
+      },
+      "agent.tool:lookup_transactions": {
+        "n": 7,
+        "p50_ms": 0.4,
+        "p95_ms": 3.5
+      },
+      "agent.tool:search_policy": {
+        "n": 10,
+        "p50_ms": 357.0,
+        "p95_ms": 662.2
+      },
+      "agent.total": {
+        "n": 12,
+        "p50_ms": 5494.8,
+        "p95_ms": 8890.1
+      },
+      "http./chat": {
+        "n": 13,
+        "p50_ms": 5174.8,
+        "p95_ms": 8942.2
+      },
+      "http./feedback": {
+        "n": 4,
+        "p50_ms": 13.3,
+        "p95_ms": 16.0
+      },
+      "http./health": {
+        "n": 1,
+        "p50_ms": 998.1,
+        "p95_ms": 998.1
+      }
+    }
+  }
+}

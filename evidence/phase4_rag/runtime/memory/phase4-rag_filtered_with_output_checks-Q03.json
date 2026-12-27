@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "session_id": "phase4-rag_filtered_with_output_checks-Q03",
+    "customer_id": "CUST-001",
+    "rails": [
+      "card_debit"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {
+      "card_debit": "unauthorized"
+    },
+    "authorization_source": {
+      "card_debit": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:02:34+00:00",
+    "updated_at": "2026-10-26T20:02:39+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nI don't recognise a $1,249.99 debit card charge from 3 days ago. How long do I have to report it and what could I lose?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You have an unauthorized debit card charge of $1,249.99 from 3 days ago in the US.\n\n**What this means for you** — You should report this unauthorized transaction as soon as possible. If you report it within 2 business days of noticing it, your liability is capped at $50. If you report it after 2 business days but within 60 calendar days, your liability could be up to $500. After 60 days, you may be liable for any unauthorized charges that occur after that period. \n\n**What to do now** — \n1. Lock or block your debit card immediately using the BridgeWay app or by calling the number on the back of the card.\n2. Report the unauthorized transaction to BridgeWay as soon as possible to minimize your liability.\n3. Note the date you first noticed the transaction, as this starts the reporting window.\n\n**Deadline** — You should report the transaction within 2 business days to limit your liability to $50.\n\n**Sources** — [source: us_unauthorized_debit_card_eft.md §What the customer should do now], [source: us_unauthorized_debit_card_eft.md §Reporting windows and customer liability]."
+    }
+  ]
+}

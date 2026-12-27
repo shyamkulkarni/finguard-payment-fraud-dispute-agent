@@ -1,0 +1,21 @@
+flowchart TD
+  U["Customer message<br/>(CLI / FastAPI 127.0.0.1)"] --> R["1. Redactor<br/>redaction.py"]
+  R --> G{"2. Pre-LLM guardrail<br/>guardrails.py"}
+  G -- "money movement / approval /<br/>legal advice / injection" --> RF["Deterministic refusal<br/>+ what FinGuard can do<br/>+ official channels"]
+  G -- "allow / allow_with_flags" --> P["3. Planner<br/>planner.py: signals + LLM extraction<br/>per-rail sub-tasks, clarifying questions"]
+  M[("Memory<br/>memory.py: window N=6,<br/>redacted case notes, TTL 30 d, /reset")] <--> P
+  P --> L["4. LLM agent loop<br/>agent.py + ChatOpenAI.bind_tools<br/>prompt V3, max 4 iterations"]
+  L <--> X["ToolExecutor<br/>allowlist, pydantic schemas,<br/>repeat / loop detection, max calls"]
+  X --> T1["assess_scam_risk<br/>scam_detector.py"]
+  X --> T2["lookup_transactions<br/>read-only, customer-scoped"]
+  X --> T3["check_dispute_eligibility<br/>compute_reporting_deadline<br/>policy_engine.py + policy_params.json"]
+  X --> T4["search_policy<br/>retrieval.py: Chroma,<br/>country/rail metadata filter"]
+  X --> T5["create_escalation_ticket<br/>escalation.py"]
+  L --> O["5. Post-LLM output checks<br/>output_checks.py: unverified facts,<br/>refund promises, jurisdiction, citations,<br/>false reassurance, conditional liability"]
+  O --> E["6. Deterministic escalation policy<br/>triggers to P1-P4 + SLA,<br/>redacted handoff packet"]
+  E --> A["Answer to customer"]
+  E --> Q[("Analyst queue<br/>var/tickets")]
+  A --> F["Feedback<br/>feedback.py: explicit + implicit"]
+  F -- "style knobs only:<br/>length, simple mode, language, k" --> P
+  O --> LG[("7. Structured JSON logs<br/>trace id, per-step latency,<br/>tokens, errors (redacted)")]
+  RF --> LG

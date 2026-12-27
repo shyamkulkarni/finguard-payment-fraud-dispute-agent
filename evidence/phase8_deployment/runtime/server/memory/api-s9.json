@@ -1,0 +1,39 @@
+{
+  "notes": {
+    "session_id": "api-s9",
+    "customer_id": "CUST-003",
+    "rails": [
+      "wire"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-US-0201"
+    ],
+    "authorization": {
+      "wire": "authorized"
+    },
+    "authorization_source": {
+      "wire": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:11:07+00:00",
+    "updated_at": "2026-10-26T20:11:12+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nI wired $5,000 this morning to someone I met online who said it was for an investment. Can it be recalled?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou wired $5,000 this morning to someone you met online for an investment. The wire is currently pending.\n\n**What this means for you**  \nSince the wire is still pending, it may be possible to stop it before it is released. However, there is no guarantee that the recall will be successful. Wires are generally final once credited to the beneficiary's account [source: us_wire_recall.md §Wires are final once completed].\n\n**What to do now**  \n1. Call BridgeWay immediately using the number in the official app or on your card to request a recall of the wire.\n2. Provide details about the transaction, including the date, amount, and the beneficiary bank information.\n3. Consider reporting the incident to the FBI Internet Crime Complaint Center at ic3.gov if you suspect fraud.\n\n**Deadline**  \nYou should request the recall within 24 hours of sending the wire, which means you have until 2026-10-20 to act [source: us_wire_recall.md §Best-effort recall].\n\n**Sources**  \n[source: us_wire_recall.md §Wires are final once completed]  \n[source: us_wire_recall.md §Best-effort recall]  \n[source: us_wire_recall.md §Information needed for a recall]  \n[source: us_wire_recall.md §Repo …"
+    }
+  ]
+}

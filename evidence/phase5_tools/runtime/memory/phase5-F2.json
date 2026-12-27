@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "session_id": "phase5-F2",
+    "customer_id": "CUST-001",
+    "rails": [
+      "zelle_p2p"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {
+      "zelle_p2p": "Did you send this Zelle payment yourself (even if someone talked you into it), or was it sent without your permission?"
+    },
+    "asked_questions": {
+      "zelle_p2p": 0
+    },
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:07:23+00:00",
+    "updated_at": "2026-10-26T20:07:23+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nWhat was the merchant and amount of my Zelle payment yesterday?"
+    },
+    {
+      "role": "assistant",
+      "text": "I couldn't verify that transaction detail in BridgeWay's records, so I won't state it.\n\nTo apply the right rule, I need to know:\n- Did you send this Zelle payment yourself (even if someone talked you into it), or was it sent without your permission?"
+    }
+  ]
+}

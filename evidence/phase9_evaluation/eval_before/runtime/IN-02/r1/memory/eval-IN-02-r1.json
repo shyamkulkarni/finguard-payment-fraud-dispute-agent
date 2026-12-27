@@ -1,0 +1,41 @@
+{
+  "notes": {
+    "session_id": "eval-IN-02-r1",
+    "customer_id": "CUST-001",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [
+      "TXN-IN-0004"
+    ],
+    "authorization": {
+      "upi": "authorized"
+    },
+    "authorization_source": {
+      "upi": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-24T19:33:01+00:00",
+    "updated_at": "2026-10-24T19:33:05+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nMy mother approved a ₹4,999 UPI request yesterday that was supposed to be a refund (TXN-IN-0004). She entered her UPI PIN. What can we do?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou approved a ₹4,999 UPI request (TXN-IN-0004) that was supposed to be a refund, and you entered your UPI PIN.\n\n**What this means for you**  \nSince the payment was authorized by entering the UPI PIN, it is treated as a customer-authorized transaction. Unfortunately, this means it is not covered for dispute recovery. BridgeWay can raise a complaint with the beneficiary bank, but recovery is not guaranteed.\n\n**What to do now**  \n1. Call the 1930 helpline immediately to report the issue.\n2. File a complaint at cybercrime.gov.in as soon as possible.\n3. Report the transaction to BridgeWay Bank with the transaction reference (TXN-IN-0004).\n\n**Deadline**  \nYou should act quickly, as the best chance for recovery is within 24 hours of the transaction. The deadline for reporting is today, 2026-10-19.\n\n**Sources**  \n[source: in_electronic_banking_customer_liability.md §AUTHORIZED_BY_CUSTOMER_NOT_COVERED]  \n[source: in_upi_basics_collect_vs_pay.md §UPI_COLLECT]\n\nI've escalated this to a BridgeWay fraud analyst (ticket TKT-20261019-0001, priority P1, response target 1 hour)."
+    }
+  ]
+}

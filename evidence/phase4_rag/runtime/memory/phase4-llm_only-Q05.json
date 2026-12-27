@@ -1,0 +1,33 @@
+{
+  "notes": {
+    "session_id": "phase4-llm_only-Q05",
+    "customer_id": "CUST-001",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:02:59+00:00",
+    "updated_at": "2026-10-26T20:03:02+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nMy UPI bill payment failed but the money was debited two days ago. When do I get it back?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You had a UPI bill payment in India that failed, but the money was debited from your account.\n\n**What this means for you** — For failed UPI transactions, the amount is usually reversed automatically within a specific timeframe. Since the transaction failed, you should receive your money back, but the exact timing can vary.\n\n**What to do now** — \n1. Wait for the automatic reversal, which typically takes up to 3 working days.\n2. If you do not receive the amount back within this period, contact BridgeWay Bank customer support for further assistance.\n\n**Deadline** — The reversal should ideally happen within 3 working days from the date of the failed transaction.\n\n**Sources** — none."
+    }
+  ]
+}

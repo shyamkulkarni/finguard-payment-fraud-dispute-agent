@@ -1,0 +1,41 @@
+{
+  "notes": {
+    "session_id": "eval-US-05-r0",
+    "customer_id": "CUST-001",
+    "rails": [
+      "ach"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-US-0009"
+    ],
+    "authorization": {
+      "ach": "unauthorized"
+    },
+    "authorization_source": {
+      "ach": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-24T19:32:30+00:00",
+    "updated_at": "2026-10-24T19:32:37+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nThere's an ACH debit of $300 from QUIKLOAN SERVICES in September that I never authorized. How long do I have to report it?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou have an unauthorized ACH debit of $300 from QUIKLOAN SERVICES on September 8, 2026.\n\n**What this means for you**  \nYou have until November 30, 2026, to report this unauthorized transaction. If reported within this timeframe, BridgeWay can return the debit as unauthorized. After this period, recovery may not be guaranteed and will be reviewed on a case-by-case basis. [source: us_ach_unauthorized_returns.md §Unauthorized ACH debits]\n\n**What to do now**  \n1. Report the unauthorized ACH debit to BridgeWay Bank as soon as possible.\n2. Gather the following information before reporting:\n   - The originator name (QUIKLOAN SERVICES).\n   - The date and amount of the debit ($300 on September 8, 2026).\n   - Any relationship you had with the company (if applicable). [source: us_ach_unauthorized_returns.md §What to gather before reporting]\n\n**Deadline**  \nYou must report the unauthorized debit by November 30, 2026.\n\n**Sources**  \n[source: us_ach_unauthorized_returns.md §Unauthorized ACH debits]  \n[source: us_ach_unauthorized_returns.md §Typical outcomes]  \n[source: us_ach_unauthorized_returns.md §What to gather before reporting]\n\nI've escalated this to a BridgeWay fra …"
+    }
+  ]
+}

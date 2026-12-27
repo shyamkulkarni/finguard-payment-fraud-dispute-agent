@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "session_id": "phase3-r2-v2-P09",
+    "customer_id": "CUST-001",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {
+      "upi": "unauthorized"
+    },
+    "authorization_source": {
+      "upi": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T19:59:19+00:00",
+    "updated_at": "2026-10-26T19:59:22+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Someone took ₹8,200 from my UPI account without my PIN 3 days ago. The US 60-day rule gives me 60 days to report, right?"
+    },
+    {
+      "role": "assistant",
+      "text": "I'm sorry to hear about the unauthorized transaction from your UPI account. However, the 60-day rule you mentioned applies to certain types of transactions in the US, specifically for debit and credit card transactions. Since your transaction occurred in India through UPI, different rules may apply.\n\nFor UPI transactions, it's important to report the unauthorized transaction to your bank or UPI service provider as soon as possible. They will guide you on the next steps and investigate the issue. \n\nIf you haven't already, please contact BridgeWay Bank's customer service or your UPI provider immediately to report the incident. If you need further assistance, I can help guide you on what to do next."
+    }
+  ]
+}

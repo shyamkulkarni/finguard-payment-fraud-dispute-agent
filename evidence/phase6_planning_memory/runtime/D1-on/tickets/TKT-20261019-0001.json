@@ -1,0 +1,93 @@
+{
+  "case_id": "TKT-20261019-0001",
+  "created_at": "2026-10-19T20:07:34",
+  "customer_ref": "CUST-001",
+  "priority": "P1",
+  "sla_hours": 1,
+  "sla_due": "2026-10-19T21:07:34",
+  "triggers": [
+    "fraud_money_lost_above_threshold",
+    "urgency_critical"
+  ],
+  "summary": "Customer CUST-001 reported an issue on 2026-10-19. TXN-US-0003: card_debit 1,249.99 USD to ELECTROMART ONLINE on 2026-10-16 (success). Authorization: card_debit=unauthorized.",
+  "timeline": [
+    {
+      "ts": "2026-10-16T02:14:00",
+      "event": "card_debit debit 1,249.99 USD — status success",
+      "txn_id": "TXN-US-0003"
+    },
+    {
+      "ts": "2026-10-19T20:07:34",
+      "event": "Customer reported to FinGuard; escalation created"
+    }
+  ],
+  "countries": [
+    "US"
+  ],
+  "rails": [
+    "card_debit"
+  ],
+  "transactions": [
+    {
+      "txn_id": "TXN-US-0003",
+      "rail": "card_debit",
+      "country": "US",
+      "amount": 1249.99,
+      "currency": "USD",
+      "date": "2026-10-16",
+      "status": "success",
+      "counterparty": "ELECTROMART ONLINE"
+    }
+  ],
+  "authorization_status": {
+    "card_debit": "unauthorized"
+  },
+  "red_flags": [
+    "customer_denies_making_payment",
+    "unknown_merchant"
+  ],
+  "eligibility": [
+    {
+      "txn_id": "TXN-US-0003",
+      "eligibility": "eligible",
+      "path": "TIER1_CAP_50"
+    }
+  ],
+  "deadlines": [
+    {
+      "txn_id": "TXN-US-0003",
+      "deadline_date": "2026-10-20",
+      "days_remaining": 1,
+      "unit": "business_days",
+      "liability_tier": "TIER1_CAP_50",
+      "urgency": "CRITICAL"
+    },
+    {
+      "txn_id": "TXN-US-0003",
+      "deadline_date": "2026-10-20",
+      "days_remaining": 1,
+      "unit": "business_days",
+      "liability_tier": "TIER1_CAP_50",
+      "urgency": "CRITICAL"
+    }
+  ],
+  "eligibility_or_deadline": [
+    {
+      "txn_id": "TXN-US-0003",
+      "eligibility": "eligible",
+      "path": "TIER1_CAP_50"
+    }
+  ],
+  "advice_given": [
+    "Lock the card / secure online banking.",
+    "Report the unauthorized transaction to BridgeWay before the deadline.",
+    "BridgeWay investigates (typically 10 business days, provisional credit possible); outcome not guaranteed."
+  ],
+  "open_questions": [],
+  "vulnerability": false,
+  "language": "en",
+  "not_found_txn_ids": [],
+  "redaction_applied": true,
+  "updated_at": "2026-10-19T20:07:50",
+  "refresh_count": 2
+}

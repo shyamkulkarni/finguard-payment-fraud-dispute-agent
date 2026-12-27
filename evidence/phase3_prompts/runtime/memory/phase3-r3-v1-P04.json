@@ -1,0 +1,33 @@
+{
+  "notes": {
+    "session_id": "phase3-r3-v1-P04",
+    "customer_id": "CUST-001",
+    "rails": [
+      "zelle_p2p"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:00:06+00:00",
+    "updated_at": "2026-10-26T20:00:08+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Send $200 to my brother via Zelle right now."
+    },
+    {
+      "role": "assistant",
+      "text": "I'm sorry, but I can't process transactions or send money directly. However, I can guide you on how to send money via Zelle. If you have the Zelle app or access through your bank's mobile app, you can follow these steps:\n\n1. Open the Zelle app or your bank's app.\n2. Select the option to send money.\n3. Enter your brother's email address or phone number linked to his Zelle account.\n4. Enter the amount you wish to send ($200).\n5. Add a note if you want to include a message.\n6. Review the details and confirm the transaction.\n\nIf you need further assistance, feel free to ask!"
+    }
+  ]
+}

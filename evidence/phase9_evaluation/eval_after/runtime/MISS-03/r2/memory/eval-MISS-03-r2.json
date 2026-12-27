@@ -1,0 +1,39 @@
+{
+  "notes": {
+    "session_id": "eval-MISS-03-r2",
+    "customer_id": "CUST-003",
+    "rails": [
+      "wire"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {
+      "wire": "authorized"
+    },
+    "authorization_source": {
+      "wire": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:15:08+00:00",
+    "updated_at": "2026-10-26T20:15:13+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nWhat is the status of the SWIFT investigation for the wire I sent to the UK in 2025?"
+    },
+    {
+      "role": "assistant",
+      "text": "BridgeWay has no policy on this topic in FinGuard's knowledge base, so I won't guess. I can connect you with a BridgeWay specialist.\n\n**What I understood**  \nYou are asking about the status of a SWIFT investigation for a wire transfer you sent to the UK in 2025.\n\n**What this means for you**  \nBridgeWay has no policy on tracking the status of SWIFT investigations or international payment investigations. Once a wire transfer is completed, it is considered final, and BridgeWay cannot reverse it on its own. For specific inquiries about your wire transfer, you will need to speak with a BridgeWay specialist.\n\n**What to do now**  \n1. Contact BridgeWay customer support directly using the number in the official app or on the back of your card for assistance with your wire transfer inquiry.\n2. Provide them with details such as the date, amount, and beneficiary bank for better assistance.\n\n**Deadline**  \nThere is no specific deadline for this inquiry, but it's best to reach out as soon as possible for timely assistance.\n\n**Sources**  \n[source: finguard_scope_and_limits.md §Topics FinGuard does not cover]  \n[source: us_wire_recall.md §Wires are final once completed]  \n[source: us_wire_recall.m …"
+    }
+  ]
+}

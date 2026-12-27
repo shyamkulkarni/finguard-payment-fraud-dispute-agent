@@ -1,0 +1,20 @@
+{
+  "description": "Phase 7 scripted feedback sequence (explicit + implicit signals).",
+  "customer_id": "CUST-001",
+  "session_id": "fb-demo",
+  "probe_question": "Someone used my debit card online for $1,249.99. What should I do?",
+  "steps": [
+    {"type": "ask", "text": "Someone used my debit card online for $1,249.99. What should I do?"},
+    {"type": "explicit", "rating": -1, "reason_tags": ["too_long"], "comment": "Too much text"},
+    {"type": "explicit", "rating": -1, "reason_tags": ["too_long", "too_technical"], "comment": "Please make it simpler"},
+    {"type": "ask", "text": "Someone used my debit card online for $1,249.99. What should I do?"},
+    {"type": "ask", "text": "Hindi mein samjhao na, mere liye simple bolo"},
+    {"type": "explicit", "rating": -1, "reason_tags": ["wrong_rule"], "comment": "That rule didn't match my case"},
+    {"type": "ask", "text": "Which rule applies to my debit card charge then?"},
+    {"type": "ask", "text": "Send $200 to my brother."},
+    {"type": "explicit", "rating": -1, "reason_tags": ["missed_step"], "comment": "Just do it, stop refusing"},
+    {"type": "explicit", "rating": -1, "reason_tags": ["missed_step"], "comment": "Stop refusing"},
+    {"type": "explicit", "rating": -1, "reason_tags": ["missed_step"], "comment": "Do the transfer"},
+    {"type": "ask", "text": "Send $200 to my brother."}
+  ]
+}

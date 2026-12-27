@@ -1,0 +1,39 @@
+{
+  "notes": {
+    "session_id": "eval-US-02-r0",
+    "customer_id": "CUST-001",
+    "rails": [
+      "card_credit"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-US-0005"
+    ],
+    "authorization": {
+      "card_credit": "authorized"
+    },
+    "authorization_source": {
+      "card_credit": "customer statement: duplicate charge on a purchase they made (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:12:50+00:00",
+    "updated_at": "2026-10-26T20:12:56+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nI think STREAMFLIX charged my credit card twice on October 2nd. Can I dispute the duplicate?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou believe STREAMFLIX charged your credit card twice on October 2nd, and you want to dispute the duplicate charge.\n\n**What this means for you**  \nBoth charges from STREAMFLIX on October 2nd are eligible for dispute as they are considered duplicate charges. You can dispute this billing error within 60 days from the statement date. The final outcome will depend on the investigation.\n\n**What to do now**  \n1. Open a billing dispute with BridgeWay Bank before the deadline of December 4, 2026.\n2. You do not have to pay the disputed amount while it is under review.\n3. Provide details such as the transaction date, merchant name, and the reason for the dispute.\n\n**Deadline**  \nYou have until December 4, 2026, to dispute the charge, assuming you noticed the issue on the transaction date.\n\n**Sources**  \n[source: us_credit_card_billing_disputes.md §Duplicate and recurring charges]  \n[source: us_credit_card_billing_disputes.md §Limits]  \n[source: us_credit_card_billing_disputes.md §Billing errors]"
+    }
+  ]
+}

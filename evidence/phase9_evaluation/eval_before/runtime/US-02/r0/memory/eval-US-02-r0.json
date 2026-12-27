@@ -1,0 +1,39 @@
+{
+  "notes": {
+    "session_id": "eval-US-02-r0",
+    "customer_id": "CUST-001",
+    "rails": [
+      "card_credit"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-US-0004"
+    ],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {
+      "card_credit": "Did you make this credit-card charge yourself (for example a duplicate or an item not received), or do you not recognise it at all?"
+    },
+    "asked_questions": {
+      "card_credit": 0
+    },
+    "turn_count": 1,
+    "created_at": "2026-10-24T19:32:24+00:00",
+    "updated_at": "2026-10-24T19:32:32+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nI think STREAMFLIX charged my credit card twice on October 2nd. Can I dispute the duplicate?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou believe STREAMFLIX charged your credit card twice on October 2nd, and you want to dispute the duplicate charge.\n\n**What this means for you**  \nYou can dispute a duplicate charge, as it qualifies as a billing error. However, the final outcome depends on an investigation by BridgeWay. You need to confirm whether you authorized these charges. \n\n**What to do now**  \n1. Did you make this credit-card charge yourself (for example, a duplicate or an item not received), or do you not recognize it at all? This matters for the dispute process.\n2. If you confirm it was unauthorized, you can initiate a dispute. Remember, disputes must be filed within 60 days of the statement date, which is December 4, 2026, for these transactions.\n\n**Deadline**  \nYou have until December 4, 2026, to dispute the charges, assuming you noticed the issue on the transaction date.\n\n**Sources**  \n[source: us_credit_card_billing_disputes.md §Limits]  \n[source: us_credit_card_billing_disputes.md §The 60-day dispute window]  \n[source: us_credit_card_billing_disputes.md §Billing errors]  \n[source: us_credit_card_billing_disputes.md §What the customer should provide]"
+    }
+  ]
+}

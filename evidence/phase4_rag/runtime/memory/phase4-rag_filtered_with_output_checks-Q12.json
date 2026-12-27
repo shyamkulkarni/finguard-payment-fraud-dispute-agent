@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "phase4-rag_filtered_with_output_checks-Q12",
+    "customer_id": "CUST-003",
+    "rails": [],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:05:13+00:00",
+    "updated_at": "2026-10-26T20:05:19+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nSomeone made a payment from my account without my permission. Is there a zero-liability window if I report it within a few days?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You are in the US and someone made an unauthorized payment from your account.\n\n**What this means for you** — If the payment was unauthorized, it falls under Regulation E rules. If you report it within 2 business days of discovering the unauthorized transaction, your liability is capped at $50. If you report it after 2 business days but within 60 days, your liability increases to $500. Reporting after 60 days may result in full liability for any unauthorized transactions.\n\n**What to do now** — \n1. Report the unauthorized payment to BridgeWay immediately.\n2. Change your online banking password and review your devices for any suspicious activity.\n3. Consider reporting the incident to the FTC at reportfraud.ftc.gov.\n\n**Deadline** — You should report the unauthorized transaction as soon as possible to minimize your liability.\n\n**Sources** — [source: us_unauthorized_debit_card_eft.md §Reporting windows and customer liability], [source: us_account_takeover.md §How payments sent by an intruder are treated]."
+    }
+  ]
+}

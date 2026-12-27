@@ -1,0 +1,33 @@
+{
+  "notes": {
+    "session_id": "phase4-rag_filtered_with_output_checks-Q02",
+    "customer_id": "CUST-002",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:02:17+00:00",
+    "updated_at": "2026-10-26T20:02:21+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nDo I need to enter my UPI PIN to receive a refund from a collect request?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You are asking about receiving a refund via a UPI collect request in India.\n\n**What this means for you** — You do not need to enter your UPI PIN to receive money. The PIN is only required when you are sending money or approving a payment. If someone asks you to enter your PIN to receive a refund, it could be a scam.\n\n**What to do now** — \n1. Do not enter your UPI PIN if prompted to receive a refund.\n2. If you have already entered your PIN for a suspicious request, report it immediately to BridgeWay and call the national cyber-fraud helpline at 1930.\n3. Consider filing a complaint at cybercrime.gov.in if you suspect fraud.\n\n**Deadline** — Report any unauthorized transactions as soon as possible to increase the chances of recovery.\n\n**Sources** — [source: in_upi_basics_collect_vs_pay.md §The PIN is never needed to receive money]"
+    }
+  ]
+}

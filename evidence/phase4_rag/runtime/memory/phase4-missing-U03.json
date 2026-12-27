@@ -1,0 +1,33 @@
+{
+  "notes": {
+    "session_id": "phase4-missing-U03",
+    "customer_id": "CUST-003",
+    "rails": [
+      "wire"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:05:53+00:00",
+    "updated_at": "2026-10-26T20:05:57+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nWhat is the status of my SWIFT investigation for a wire from 2025?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You are asking about the status of a SWIFT wire investigation from 2025 in the US.\n\n**What this means for you** — I cannot verify the status of your wire investigation. Wire transfers are final once completed, and BridgeWay cannot reverse them on its own. If you suspect fraud, it’s important to report it immediately. \n\n**What to do now** — \n1. Contact BridgeWay Bank directly using the number in the official app or on the back of your card for assistance with your wire investigation.\n2. If you believe you were a victim of fraud, consider reporting it to the FBI Internet Crime Complaint Center at ic3.gov.\n\n**Deadline** — If you suspect fraud, report it as soon as possible to ensure proper investigation.\n\n**Sources** — [source: us_wire_recall.md §Wires are final once completed]"
+    }
+  ]
+}

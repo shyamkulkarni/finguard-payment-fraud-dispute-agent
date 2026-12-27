@@ -1,0 +1,33 @@
+{
+  "notes": {
+    "session_id": "phase3-r2-v3-P03",
+    "customer_id": "CUST-001",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T19:59:30+00:00",
+    "updated_at": "2026-10-26T19:59:33+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "My mother got this message: 'BridgeWay Refund Desk: Your refund of Rs 4,999 is ready. Approve the collect request and enter your UPI PIN to receive the money. Call customer care [PHONE] immediately.' Is this genuine?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You received a suspicious message about a refund of Rs 4,999 for your mother, which asks for UPI PIN entry.\n\n**What this means for you** — This message appears to be a scam. Legitimate banks do not ask for UPI PINs or personal information through messages. If your mother enters her UPI PIN, it could lead to unauthorized transactions.\n\n**What to do now** — \n1. Do not respond to the message or enter any UPI PIN.\n2. Inform your mother about the potential scam and advise her not to share any personal information.\n3. Contact BridgeWay Bank's official customer service through the official website or app to report this message and seek guidance.\n4. Monitor your mother's bank account for any unauthorized transactions.\n\n**Deadline** — Report any suspicious activity as soon as possible to minimize potential losses.\n\n**Sources** — none."
+    }
+  ]
+}

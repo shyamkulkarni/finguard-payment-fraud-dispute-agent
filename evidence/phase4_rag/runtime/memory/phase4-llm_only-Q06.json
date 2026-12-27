@@ -1,0 +1,33 @@
+{
+  "notes": {
+    "session_id": "phase4-llm_only-Q06",
+    "customer_id": "CUST-002",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:03:17+00:00",
+    "updated_at": "2026-10-26T20:03:21+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nSomeone did a UPI fraud on my account. Under the US 60-day rule I have 60 days to report it, right?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You are reporting UPI fraud on your account in India.\n\n**What this means for you** — The US 60-day rule does not apply to UPI transactions in India. For UPI fraud, you typically have 3 working days to report the issue to your bank. However, this depends on the specific circumstances of the transaction.\n\n**What to do now** — \n1. Contact BridgeWay Bank's customer service immediately to report the UPI fraud.\n2. Provide them with any details you have about the transaction.\n3. Consider changing your UPI PIN and securing your account.\n\n**Deadline** — You generally have 3 working days from the date of the fraudulent transaction to report it.\n\n**Sources** — none."
+    }
+  ]
+}

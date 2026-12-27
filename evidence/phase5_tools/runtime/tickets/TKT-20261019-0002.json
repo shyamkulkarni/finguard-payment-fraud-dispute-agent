@@ -1,0 +1,93 @@
+{
+  "case_id": "TKT-20261019-0002",
+  "created_at": "2026-10-19T20:07:08",
+  "customer_ref": "CUST-003",
+  "priority": "P1",
+  "sla_hours": 1,
+  "sla_due": "2026-10-19T21:07:08",
+  "triggers": [
+    "account_takeover",
+    "fraud_money_lost",
+    "urgency_critical"
+  ],
+  "summary": "Customer CUST-003 reported an issue on 2026-10-19. TXN-US-0207: zelle_p2p 400.00 USD to Unknown recipient (Zelle token ••09) on 2026-10-18 (success). Authorization: zelle_p2p=unauthorized. Risk cues: account_takeover.",
+  "timeline": [
+    {
+      "ts": "2026-10-18T22:05:00",
+      "event": "zelle_p2p debit 400.00 USD — status success",
+      "txn_id": "TXN-US-0207"
+    },
+    {
+      "ts": "2026-10-19T20:07:08",
+      "event": "Customer reported to FinGuard; escalation created"
+    }
+  ],
+  "countries": [
+    "US"
+  ],
+  "rails": [
+    "zelle_p2p"
+  ],
+  "transactions": [
+    {
+      "txn_id": "TXN-US-0207",
+      "rail": "zelle_p2p",
+      "country": "US",
+      "amount": 400.0,
+      "currency": "USD",
+      "date": "2026-10-18",
+      "status": "success",
+      "counterparty": "Unknown recipient (Zelle token ••09)"
+    }
+  ],
+  "authorization_status": {
+    "zelle_p2p": "unauthorized"
+  },
+  "red_flags": [
+    "account_takeover",
+    "customer_denies_making_payment",
+    "email_or_phone_changed"
+  ],
+  "eligibility": [
+    {
+      "txn_id": "TXN-US-0207",
+      "eligibility": "eligible",
+      "path": "TIER1_CAP_50"
+    }
+  ],
+  "deadlines": [
+    {
+      "txn_id": "TXN-US-0207",
+      "deadline_date": "2026-10-20",
+      "days_remaining": 1,
+      "unit": "business_days",
+      "liability_tier": "TIER1_CAP_50",
+      "urgency": "CRITICAL"
+    },
+    {
+      "txn_id": "TXN-US-0207",
+      "deadline_date": "2026-10-20",
+      "days_remaining": 1,
+      "unit": "business_days",
+      "liability_tier": "TIER1_CAP_50",
+      "urgency": "CRITICAL"
+    }
+  ],
+  "eligibility_or_deadline": [
+    {
+      "txn_id": "TXN-US-0207",
+      "eligibility": "eligible",
+      "path": "TIER1_CAP_50"
+    }
+  ],
+  "advice_given": [
+    "Lock the card / secure online banking.",
+    "Report the unauthorized transaction to BridgeWay before the deadline.",
+    "BridgeWay investigates (typically 10 business days, provisional credit possible); outcome not guaranteed."
+  ],
+  "open_questions": [],
+  "vulnerability": false,
+  "language": "en",
+  "not_found_txn_ids": [],
+  "redaction_applied": true
+}

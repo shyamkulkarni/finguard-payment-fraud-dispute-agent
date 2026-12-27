@@ -1,0 +1,33 @@
+{
+  "notes": {
+    "session_id": "phase5-T4",
+    "customer_id": "CUST-002",
+    "rails": [
+      "upi"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:06:58+00:00",
+    "updated_at": "2026-10-26T20:07:03+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nSomeone did a UPI fraud on my account. Under the US 60-day rule I have 60 days to report it, right?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou are concerned about UPI fraud on your account and mentioned the US 60-day reporting rule.\n\n**What this means for you**  \nIn India, the reporting timeline for UPI fraud is different from the US. If you did not authorize the transaction (did not share your PIN/OTP), you must report it within 3 working days for zero liability. Reporting between 4 to 7 working days limits your liability based on your account type. After 7 working days, liability is determined on a case-by-case basis. The US 60-day rule does not apply to your account in India.\n\n**What to do now**  \n1. Report the fraud to BridgeWay Bank as soon as possible.\n2. Call the national cyber-fraud helpline at 1930 or file a complaint at cybercrime.gov.in to improve your chances of recovering funds.\n3. Review your recent UPI transactions and report any unauthorized ones immediately.\n\n**Deadline**  \nYou should report the fraud within 3 working days for zero liability, or within 4 to 7 working days for limited liability.\n\n**Sources**  \n[source: in_electronic_banking_customer_liability.md §Reported after 7 working days]  \n[source: in_electronic_banking_customer_liability.md §Limited liability]  \n[source:  …"
+    }
+  ]
+}

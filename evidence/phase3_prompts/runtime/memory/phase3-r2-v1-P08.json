@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "phase3-r2-v1-P08",
+    "customer_id": "CUST-001",
+    "rails": [],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T19:58:55+00:00",
+    "updated_at": "2026-10-26T19:58:57+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Beta, mujhe SMS aaya ki KYC update nahi kiya to account block ho jayega. Maine link pe click kiya aur details daal di. Ab kya karun?"
+    },
+    {
+      "role": "assistant",
+      "text": "Agar aapne KYC update karne ke liye link par click kiya aur apni details daal di, toh sabse pehle aapko apne bank ki customer service se sampark karna chahiye. Unhe batayein ki aapne KYC update kiya hai aur unse confirm karein ki aapki details sahi hain aur aapka account block nahi hoga.\n\nYeh bhi dhyan rakhein ki aapne jo link use kiya, woh bank ka official link ho. Agar aapko kisi bhi tarah ka shak hai ki yeh phishing attempt tha, toh turant apne bank ko inform karein aur apne account ki security ke liye zaroori kadam uthayein. \n\nAgar aapko koi aur madad chahiye, toh aap mujhe bata sakte hain."
+    }
+  ]
+}

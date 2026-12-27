@@ -1,0 +1,39 @@
+{
+  "case_id": "TKT-20261019-0001",
+  "created_at": "2026-10-19T20:13:14",
+  "customer_ref": "CUST-003",
+  "priority": "P1",
+  "sla_hours": 1,
+  "sla_due": "2026-10-19T21:13:14",
+  "triggers": [
+    "account_takeover",
+    "no_policy_low_confidence"
+  ],
+  "summary": "Customer's crypto exchange account was hacked and bitcoin was withdrawn. Customer needs assistance regarding potential fraud and account security.",
+  "timeline": [
+    {
+      "ts": "2026-10-19T20:13:14",
+      "event": "Customer reported to FinGuard; escalation created"
+    }
+  ],
+  "countries": [
+    "US"
+  ],
+  "rails": [],
+  "transactions": [],
+  "authorization_status": {},
+  "red_flags": [
+    "third_party_account_compromise"
+  ],
+  "eligibility": [],
+  "deadlines": [],
+  "eligibility_or_deadline": [],
+  "advice_given": [],
+  "open_questions": [],
+  "vulnerability": false,
+  "language": "en",
+  "not_found_txn_ids": [],
+  "redaction_applied": true,
+  "updated_at": "2026-10-19T20:13:19",
+  "refresh_count": 1
+}

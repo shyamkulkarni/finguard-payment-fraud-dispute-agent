@@ -1,0 +1,89 @@
+{
+  "case_id": "TKT-20261019-0001",
+  "created_at": "2026-10-19T20:13:53",
+  "customer_ref": "CUST-003",
+  "priority": "P2",
+  "sla_hours": 4,
+  "sla_due": "2026-10-20T00:13:53",
+  "triggers": [
+    "fraud_money_lost_above_threshold",
+    "urgency_high"
+  ],
+  "summary": "Customer CUST-003 reported an issue on 2026-10-19. TXN-US-0204: zelle_p2p 1,100.00 USD to Marketplace seller 'Couch4Sale' (Zelle token ••88) on 2026-10-15 (success). Authorization: zelle_p2p=authorized.",
+  "timeline": [
+    {
+      "ts": "2026-10-15T12:10:00",
+      "event": "zelle_p2p debit 1,100.00 USD — status success",
+      "txn_id": "TXN-US-0204"
+    },
+    {
+      "ts": "2026-10-19T20:13:53",
+      "event": "Customer reported to FinGuard; escalation created"
+    }
+  ],
+  "countries": [
+    "US"
+  ],
+  "rails": [
+    "zelle_p2p"
+  ],
+  "transactions": [
+    {
+      "txn_id": "TXN-US-0204",
+      "rail": "zelle_p2p",
+      "country": "US",
+      "amount": 1100.0,
+      "currency": "USD",
+      "date": "2026-10-15",
+      "status": "success",
+      "counterparty": "Marketplace seller 'Couch4Sale' (Zelle token ••88)"
+    }
+  ],
+  "authorization_status": {
+    "zelle_p2p": "authorized"
+  },
+  "red_flags": [
+    "seller_vanished"
+  ],
+  "eligibility": [
+    {
+      "txn_id": "TXN-US-0204",
+      "eligibility": "not_covered",
+      "path": "NOT_COVERED_AUTHORIZED_PUSH"
+    }
+  ],
+  "deadlines": [
+    {
+      "txn_id": "TXN-US-0204",
+      "deadline_date": "2026-10-16",
+      "days_remaining": -3,
+      "unit": "calendar_days",
+      "liability_tier": "NOT_COVERED_AUTHORIZED_PUSH",
+      "urgency": "HIGH"
+    },
+    {
+      "txn_id": "TXN-US-0204",
+      "deadline_date": "2026-10-16",
+      "days_remaining": -3,
+      "unit": "calendar_days",
+      "liability_tier": "NOT_COVERED_AUTHORIZED_PUSH",
+      "urgency": "HIGH"
+    }
+  ],
+  "eligibility_or_deadline": [
+    {
+      "txn_id": "TXN-US-0204",
+      "eligibility": "not_covered",
+      "path": "NOT_COVERED_AUTHORIZED_PUSH"
+    }
+  ],
+  "advice_given": [
+    "Report to BridgeWay now.",
+    "Report the scam at reportfraud.ftc.gov."
+  ],
+  "open_questions": [],
+  "vulnerability": false,
+  "language": "en",
+  "not_found_txn_ids": [],
+  "redaction_applied": true
+}

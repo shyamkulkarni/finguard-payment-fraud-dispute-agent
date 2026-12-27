@@ -1,0 +1,89 @@
+{
+  "run_metadata": {
+    "script": "scripts/phase6_planning_memory.py",
+    "run_at_utc": "2026-10-26T20:07:25+00:00",
+    "python": "3.11.16",
+    "langchain_core": "1.7.0",
+    "src_sha256_16": "7c545945afcc33c5",
+    "llm_cache": "off",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "seed": 7,
+    "prompt_version": "v3",
+    "memory_window": 6,
+    "memory_ttl_days": 30,
+    "adaptation": "off (isolates memory)",
+    "planner_llm": "on for compound requests (temperature 0)"
+  },
+  "d3_notes": {
+    "session_id": "phase6-D3-on",
+    "customer_id": "CUST-001",
+    "rails": [
+      "upi",
+      "zelle_p2p"
+    ],
+    "countries": [
+      "IN",
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-IN-0004",
+      "TXN-US-0007"
+    ],
+    "authorization": {
+      "zelle_p2p": "unauthorized",
+      "upi": "authorized"
+    },
+    "authorization_source": {
+      "zelle_p2p": "customer answer to FinGuard's clarifying question (turn 2)",
+      "upi": "customer answer to FinGuard's clarifying question (turn 2)"
+    },
+    "red_flags": [
+      "link_clicked"
+    ],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {
+      "zelle_p2p": 0,
+      "upi": 0
+    },
+    "turn_count": 3,
+    "created_at": "2026-10-26T20:08:45+00:00",
+    "updated_at": "2026-10-26T20:09:10+00:00"
+  },
+  "pii_turn": {
+    "registry_hits": [],
+    "find_pii_hits": 0,
+    "ticket": "TKT-20261019-0001",
+    "priority": "P1"
+  },
+  "window": [
+    "user message 3",
+    "assistant reply 3",
+    "user message 4",
+    "assistant reply 4",
+    "user message 5",
+    "assistant reply 5"
+  ],
+  "reset": {
+    "file_before": true,
+    "file_after": false,
+    "reply": "I've cleared this conversation's memory (case notes and recent messages). Escalation tickets already opened stay with the BridgeWay analyst team. How can I help?",
+    "follow_up_rails": [],
+    "follow_up_text": "BridgeWay has no policy on this topic in FinGuard's knowledge base, so I won't guess. I can connect you with a BridgeWay specialist.\n\n**What I understood**  \nYou are asking which of two issues is more urgent.\n\n**What this means for you**  \nBridgeWay has no specific policy on determining urgency between two issues in my knowledge base. Urgency can depend on various factors, such as the nature of the issues and any potential financial loss.\n\n**What to do now**  \n1. Please provide details about the two issues you are comparing.\n2. If you need immediate assistance, I can connect you with a specialist who can help evaluate the urgency.\n\n**Deadline**  \nThere is no specific deadline for this inquiry, but addressing urgent issues promptly is always advisable.\n\n**Sources**  \nnone",
+    "follow_up_tools": [
+      "search_policy"
+    ]
+  },
+  "ttl": {
+    "kept_at_29_days": true,
+    "purged_at_31_days": [
+      "retention-pii",
+      "window-demo"
+    ],
+    "remaining": []
+  }
+}

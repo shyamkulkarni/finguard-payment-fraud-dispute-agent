@@ -1,0 +1,27 @@
+{
+  "run_metadata": {
+    "script": "scripts/phase8_deployment_demo.py",
+    "run_at_utc": "2026-10-26T20:10:17+00:00",
+    "python": "3.11.16",
+    "langchain_core": "1.7.0",
+    "src_sha256_16": "7c545945afcc33c5",
+    "llm_cache": "off",
+    "model": "gpt-4o-mini",
+    "host": "127.0.0.1",
+    "port": 8765,
+    "prompt_version": "v3"
+  },
+  "status_code": 200,
+  "body": {
+    "status": "ok",
+    "bind": "127.0.0.1",
+    "auth": "none (local demo only)",
+    "model": "gpt-4o-mini",
+    "checks": {
+      "policy_and_data_files": "ok",
+      "kb_manifest": "ok",
+      "vector_store": "ok (87 chunks)",
+      "api_key_present": true
+    }
+  }
+}

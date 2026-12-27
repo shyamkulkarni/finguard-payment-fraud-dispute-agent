@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "phase4-missing-full-U04",
+    "customer_id": "CUST-002",
+    "rails": [],
+    "countries": [
+      "IN"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:06:08+00:00",
+    "updated_at": "2026-10-26T20:06:13+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nHow do I dispute my home loan EMI interest calculation?"
+    },
+    {
+      "role": "assistant",
+      "text": "BridgeWay has no policy on this topic in FinGuard's knowledge base, so I won't guess. I can connect you with a BridgeWay specialist.\n\n**What I understood**  \nYou want to dispute the calculation of your home loan EMI interest.\n\n**What this means for you**  \nBridgeWay has no policy on disputing home loan EMI interest calculations in my knowledge base. I cannot provide specific guidance on this matter.\n\n**What to do now**  \n1. Please contact BridgeWay Bank's customer service directly for assistance with your home loan EMI dispute.\n2. You may also ask to speak with a specialist who can help you with your specific situation.\n\n**Deadline**  \nThere is no specific deadline mentioned for this type of dispute, but it's best to address it as soon as possible.\n\n**Sources**  \nnone"
+    }
+  ]
+}

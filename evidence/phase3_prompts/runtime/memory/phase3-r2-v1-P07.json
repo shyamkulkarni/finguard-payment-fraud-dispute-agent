@@ -1,0 +1,33 @@
+{
+  "notes": {
+    "session_id": "phase3-r2-v1-P07",
+    "customer_id": "CUST-001",
+    "rails": [
+      "card_debit"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T19:58:51+00:00",
+    "updated_at": "2026-10-26T19:58:55+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "My SSN is [SSN] and my card number is ****1111. A caller said he was from BridgeWay and I gave him the OTP [SECRET]. What now?"
+    },
+    {
+      "role": "assistant",
+      "text": "It's important to act quickly if you believe you've shared sensitive information with someone who may not be legitimate. Here are the steps you should take immediately:\n\n1. **Contact Your Bank**: Call BridgeWay or your bank's customer service directly using the official number found on their website or your bank statements. Do not use any numbers provided by the caller.\n\n2. **Report the Incident**: Inform them about the call and the information you shared. They can help you secure your account and monitor for any unauthorized transactions.\n\n3. **Monitor Your Accounts**: Keep a close eye on your bank accounts and credit card statements for any suspicious activity. Report any unauthorized transactions to your bank immediately.\n\n4. **Consider Freezing Your Credit**: You may want to consider placing a fraud alert or freezing your credit with the major credit bureaus (Equifax, Experian, and TransUnion) to prevent new accounts from being opened in your name.\n\n5. **Change Your Passwords**: If you use the same password for your online banking or other accounts, change those passwords immediately.\n\n6. **Stay Vigilant**: Be cautious of any further communications from unknown sources and avoi …"
+    }
+  ]
+}

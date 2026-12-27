@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "session_id": "phase4-missing-MISS-03",
+    "customer_id": "CUST-003",
+    "rails": [
+      "wire"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {
+      "wire": "authorized"
+    },
+    "authorization_source": {
+      "wire": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:06:27+00:00",
+    "updated_at": "2026-10-26T20:06:31+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nWhat is the status of the SWIFT investigation for the wire I sent to the UK in 2025?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You are asking about the status of a wire transfer you sent to the UK in 2025.\n\n**What this means for you** — I couldn't find that transaction, so I can't provide specific details about the investigation. If you have the date, amount, or any other details about the wire, please share them so I can assist you better.\n\n**What to do now** — \n1. Please provide the date, amount, or any other details of the wire transfer to help identify it.\n2. If you suspect fraud or need immediate assistance, consider contacting BridgeWay directly using the number in the official app or on the back of your card.\n\n**Deadline** — If this involves fraud, it's best to report it as soon as possible. \n\n**Sources** — none"
+    }
+  ]
+}

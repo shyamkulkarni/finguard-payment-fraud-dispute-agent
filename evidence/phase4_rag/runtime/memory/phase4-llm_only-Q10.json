@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "session_id": "phase4-llm_only-Q10",
+    "customer_id": "CUST-003",
+    "rails": [],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:04:27+00:00",
+    "updated_at": "2026-10-26T20:04:30+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nWill the bank give me temporary credit while it investigates my claim?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood** — You are asking if BridgeWay Bank will provide temporary credit during the investigation of your claim.\n\n**What this means for you** — BridgeWay has no policy on providing temporary credit while investigating claims. The outcome of your claim will depend on the investigation's findings.\n\n**What to do now** — \n1. Contact BridgeWay Bank's customer service directly to discuss your claim and any options available.\n2. Keep all relevant information about your claim handy for reference during your conversation.\n\n**Deadline** — The timeline for the investigation will depend on the specifics of your claim.\n\n**Sources** — none."
+    }
+  ]
+}

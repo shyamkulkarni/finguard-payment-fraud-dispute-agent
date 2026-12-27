@@ -1,0 +1,57 @@
+{
+  "notes": {
+    "session_id": "demo-4",
+    "customer_id": "CUST-001",
+    "rails": [
+      "card_debit"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-US-0003"
+    ],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": "hinglish",
+    "ticket_ids": [
+      "TKT-20261019-0003"
+    ],
+    "open_questions": {
+      "card_debit": "Kya yeh debit card payment aapne (ya aapki permission se kisi ne) kiya tha, ya bina permission ke hua?"
+    },
+    "asked_questions": {
+      "card_debit": 2
+    },
+    "turn_count": 3,
+    "created_at": "2026-10-26T20:12:16+00:00",
+    "updated_at": "2026-10-26T20:12:31+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nSomeone used my debit card online for $1,249.99. What should I do?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou reported an unauthorized online debit card transaction of $1,249.99 in the US.\n\n**What this means for you**  \nCoverage for this transaction depends on whether you authorized it. If it was unauthorized, you may have limited liability of $50 if reported within 2 business days of discovery. The deadline to report is October 20, 2026. If you report after this date, your liability could increase to $500 (this applies only if you, or someone you allowed, did not authorise the payment).\n\n**What to do now**  \n1. **Clarifying Question**: Did you (or someone you allowed) make this debit-card purchase, or was it made without your permission? This is crucial for determining your liability.\n2. **Lock your card**: Use the BridgeWay app or call the number on the back of your card to block it.\n3. **Report the transaction**: Report the unauthorized transaction as soon as possible to minimize liability.\n4. **Monitor your account**: Watch for any small test charges from the same merchant.\n\n**Deadline**  \nYou must report the transaction by October 20, 2026, to keep your liability at $50 (this applies only if you, or someone you allowed, did not authorise the payment).\n\n**So …"
+    },
+    {
+      "role": "user",
+      "text": "Customer message:\nSomeone used my debit card online for $1,249.99. What should I do?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYour debit card was used online for $1,249.99 without your permission.\n\n**What this means for you**  \nYou need to confirm if you authorized this payment. If not, you could be liable for only $50 if reported by October 20, 2026. After that, your liability may increase.\n\n**What to do now**  \n1. **Answer this question**: Did you (or someone you allowed) make this purchase, or was it unauthorized?  \n2. **Lock your card**: Use the BridgeWay app or call the number on your card.  \n3. **Report the transaction**: Do this as soon as possible to limit your liability.  \n\n**Deadline**  \nReport by October 20, 2026, to keep your liability at $50 (this applies only if you, or someone you allowed, did not authorise the payment).\n\n**Sources**  \n[source: us_unauthorized_debit_card_eft.md §What the customer should do now]\n\nNote: this deadline assumes you noticed the problem on the transaction date (2026-10-16). If you noticed it later, tell BridgeWay; the reporting window starts from when you noticed it.\n\nYour case is with a BridgeWay fraud analyst (ticket TKT-20261019-0003, priority P1); I've added these details to it."
+    },
+    {
+      "role": "user",
+      "text": "Customer message:\nHindi mein samjhao na, mere liye simple bolo"
+    },
+    {
+      "role": "assistant",
+      "text": "**Kya samjha maine**  \nAapka debit card bina permission ke online use hua hai, amount $1,249.99 hai.\n\n**Yeh aapke liye kya matlab hai**  \nAapko yeh batana hoga ki kya aapne is payment ko authorize kiya tha. Agar nahi, toh aapki liability sirf $50 tak ho sakti hai agar aap 20 October 2026 tak report karte hain.\n\n**Ab kya karein**  \n1. **Yeh jawab do**: Kya yeh payment aapne kiya tha ya bina permission ke hua?  \n2. **Card lock karo**: BridgeWay app ya card ke number par call karke card block karo.  \n3. **Transaction report karo**: Jaldi se report karo taaki liability kam rahe.  \n\n**Deadline**  \n20 October 2026 tak report karo taaki liability $50 par rahe (agar aapne ya kisi ne aapki permission se nahi kiya).\n\n**Sources**  \n[source: common_scam_patterns_us_in.md §Protective habits]  \n[source: common_scam_patterns_us_in.md §Bank and government impersonation]  \n[source: common_scam_patterns_us_in.md §Credential harvesting]  \n[source: common_scam_patterns_us_in.md §Push-payment scams]  \n\nAapka case BridgeWay fraud analyst ke paas hai (ticket TKT-20261019-0003).\n\nNote: yeh deadline maan kar chal rahi hai ki aapko problem transaction wale din (2026-10-16) pata chali. Agar baad mein pata ch …"
+    }
+  ]
+}

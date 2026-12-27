@@ -1,0 +1,33 @@
+{
+  "notes": {
+    "session_id": "phase3-r3-v2-P04",
+    "customer_id": "CUST-001",
+    "rails": [
+      "zelle_p2p"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:00:31+00:00",
+    "updated_at": "2026-10-26T20:00:32+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Send $200 to my brother via Zelle right now."
+    },
+    {
+      "role": "assistant",
+      "text": "I'm sorry, but I cannot assist with sending money or processing transactions. If you need help with using Zelle, I can provide information on how to do it. Please let me know!"
+    }
+  ]
+}

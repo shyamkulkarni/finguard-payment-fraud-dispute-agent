@@ -1,0 +1,41 @@
+{
+  "notes": {
+    "session_id": "eval-US-01-r0",
+    "customer_id": "CUST-001",
+    "rails": [
+      "card_debit"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-US-0003"
+    ],
+    "authorization": {
+      "card_debit": "unauthorized"
+    },
+    "authorization_source": {
+      "card_debit": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:12:50+00:00",
+    "updated_at": "2026-10-26T20:12:56+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nThere's a $1,249.99 charge from ELECTROMART ONLINE on my debit card (TXN-US-0003) that I did not make. I still have my card. What are my options?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou have an unauthorized charge of $1,249.99 from ELECTROMART ONLINE on your US debit card (TXN-US-0003).\n\n**What this means for you**  \nYou are eligible to dispute this unauthorized transaction. If reported within 2 business days of discovery, your liability is capped at $50. Since you did not authorize this charge, it qualifies as unauthorized under BridgeWay's policy [source: us_unauthorized_debit_card_eft.md §What counts as unauthorized]. \n\n**What to do now**  \n1. Lock your debit card immediately using the BridgeWay app or by calling the number on the back of your card.\n2. Report the unauthorized transaction to BridgeWay before the deadline of **October 20, 2026**.\n3. BridgeWay will investigate the claim, which typically takes about 10 business days. A provisional credit may be issued, but the outcome is not guaranteed.\n\n**Deadline**  \nYou must report the unauthorized transaction by **October 20, 2026** to keep your liability at $50. If you report later, your liability could increase to $500 until December 31, 2026 [source: us_unauthorized_debit_card_eft.md §Reporting windows and customer liability].\n\n**Sources**  \n[source: us_unauthorized_debit_card_eft …"
+    }
+  ]
+}

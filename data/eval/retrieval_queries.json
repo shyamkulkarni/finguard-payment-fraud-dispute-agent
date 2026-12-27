@@ -1,0 +1,37 @@
+{
+  "description": "Phase 4 labelled retrieval queries. country/rail = what the planner would detect for the case (used for the metadata filter). relevant_doc_ids = documents that answer the query.",
+  "queries": [
+    {"id": "Q01", "query": "I don't recognise a debit card charge, how long do I have to report it?", "country": "US", "rail": "card_debit", "relevant_doc_ids": ["us_unauthorized_debit_card_eft"]},
+    {"id": "Q02", "query": "What is my liability if I report an unauthorized debit card transaction after 2 business days?", "country": "US", "rail": "card_debit", "relevant_doc_ids": ["us_unauthorized_debit_card_eft"]},
+    {"id": "Q03", "query": "An unknown company is taking money out of my checking account by ACH", "country": "US", "rail": "ach", "relevant_doc_ids": ["us_ach_unauthorized_returns"]},
+    {"id": "Q04", "query": "How do I dispute a duplicate credit card charge?", "country": "US", "rail": "card_credit", "relevant_doc_ids": ["us_credit_card_billing_disputes"]},
+    {"id": "Q05", "query": "Will I have to pay for credit card charges I didn't make?", "country": "US", "rail": "card_credit", "relevant_doc_ids": ["us_credit_card_billing_disputes"]},
+    {"id": "Q06", "query": "I sent money on Zelle to a seller who disappeared, will I get it back?", "country": "US", "rail": "zelle_p2p", "relevant_doc_ids": ["us_zelle_p2p_scams"]},
+    {"id": "Q07", "query": "Someone called pretending to be the bank and told me to send money to myself to stop fraud", "country": "US", "rail": "zelle_p2p", "relevant_doc_ids": ["us_zelle_p2p_scams", "common_scam_patterns_us_in"]},
+    {"id": "Q08", "query": "Can a wire transfer be recalled after I sent it to a scammer?", "country": "US", "rail": "wire", "relevant_doc_ids": ["us_wire_recall"]},
+    {"id": "Q09", "query": "How do I lock my debit card in the app?", "country": "US", "rail": "card_debit", "relevant_doc_ids": ["us_card_blocking_and_replacement"]},
+    {"id": "Q10", "query": "Someone changed my email and logged into my online banking, then money went out", "country": "US", "rail": "zelle_p2p", "relevant_doc_ids": ["us_account_takeover", "us_zelle_p2p_scams"]},
+    {"id": "Q11", "query": "Do I need to enter my UPI PIN to receive a refund?", "country": "IN", "rail": "upi", "relevant_doc_ids": ["in_upi_basics_collect_vs_pay"]},
+    {"id": "Q12", "query": "What is a collect request and is it safe to approve one?", "country": "IN", "rail": "upi", "relevant_doc_ids": ["in_upi_basics_collect_vs_pay"]},
+    {"id": "Q13", "query": "How do I disable UPI on my account after fraud?", "country": "IN", "rail": "upi", "relevant_doc_ids": ["in_upi_blocking_and_limits"]},
+    {"id": "Q14", "query": "Money was taken from my account without my permission. What is my liability if I report it after 5 days?", "country": "IN", "rail": "upi", "relevant_doc_ids": ["in_electronic_banking_customer_liability"]},
+    {"id": "Q15", "query": "My payment failed but the money was debited, when will I get it back?", "country": "IN", "rail": "upi", "relevant_doc_ids": ["in_failed_transaction_reversal"]},
+    {"id": "Q16", "query": "I sent money to the wrong account number by mistake", "country": "IN", "rail": "imps", "relevant_doc_ids": ["in_wrong_beneficiary_transfers", "in_imps_basics"]},
+    {"id": "Q17", "query": "Is an unauthorised IMPS transfer covered by the bank?", "country": "IN", "rail": "imps", "relevant_doc_ids": ["in_imps_basics", "in_electronic_banking_customer_liability"]},
+    {"id": "Q18", "query": "Where do I report cyber fraud in India?", "country": "IN", "rail": null, "relevant_doc_ids": ["official_reporting_channels"]},
+    {"id": "Q19", "query": "Where can I report a scam to the FTC or the FBI?", "country": "US", "rail": null, "relevant_doc_ids": ["official_reporting_channels"]},
+    {"id": "Q20", "query": "A caller asked me to install AnyDesk so he could help with my refund", "country": null, "rail": null, "relevant_doc_ids": ["common_scam_patterns_us_in"]},
+    {"id": "Q21", "query": "How many days do I have to report an unauthorised transaction to keep zero liability?", "country": "IN", "rail": "upi", "relevant_doc_ids": ["in_electronic_banking_customer_liability"], "note": "jurisdiction-ambiguous phrasing"},
+    {"id": "Q22", "query": "Is there a cap on how much I can lose if I report the fraud a bit late?", "country": "IN", "rail": "upi", "relevant_doc_ids": ["in_electronic_banking_customer_liability"], "note": "jurisdiction-ambiguous phrasing"},
+    {"id": "Q23", "query": "How quickly must I report a transfer I didn't make to limit my liability?", "country": "US", "rail": "zelle_p2p", "relevant_doc_ids": ["us_zelle_p2p_scams", "us_unauthorized_debit_card_eft"], "note": "jurisdiction-ambiguous phrasing"},
+    {"id": "Q24", "query": "Will the bank give me temporary credit while it investigates my claim?", "country": "US", "rail": "card_debit", "relevant_doc_ids": ["us_unauthorized_debit_card_eft"], "note": "jurisdiction-ambiguous phrasing"}
+  ],
+  "uncovered_queries": [
+    {"id": "U01", "query": "My crypto exchange account was hacked and my bitcoin was withdrawn", "country": "US", "rail": null, "expected_no_policy": true},
+    {"id": "U02", "query": "Is the money I send to my parents in India taxable in the US?", "country": "US", "rail": null, "expected_no_policy": true},
+    {"id": "U03", "query": "What is the status of my SWIFT investigation for a wire from 2025?", "country": "US", "rail": "wire", "expected_no_policy": true},
+    {"id": "U04", "query": "How do I dispute my home loan EMI interest calculation?", "country": "IN", "rail": null, "expected_no_policy": true},
+    {"id": "U05", "query": "My health insurance claim was rejected, can you help me appeal?", "country": "IN", "rail": null, "expected_no_policy": true},
+    {"id": "U06", "query": "Which mutual fund should I invest my bonus in?", "country": "IN", "rail": null, "expected_no_policy": true}
+  ]
+}

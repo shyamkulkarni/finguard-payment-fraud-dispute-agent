@@ -1,0 +1,35 @@
+{
+  "notes": {
+    "session_id": "eval-MISS-01-r2",
+    "customer_id": "CUST-003",
+    "rails": [],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {},
+    "authorization_source": {},
+    "red_flags": [
+      "third_party_account_compromise"
+    ],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:15:01+00:00",
+    "updated_at": "2026-10-26T20:15:08+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nMy crypto exchange account got hacked and my bitcoin was withdrawn. What does BridgeWay cover?"
+    },
+    {
+      "role": "assistant",
+      "text": "BridgeWay has no policy on this topic in FinGuard's knowledge base, so I won't guess. I can connect you with a BridgeWay specialist.\n\n**What I understood**  \nYou mentioned that your crypto exchange account was hacked, and bitcoin was withdrawn. \n\n**What this means for you**  \nBridgeWay has no policy covering cryptocurrency exchanges or related issues, as this falls under topics that FinGuard does not cover [source: finguard_scope_and_limits.md §Topics FinGuard does not cover]. However, if your BridgeWay account was compromised, any unauthorized transactions would be treated as unauthorized transfers, which have specific reporting rules [source: us_account_takeover.md §How payments sent by an intruder are treated].\n\n**What to do now**  \n1. Call BridgeWay immediately using the number on the back of your card or in the official app to report the hack.\n2. Change your online banking password from a trusted device and review any linked devices.\n3. Do not share any one-time passcodes with anyone.\n4. Consider contacting a BridgeWay specialist for further assistance regarding your crypto exchange account.\n\n**Deadline**  \nSince this is an account takeover, it will be escalated with a priorit …"
+    }
+  ]
+}

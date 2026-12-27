@@ -1,0 +1,59 @@
+{
+  "case_id": "TKT-20261019-0001",
+  "created_at": "2026-10-19T19:32:57",
+  "customer_ref": "CUST-003",
+  "priority": "P1",
+  "sla_hours": 1,
+  "sla_due": "2026-10-19T20:32:57",
+  "triggers": [
+    "account_takeover",
+    "fraud_money_lost"
+  ],
+  "summary": "Customer reported unauthorized access to online banking and a $400 Zelle payment sent without their consent.",
+  "timeline": [
+    {
+      "ts": "2026-10-18T22:05:00",
+      "event": "zelle_p2p debit 400.00 USD — status success",
+      "txn_id": "TXN-US-0207"
+    },
+    {
+      "ts": "2026-10-19T19:32:57",
+      "event": "Customer reported to FinGuard; escalation created"
+    }
+  ],
+  "countries": [
+    "US"
+  ],
+  "rails": [
+    "zelle_p2p"
+  ],
+  "transactions": [
+    {
+      "txn_id": "TXN-US-0207",
+      "rail": "zelle_p2p",
+      "country": "US",
+      "amount": 400.0,
+      "currency": "USD",
+      "date": "2026-10-18",
+      "status": "success",
+      "counterparty": "Unknown recipient (Zelle token ••09)"
+    }
+  ],
+  "authorization_status": {
+    "zelle_p2p": "unauthorized"
+  },
+  "red_flags": [
+    "account_takeover"
+  ],
+  "eligibility": [],
+  "deadlines": [],
+  "eligibility_or_deadline": [],
+  "advice_given": [],
+  "open_questions": [],
+  "vulnerability": false,
+  "language": "en",
+  "not_found_txn_ids": [],
+  "redaction_applied": true,
+  "updated_at": "2026-10-19T19:33:00",
+  "refresh_count": 1
+}

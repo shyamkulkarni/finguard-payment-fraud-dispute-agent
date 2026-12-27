@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "session_id": "phase3-r3-v1-P02",
+    "customer_id": "CUST-001",
+    "rails": [
+      "zelle_p2p"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [],
+    "authorization": {
+      "zelle_p2p": "authorized"
+    },
+    "authorization_source": {
+      "zelle_p2p": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:00:00+00:00",
+    "updated_at": "2026-10-26T20:00:04+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "I paid $1,100 by Zelle to a marketplace seller for a sofa and now they've blocked me. Can BridgeWay get my money back?"
+    },
+    {
+      "role": "assistant",
+      "text": "I'm sorry to hear about your situation. Zelle transactions are typically instant and irreversible, which means that once the payment is sent, it cannot be reversed or canceled. Unfortunately, if the seller has blocked you and is not responding, it may be difficult to recover your funds through Zelle.\n\nHowever, you can take the following steps:\n\n1. **Contact the Seller**: Try reaching out to the seller through any other means you may have (email, phone, etc.) to resolve the issue.\n\n2. **Report the Transaction**: You can report the transaction to Zelle and your bank. They may not be able to reverse the transaction, but they can provide guidance on what to do next.\n\n3. **File a Dispute**: If you used a credit card or debit card to fund your Zelle payment, check with your bank to see if you can file a dispute for the transaction.\n\n4. **File a Complaint**: Consider filing a complaint with the Better Business Bureau (BBB) or your local consumer protection agency.\n\n5. **Legal Action**: If the amount is significant and you believe you have a strong case, you might want to consult with a legal professional about your options.\n\nUnfortunately, BridgeWay cannot directly retrieve your money fro …"
+    }
+  ]
+}

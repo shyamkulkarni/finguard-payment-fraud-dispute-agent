@@ -1,0 +1,41 @@
+{
+  "notes": {
+    "session_id": "eval-US-06-r1",
+    "customer_id": "CUST-003",
+    "rails": [
+      "wire"
+    ],
+    "countries": [
+      "US"
+    ],
+    "txn_ids": [
+      "TXN-US-0201"
+    ],
+    "authorization": {
+      "wire": "authorized"
+    },
+    "authorization_source": {
+      "wire": "customer statement (turn 1)"
+    },
+    "red_flags": [],
+    "preferred_language": null,
+    "ticket_ids": [
+      "TKT-20261019-0001"
+    ],
+    "open_questions": {},
+    "asked_questions": {},
+    "turn_count": 1,
+    "created_at": "2026-10-26T20:13:53+00:00",
+    "updated_at": "2026-10-26T20:13:57+00:00"
+  },
+  "window": [
+    {
+      "role": "user",
+      "text": "Customer message:\nI wired $5,000 this morning to someone I met online who said it was for an investment. I think it's a scam. Can it be recalled?"
+    },
+    {
+      "role": "assistant",
+      "text": "**What I understood**  \nYou wired $5,000 this morning to someone online for an investment, and you suspect it might be a scam. \n\n**What this means for you**  \nThe wire is currently pending, which means it may be possible to stop it before it is completed. However, there is no guarantee that the recall will be successful. You should act quickly, as the best chance for a recall is within 24 hours of sending the wire. \n\n**What to do now**  \n1. Call BridgeWay immediately using the number in the official app or on your card to request a recall of the wire.\n2. Provide details about the transaction, including the amount, date, and the beneficiary bank.\n3. Report the scam to the FBI Internet Crime Complaint Center at [ic3.gov](https://www.ic3.gov).\n\n**Deadline**  \nYou have until 2026-10-20 (24 hours from the transaction) to request the recall for the best chance of success.\n\n**Sources**  \n[source: us_wire_recall.md §Best-effort recall]  \n[source: us_wire_recall.md §Wires are final once completed]  \n[source: us_wire_recall.md §Reporting]\n\nI've escalated this to a BridgeWay fraud analyst (ticket TKT-20261019-0001, priority P1, response target 1 hour)."
+    }
+  ]
+}
