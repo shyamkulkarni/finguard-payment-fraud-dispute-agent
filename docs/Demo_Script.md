@@ -11,7 +11,7 @@
 deterministic parts (guardrail, planner calls, tool results, countdowns, tickets, output checks, refusal text) are identical between
 runs; the model's wording can still vary slightly.
 
-| # | Interaction | Capability shown | Rubric rows |
+| # | Interaction | Capability shown | Areas covered |
 |---|---|---|---|
 | 1 | UPI fraud question framed with the US 60-day rule | Rail-aware, metadata-filtered retrieval + deterministic countdown | Embeddings & Retrieval; Tool-Using Agent |
 | 2 | Unauthorised $1,249.99 debit-card charge | Tool routing with logged reasons, eligibility + deadline, P1 escalation | Tool-Using Agent; Safety |

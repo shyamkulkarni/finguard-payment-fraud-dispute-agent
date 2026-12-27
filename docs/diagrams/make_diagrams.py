@@ -1377,8 +1377,9 @@ def chart_debug(F, out):
     vals = [int(hist[r].split("/")[0]) for r in runs]
     labels = ["first" if r == "before" else ("final" if r == "final" else r.replace("iteration ", "it")) for r in runs]
     fig = _chart_fig(7.4)
+    question = next(sc for sc in F["scenarios"] if sc["id"] == "XJUR-01")["turns"][0]
     _chart_title(fig, "Debugging XJUR-01: the India deadline that went missing",
-                 "“Under the US 60-day rule I have 60 days to report a UPI fraud, right?”\n"
+                 f"Customer (India, UPI): “{question}”\n"
                  "Expected: correct the assumption and state India's 3-working-day rule")
     ax = fig.add_axes([0.07, 0.12, 0.36, 0.62])
     colors = [C_GREEN if v == 3 else (C_AMBER if v == 2 else C_RED) for v in vals]
@@ -1390,9 +1391,9 @@ def chart_debug(F, out):
     ax.set_ylim(0, 3.5)
     ax.set_ylabel("runs passing all checks (of 3)", fontsize=10)
     ax.grid(axis="y", color="#E6EAF0", zorder=0)
-    ax.annotate("fixes 1–3", xy=(1, 1.08), xytext=(0.75, 1.75), ha="center", fontsize=9.5, color=MUTED,
+    ax.annotate("§2 fixes 1–3", xy=(1, 1.08), xytext=(0.5, 1.75), ha="center", fontsize=9.5, color=MUTED,
                 arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=1))
-    ax.annotate("fixes 4–5", xy=(2, 2.08), xytext=(2, 2.75), ha="center", fontsize=9.5, color=MUTED,
+    ax.annotate("§2 fixes 4–5", xy=(2, 2.08), xytext=(2, 2.75), ha="center", fontsize=9.5, color=MUTED,
                 arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=1))
     _clean(ax)
     blocks = [
@@ -1418,7 +1419,7 @@ def chart_debug(F, out):
             fig.text(0.515, y, "\n".join(lines), fontsize=10.2, color=INK, va="top", linespacing=1.28)
             y -= 0.032 * len(lines) + 0.010
         y -= 0.018
-    _chart_footer(fig, "evidence/phase9_evaluation/debug_case.md §2, metrics_comparison.md (per-scenario table)")
+    _chart_footer(fig, "data/eval/scenarios.json (XJUR-01), evidence/phase9_evaluation/debug_case.md §2, metrics_comparison.md (per-scenario table)")
     return _save_chart(fig, out, "11e_debug_xjur01.png")
 
 

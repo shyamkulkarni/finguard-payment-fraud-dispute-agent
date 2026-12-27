@@ -1,4 +1,4 @@
-"""Build the PDF version of every deliverable in docs/ (Markdown -> HTML -> PDF with xhtml2pdf), then re-open each PDF with
+"""Build the PDF version of every document in docs/ (Markdown -> HTML -> PDF with xhtml2pdf), then re-open each PDF with
 pypdf and check that it has pages and that every table's header row survived into the PDF text.
 
 Usage: .venv/bin/python scripts/build_docs.py [--only Evaluation_Report]
@@ -21,13 +21,13 @@ from xhtml2pdf import pisa
 from finguard.config import ROOT
 
 DOCS = ROOT / "docs"
-DELIVERABLES = ["Problem_Framing", "Demo_Script", "Prompt_Comparison", "Evaluation_Report", "Engineering_Justification",
-                "Safety_Ethics_Review"]
+DOCUMENTS = ["Problem_Framing", "Demo_Script", "Prompt_Comparison", "Evaluation_Report", "Engineering_Justification",
+             "Safety_Ethics_Review"]
 FONT_DIR = Path(get_data_path()) / "fonts" / "ttf"  # DejaVu ships with matplotlib (pinned in requirements.txt): has ₹ → ≤ ✓
 EMOJI = {"✅": "✓", "❌": "✗", "👎": "[thumbs-down]", "👍": "[thumbs-up]", "⚠️": "!", "⚠": "!"}
 CODE_WRAP = 105
 DOC_CSS = {"Problem_Framing": "body { font-size: 8.1pt; line-height: 1.22; } td, th { font-size: 7.3pt; padding: 1.5pt 3pt; } "
-                              "h2 { margin: 6pt 0 2pt 0; }"}  # the brief asks for 1-2 pages
+                              "h2 { margin: 6pt 0 2pt 0; }"}  # kept to 1-2 pages
 
 CSS = f"""
 @font-face {{ font-family: DejaVu; src: url('{FONT_DIR / "DejaVuSans.ttf"}'); }}
@@ -109,7 +109,7 @@ def md_to_html(name: str) -> str:
     body = re.sub(r"<table[^>]*>.*?</table>", _col_widths, body, flags=re.S)
     css = CSS + DOC_CSS.get(name, "")
     return (f"<html><head><meta charset='utf-8'><style>{css}</style></head><body>"
-            f"<div id='footer'>FinGuard capstone — Shyam Sunder Kulkarni — {name.replace('_', ' ')} — page "
+            f"<div id='footer'>FinGuard — Shyam Sunder Kulkarni — {name.replace('_', ' ')} — page "
             f"<pdf:pagenumber> of <pdf:pagecount></div>{body}</body></html>")
 
 
@@ -216,7 +216,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
     args = ap.parse_args()
-    names = [n for n in DELIVERABLES if (not args.only or n == args.only) and (DOCS / f"{n}.md").exists()]
+    names = [n for n in DOCUMENTS if (not args.only or n == args.only) and (DOCS / f"{n}.md").exists()]
     results = []
     for n in names:
         build(n)

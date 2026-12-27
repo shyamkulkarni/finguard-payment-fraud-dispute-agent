@@ -3,8 +3,8 @@
 Inputs (all produced by scripts/run_eval.py): eval_before (original labels), eval_before_relabelled (same answers re-scored
 after the US-05 label correction), eval_iteration1 … eval_iteration7 (one re-run per round of fixes; a folder that does not
 exist yet is skipped) and eval_after (final). Log excerpts are read from each run's runtime/<scenario>/r<k>/logs/agent.jsonl
-(intermediate iterations keep runtime/ and results.jsonl in the working copy only; the zip ships their metrics.json and
-report.md, and the excerpts are quoted here). Also replays the stored Phase 4 trap answers through the jurisdiction output
+(intermediate iterations keep runtime/ and results.jsonl in the working copy only; the repository keeps their metrics.json
+and report.md, and the excerpts are quoted here). Also replays the stored Phase 4 trap answers through the jurisdiction output
 check (offline), and reads the previous Demo Script run (evidence/demo_script/run1_previous_build/) for §8.
 
 Usage: .venv/bin/python scripts/phase9_debug_report.py
@@ -359,8 +359,8 @@ def main() -> None:
           "pre-hardened for it. §2–§6 cover the first round of fixes (iterations 1–3), §7 the second round (iterations 4–6), "
           "found while re-reading the traces of iteration 3"
           + ("; §8 the final polish (previous final run → final)" if "iteration 7" in data else "") + ". Excerpts from "
-          "intermediate iterations are quoted from their `runtime/` logs, which stay in the working copy (the zip ships each "
-          "iteration's `metrics.json` and `report.md`).\n",
+          "intermediate iterations are quoted from their `runtime/` logs, which stay in the working copy (the repository keeps "
+          "each iteration's `metrics.json` and `report.md`).\n",
           "## 1. What failed in `eval_before`\n", "| scenario | failed checks (runs) |", "|---|---|"]
     fails: dict = {}
     for r in b_rows:

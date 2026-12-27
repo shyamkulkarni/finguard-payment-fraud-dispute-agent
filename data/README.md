@@ -1,7 +1,7 @@
 # FinGuard data (synthetic)
 
 Everything in this folder is **synthetic**. BridgeWay Bank, its customers, accounts, transactions and
-policies are fictional and were authored for this capstone. Regulatory summaries (US Reg E / Reg Z style
+policies are fictional and were authored for this project. Regulatory summaries (US Reg E / Reg Z style
 rules, RBI-style customer-liability and turnaround-time rules) are simplified approximations of public
 guidance and are **general information, not legal advice**. The public reporting channels listed in the
 knowledge base (FTC reportfraud.ftc.gov, FBI IC3 ic3.gov, India 1930 helpline, cybercrime.gov.in) are real

@@ -1,7 +1,7 @@
 # FinGuard — Problem Framing
 
 **FinGuard — Cross-Border Payment Fraud & Dispute Agent** for **BridgeWay Bank**  
-Student: Shyam Sunder Kulkarni · Scenario 2: Banking — AI Banking Support & Advisory Agent (non-transactional) · Track A: LangChain
+Shyam Sunder Kulkarni · Banking support and advisory agent (non-transactional) · built with LangChain
 
 > BridgeWay Bank, its customers, transactions and policies are **synthetic**. Regulatory summaries (US Reg E / Reg Z style,
 > RBI-style customer liability and turnaround times) are simplified approximations of public guidance: general information,

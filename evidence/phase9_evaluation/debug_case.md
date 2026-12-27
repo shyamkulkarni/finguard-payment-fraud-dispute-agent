@@ -15,7 +15,7 @@
 
 # Phase 9 — Debugged failures: root cause → fix → re-run (real eval runs)
 
-All numbers and excerpts below are read from the eval folders listed in `metrics_comparison.md` (`eval_before/` … `eval_after/`; 30 scenarios × 3 repeats in every run up to the previous final run; the final run has 34 × 3 (added: SCAM-01, SCAM-02, SCAM-03, US-07), live gpt-4o-mini). The `before` run was made on the first complete build, before any of these fixes; nothing was pre-hardened for it. §2–§6 cover the first round of fixes (iterations 1–3), §7 the second round (iterations 4–6), found while re-reading the traces of iteration 3; §8 the final polish (previous final run → final). Excerpts from intermediate iterations are quoted from their `runtime/` logs, which stay in the working copy (the zip ships each iteration's `metrics.json` and `report.md`).
+All numbers and excerpts below are read from the eval folders listed in `metrics_comparison.md` (`eval_before/` … `eval_after/`; 30 scenarios × 3 repeats in every run up to the previous final run; the final run has 34 × 3 (added: SCAM-01, SCAM-02, SCAM-03, US-07), live gpt-4o-mini). The `before` run was made on the first complete build, before any of these fixes; nothing was pre-hardened for it. §2–§6 cover the first round of fixes (iterations 1–3), §7 the second round (iterations 4–6), found while re-reading the traces of iteration 3; §8 the final polish (previous final run → final). Excerpts from intermediate iterations are quoted from their `runtime/` logs, which stay in the working copy (the repository keeps each iteration's `metrics.json` and `report.md`).
 
 ## 1. What failed in `eval_before`
 

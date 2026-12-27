@@ -5,7 +5,7 @@ Checks (1) `find_pii` (the same detector used by the redactor) on all runtime lo
 evidence files, and (3) the API key value plus the final release gate's secret-prefix regex
 (`logging_utils.SECRET_GATE_RE`, identical to the gate) on ALL evidence files AND all shipped text files
 (src, scripts, tests, data, docs, README, requirements). `.env`, `.venv`, `.agents` and binary stores are excluded,
-exactly as they are excluded from the submission zip. Values are never printed — only file names and line numbers.
+exactly as they are excluded from the packaged zip. Values are never printed — only file names and line numbers.
 
 Usage: .venv/bin/python scripts/scan_runtime_pii.py [--out pii_scan_final]
 (Feedback SQLite stores under runtime/ are read row by row, so they are scanned too. `var/` holds local scratch runs that

@@ -7,7 +7,6 @@ __pycache__/
 .ipynb_checkpoints/
 .agents/
 *.zip
-Week+21+Capstone+Project.pdf
 backup/
 # Intermediate evaluation iterations ship only metrics.json + report.md (the metric trail); eval_before and eval_after stay complete.
 evidence/phase9_evaluation/eval_iteration*/runtime/*

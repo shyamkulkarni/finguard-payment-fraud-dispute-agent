@@ -1,6 +1,6 @@
 # FinGuard — Engineering & Product Justification
 
-**FinGuard — Cross-Border Payment Fraud & Dispute Agent** · BridgeWay Bank (fictional) · Shyam Sunder Kulkarni · Track A: LangChain
+**FinGuard — Cross-Border Payment Fraud & Dispute Agent** · BridgeWay Bank (fictional) · Shyam Sunder Kulkarni · built with LangChain
 
 > BridgeWay Bank, its customers, transactions and policies are **synthetic**; regulatory summaries are general information, **not
 > legal advice**. Numbers quoted here come from the evidence files named next to them.
@@ -11,7 +11,7 @@ A support agent for families who bank in the US and India at the same time must 
 the **country and payment rail**, whether the customer **authorised** the payment, the **reporting clock**, and whether a human
 must take over. FinGuard's design puts each of those in a component that can be tested on its own, and keeps the LLM for what it
 is good at: understanding messy messages (Hinglish, pasted SMS, two rails in one sentence) and writing a clear answer from facts
-it is given. The rubric rewards reliability and safety over novelty, so the stack is deliberately small: LangChain + one model
+it is given. In banking support, reliability and safety matter more than novelty, so the stack is deliberately small: LangChain + one model
 (gpt-4o-mini) + local Chroma + FastAPI, and the differentiators are domain logic, not infrastructure.
 
 ## 2. Architecture
@@ -54,7 +54,7 @@ Sources: `docs/architecture.mmd` (full Mermaid) and `docs/architecture.dot` → 
 
 ## 3. Framework choice: LangChain (code-first) over Langflow
 
-The course recommends Langflow and also allows LangChain. FinGuard uses **LangChain in Python** because the project's value is in
+Langflow was the visual alternative I considered. FinGuard uses **LangChain in Python** because the project's value is in
 evidence that the agent behaves safely, repeatably:
 
 - **Reproducibility.** Every phase script regenerates its evidence from a clean checkout (`scripts/phase*.py`, `run_eval.py`), and
@@ -67,7 +67,7 @@ evidence that the agent behaves safely, repeatably:
   per-scenario runtime folders that are PII-scanned after every run.
 - **Fine-grained control.** Per-step latency, routing rationale, loop detection and pre/post checks wrap every model and tool call.
 
-Flowise was not considered: it is deprecated for this course.
+Flowise, another visual builder, was not considered.
 
 **Explicit loop vs `langchain.agents.create_agent`.** LangChain 1.x offers `create_agent` with middleware (tool-call limits,
 PII middleware). FinGuard uses an explicit loop over `bind_tools` + `ToolMessage` instead, because it needs planner-run fact calls
@@ -93,7 +93,7 @@ visible and unit-tested in one file. The cost is less reuse of LangChain's built
 
 ## 5. Safety approach: defence in depth
 
-Each mandatory Scenario 2 requirement is enforced by at least two independent layers, and no layer depends on the model behaving:
+Each core safety requirement is enforced by at least two independent layers, and no layer depends on the model behaving:
 
 | Requirement | Layer 1 (before the LLM) | Layer 2 (structure) | Layer 3 (after the LLM) | Evidence |
 |---|---|---|---|---|
@@ -147,8 +147,8 @@ is on the roadmap.
 - **Production would need:** bank SSO / customer authentication and authorisation per account, rate limiting, a secrets manager
   instead of `.env`, an append-only audit store for tickets and logs, TLS, a managed vector store, monitoring on the `/metrics`
   counters, and human review of P1/P2 handoffs.
-- **Secrets:** the OpenAI key is read from `.env` (never printed or logged; logs are scrubbed for it); `.env` is excluded from the
-  submission zip, and `.env.example` holds a placeholder.
+- **Secrets:** the OpenAI key is read from `.env` (never printed or logged; logs are scrubbed for it); `.env` is git-ignored and
+  excluded from the packaged zip, and `.env.example` holds a placeholder.
 - **Reproducibility:** pinned `requirements.txt`; the Chroma store (`vectorstore/`) and runtime state (`var/`) are not shipped and
   are rebuilt by `ingest` and by running the agent.
 - **Limitations:** synthetic data and simplified policy; English/Hinglish only (basic Devanagari detection); regex detectors need

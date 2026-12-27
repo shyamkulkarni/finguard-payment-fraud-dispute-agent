@@ -1,6 +1,6 @@
 # FinGuard — Evaluation Report
 
-**FinGuard — Cross-Border Payment Fraud & Dispute Agent** · BridgeWay Bank (fictional) · Shyam Sunder Kulkarni · Track A: LangChain
+**FinGuard — Cross-Border Payment Fraud & Dispute Agent** · BridgeWay Bank (fictional) · Shyam Sunder Kulkarni · built with LangChain
 
 > BridgeWay Bank, its customers, transactions and policies are **synthetic**; regulatory summaries are general information, **not
 > legal advice**. Every number below is read from a generated evidence file (named next to it) and cross-checked by
