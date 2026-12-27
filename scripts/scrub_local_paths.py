@@ -22,7 +22,7 @@ _NUM = re.compile(r"\d+(?:\.\d+)?")
 
 def targets() -> list:
     files = [p for p in sorted((ROOT / "evidence").rglob("*")) if p.is_file() and p.suffix in TEXT]
-    nb = ROOT / "Capstone_Project_ShyamSunderKulkarni.ipynb"
+    nb = ROOT / "finguard_walkthrough.ipynb"
     return files + ([nb] if nb.exists() else [])
 
 

@@ -1,4 +1,4 @@
-"""Build Capstone_Project_ShyamSunderKulkarni.zip from the project root.
+"""Build finguard-payment-fraud-dispute-agent.zip from the project root.
 
 Included: src/, scripts/, tests/, data/, docs/, evidence/, the executed notebook, README.md, requirements.txt, pyproject.toml,
 .env.example. Excluded (scripts/zip_excludes.txt + caches): .env, .venv/, vectorstore/ (rebuilt by ingest), var/, __pycache__/,
@@ -17,10 +17,10 @@ from pathlib import Path
 
 from finguard.config import ROOT
 
-ZIP = ROOT / "Capstone_Project_ShyamSunderKulkarni.zip"
-ARC_ROOT = "Capstone_Project_ShyamSunderKulkarni"
+ZIP = ROOT / "finguard-payment-fraud-dispute-agent.zip"
+ARC_ROOT = "finguard-payment-fraud-dispute-agent"
 INCLUDE_DIRS = ["src", "scripts", "tests", "data", "docs", "evidence"]
-INCLUDE_FILES = ["Capstone_Project_ShyamSunderKulkarni.ipynb", "README.md", "requirements.txt", "pyproject.toml", ".env.example"]
+INCLUDE_FILES = ["finguard_walkthrough.ipynb", "README.md", "requirements.txt", "pyproject.toml", ".env.example"]
 EXTRA_EXCLUDES = [".DS_Store", "*.pyc", ".ipynb_checkpoints/"]
 
 
@@ -58,7 +58,7 @@ def collect() -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ZIP), help="zip path (default: the submission zip in the project root)")
+    ap.add_argument("--out", default=str(ZIP), help="zip path (default: the zip in the project root)")
     ap.add_argument("--no-validate", action="store_true", help="skip scripts/validate_package.py")
     a = ap.parse_args(argv)
     out = Path(a.out)

@@ -14,7 +14,7 @@ from finguard.config import EVAL_DIR, ROOT, api_key_present
 from finguard.logging_utils import SECRET_GATE_RE
 from finguard.redaction import find_pii
 
-NB = ROOT / "Capstone_Project_ShyamSunderKulkarni.ipynb"
+NB = ROOT / "finguard_walkthrough.ipynb"
 
 
 def output_text(out) -> str:

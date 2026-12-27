@@ -1,4 +1,4 @@
-"""Validate the built submission zip on a fresh unzip in a temp directory (no network, no LLM call).
+"""Validate the built zip on a fresh unzip in a temp directory (no network, no LLM call).
 
 Checks:
   1. zip integrity, one top-level folder, required deliverables present, no excluded paths (.env, .venv, caches, …);
@@ -14,7 +14,7 @@ Checks:
   9. the notebook has no error outputs and no unexecuted code cell.
 Prints counts and file names only, removes the temp directory, exits 1 on any failure.
 
-Usage: .venv/bin/python scripts/validate_package.py [--zip Capstone_Project_ShyamSunderKulkarni.zip]
+Usage: .venv/bin/python scripts/validate_package.py [--zip finguard-payment-fraud-dispute-agent.zip]
 """
 
 import argparse
@@ -33,7 +33,7 @@ from finguard.config import ROOT
 from finguard.logging_utils import SECRET_GATE_RE
 from finguard.redaction import find_pii
 
-ARC = "Capstone_Project_ShyamSunderKulkarni"
+ARC = "finguard-payment-fraud-dispute-agent"
 DEFAULT_ZIP = ROOT / f"{ARC}.zip"
 # banned words are assembled so this file does not contain them
 BANNED_ANYWHERE = ["orna" + "tiva", "jew" + "el", "week" + "20"]
@@ -42,7 +42,7 @@ LOCAL_PATH = "/" + "Users" + "/"
 KEY_SHAPED = re.compile(r"(?<![A-Za-z0-9])s" + r"k-[A-Za-z0-9_\-]{8,}")
 REQUIRED = [f"docs/{d}.{ext}" for d in ("Problem_Framing", "Demo_Script", "Prompt_Comparison", "Evaluation_Report",
                                        "Engineering_Justification") for ext in ("md", "pdf")] + [
-    "docs/Evaluation_Report.docx", "docs/architecture.png", "Capstone_Project_ShyamSunderKulkarni.ipynb", "README.md",
+    "docs/Evaluation_Report.docx", "docs/architecture.png", "finguard_walkthrough.ipynb", "README.md",
     "requirements.txt", ".env.example", "pyproject.toml", "src/finguard/agent.py", "evidence/README.md",
     "evidence/phase9_evaluation/eval_after/metrics.json"] + [
     f"evidence/{p}" for p in ("phase1_problem_framing", "phase2_baseline", "phase3_prompts", "phase4_rag", "phase5_tools",

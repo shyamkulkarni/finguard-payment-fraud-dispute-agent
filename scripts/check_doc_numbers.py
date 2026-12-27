@@ -27,7 +27,7 @@ from finguard.eval_harness import COST_PER_M
 
 DOCS = ROOT / "docs"
 E9 = EVIDENCE_DIR / "phase9_evaluation"
-NB = ROOT / "Capstone_Project_ShyamSunderKulkarni.ipynb"
+NB = ROOT / "finguard_walkthrough.ipynb"
 NOTEBOOK = "notebook"
 TRAIL = ["eval_before"] + [f"eval_iteration{i}" for i in range(1, 8)] + ["eval_after"]
 TRAIL_ROWS = [("task success", "task_success_rate"), ("tool selection (strict)", "tool_selection_accuracy"),

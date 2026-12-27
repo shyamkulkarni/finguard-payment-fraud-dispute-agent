@@ -1,9 +1,9 @@
-"""Write Capstone_Project_ShyamSunderKulkarni.ipynb (Phases 2–9 in order, calling the project modules).
+"""Write finguard_walkthrough.ipynb (Phases 2–9 in order, calling the project modules).
 
 Usage:
   .venv/bin/python scripts/build_notebook.py
   .venv/bin/python -m ipykernel install --sys-prefix --name finguard-venv --display-name "Python (FinGuard .venv)"
-  .venv/bin/python -m papermill Capstone_Project_ShyamSunderKulkarni.ipynb Capstone_Project_ShyamSunderKulkarni.ipynb \
+  .venv/bin/python -m papermill finguard_walkthrough.ipynb finguard_walkthrough.ipynb \
       -k finguard-venv --cwd .
 Live spend when executed: about 6 chat turns + a few embeddings + a 3-scenario mini-eval (well under $0.01).
 """
@@ -12,7 +12,7 @@ import nbformat as nbf
 
 from finguard.config import ROOT
 
-NB = ROOT / "Capstone_Project_ShyamSunderKulkarni.ipynb"
+NB = ROOT / "finguard_walkthrough.ipynb"
 cells = []
 
 
@@ -26,8 +26,7 @@ def code(text: str) -> None:
 
 md("""
 # FinGuard — Cross-Border Payment Fraud & Dispute Agent
-**Industry Capstone: Design, Build, Evaluate an AI Agent** · Shyam Sunder Kulkarni · Scenario 2 (Banking, non-transactional) ·
-Track A: LangChain
+Shyam Sunder Kulkarni · banking support and advisory agent (non-transactional) · built with LangChain
 
 FinGuard supports customers of **BridgeWay Bank** who bank in both the US (debit/credit cards, Zelle, ACH, wires) and India (UPI,
 IMPS), and the fraud analysts who receive escalations. This notebook walks Phases 2–9 in order and calls the project modules in

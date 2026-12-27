@@ -25,8 +25,9 @@ FinGuard repository (source code, data files and the evidence folders written by
 
 The repository is found from --repo, the FINGUARD_REPO environment variable, or the folder two levels above this script
 (this copy lives in <repo>/docs/diagrams/).
-Images are written to --out (default: next to this script, i.e. docs/diagrams/). The architecture diagrams in this folder are
-rebuilt with: python docs/diagrams/make_diagrams.py --only architecture,lifecycle,safety,rag,tools,planning,feedback,deployment,eval
+Images are written to --out (default: next to this script, i.e. docs/diagrams/). The diagrams and charts in this folder are
+rebuilt from the repo root with:
+    python docs/diagrams/make_diagrams.py --only architecture,lifecycle,safety,rag,tools,planning,feedback,deployment,eval,metrics,history,latency,prompts,debug
 
 Every image is checked after drawing: text that runs outside its box, boxes that overlap, labels that sit on boxes and
 images narrower than MIN_WIDTH are reported, and the script exits with status 1 if any check fails.
@@ -193,7 +194,7 @@ def load_facts(repo: Path) -> dict:
     F["history"] = {r[0]: dict(zip(cols[1:], r[1:])) for r in t[1:]}
     ts = table_by_header(mc, "scenario")
     F["scenario_history"] = {r[0]: dict(zip(ts[0][1:], r[1:])) for r in ts[1:]}
-    # retrieval → answer contamination (Phase 4 RAG comparison)
+    # retrieval → answer contamination (RAG comparison)
     rc = (ev / "phase4_rag/rag_comparison.md").read_text(encoding="utf-8")
     t = table_by_header(rc, "metric", "rag_unfiltered")
     F["rag_cmp"] = {r[0]: dict(zip(t[0][1:], r[1:])) for r in t[1:]}
@@ -464,7 +465,7 @@ def fig_cover(F, out):
     c.text(4, 19.0, f"LangChain tool-using agent · {F['S']['model']} · Chroma RAG", size=11.5, color=MUTED)
     c.text(4, 15.3, f"FastAPI on {F['S']['api_host']} · browser chat UI · CLI", size=11.5, color=MUTED)
     c.text(4, 11.6, f"{F['m']['n_scenarios']} scenarios × {F['m']['repeats']} repeats in the final evaluation", size=11.5, color=MUTED)
-    c.text(4, 5.5, "Capstone project · fictional BridgeWay Bank · synthetic data only", size=10.5, color=MUTED, style="italic")
+    c.text(4, 5.5, "Portfolio project · fictional BridgeWay Bank · synthetic data only", size=10.5, color=MUTED, style="italic")
     us = ["Debit card", "Credit card", "Zelle", "ACH", "Wire"]
     ind = ["UPI", "IMPS"]
     sx, sy = 74.5, 27
@@ -605,7 +606,7 @@ def fig_lifecycle(F, out):
     W = 12.0
     c = Canvas(12.8, w_in=W)
     c.title("One request, end to end: a Zelle + UPI case",
-            "Live trace of a compound request (Phase 6 dialog D3, turn 1). Latencies are the per-step timings logged for that turn.")
+            "Live trace of a compound request (multi-turn test dialog D3, turn 1). Latencies are the per-step timings logged for that turn.")
     q = c.box(2.5, c.H - 11, c.W - 5, None, kind="note", bsize=11, pad=1.0,
               body=[("Customer CUST-001: “" + T["input"] + "”", {"style": "italic"})], name="quote")
     lanes = [("Customer", "plain"), ("Guardrail", "safety"), ("Redactor", "safety"), ("Planner", "llm"),
@@ -1075,7 +1076,7 @@ def fig_deployment(F, out):
                 body=["the only outbound call", "key read from .env, never logged; /health reports only “present”"])
     c.arrow([(ag.right, ag.cy), (65.8, ag.cy), (65.8, oai.cy), (oai.left, oai.cy)], color=C_PURPLE, lw=1.4)
     fy = oai.bottom - 3.2
-    c.text(RX, fy, "Graceful failure (real faults, Phase 8)", size=11.5, weight="bold", label=True)
+    c.text(RX, fy, "Graceful failure (real injected faults)", size=11.5, weight="bold", label=True)
     fy -= 2.6
     for f in F["failures"]:
         err = re.sub(r"[`]", "", f["error / degraded (logged)"])
